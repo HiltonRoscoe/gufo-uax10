@@ -1,0 +1,16 @@
+context Uax10Run /* Clause 7. Input, Table, and Ordering are the closure classes. Phase is machine state. The run is not the ordering and not the sort key. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Input /* Individuals of uax10:CollationInput. The two strings the run orders. */
+  Table /* Individuals of uax10:CollationElementTable. The table the run uses. Default and tailored tables stay in their own developments, not one merged set here. */
+  Ordering /* Individuals of uax10:StringOrdering. The ordering the run produces. It is not the run. */
+
+constants
+  pending
+  ordered
+
+axioms
+  @phases partition(Phase,{pending},{ordered}) /* The two phases are distinct and exhaust Phase. */
+
+end

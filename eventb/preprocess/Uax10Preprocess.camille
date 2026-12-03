@@ -1,0 +1,14 @@
+context Uax10Preprocess /* Clause 8.4. Input is uax10:CollationInput. Phase is machine state. The original string and the rewritten string stay distinct. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Input /* Individuals of uax10:CollationInput. The original text and the rewritten text are both inputs. */
+
+constants
+  pending
+  rewrittenForm
+
+axioms
+  @phases partition(Phase,{pending},{rewrittenForm}) /* The two phases are distinct and exhaust Phase. */
+
+end

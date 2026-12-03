@@ -1,0 +1,35 @@
+context Uax10Tailor /* Clause 8. DefaultTable is uax10:DefaultUnicodeCollationElementTable. Tailored is uax10:TailoredCollationElementTable. The two sets stay apart because the classes are disjoint. Weighting is the three current options and no other. Level is uax10:CollationLevel and is not closed. Phase is machine state. */
+
+sets
+  Phase /* pending or tailored. Not a gUFO class. */
+  DefaultTable /* Individuals of the default table class. */
+  Tailored /* Individuals of the tailored table class. Not members of DefaultTable. */
+  Weighting /* The three current variable-weight options. */
+  Level /* Collation levels. Not a closed enumeration. */
+
+constants
+  pending
+  tailored
+  nonIgnorable
+  blanked
+  shifted
+  primary
+  secondary
+  tertiary
+  quaternary
+
+axioms
+  @phases partition(Phase,{pending},{tailored}) /* The two phases are distinct and exhaust Phase. */
+  @weighting partition(Weighting,{nonIgnorable},{blanked},{shifted}) /* The three current options, and no other. Shift-Trimmed and IgnoreSP are not members. */
+  @primary primary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @secondary secondary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @tertiary tertiary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @quaternary quaternary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @primary_secondary primary≠secondary
+  @primary_tertiary primary≠tertiary
+  @primary_quaternary primary≠quaternary
+  @secondary_tertiary secondary≠tertiary
+  @secondary_quaternary secondary≠quaternary
+  @tertiary_quaternary tertiary≠quaternary
+
+end

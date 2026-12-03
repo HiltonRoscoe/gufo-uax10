@@ -1,0 +1,36 @@
+machine AgreeOrder_flag /* The concrete event sets agreedFlag as the phase becomes agreed. */
+
+refines AgreeOrder
+
+sees Uax10Portable
+
+variables
+  phase /* Retained from AgreeOrder. */
+  agreedFlag /* True exactly when the phase is agreed. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag agreedFlag∈BOOL
+  @glue (agreedFlag=TRUE)⇔(phase=agreed) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag agreedFlag ≔ FALSE
+  end
+
+  event agree /* Enabled when a setting and a version are given. Afterwards the ordering is a portable comparison, not an arbitrary string ordering. */
+  refines agree
+  any settings version ordering
+  where
+  @grd_phase phase=pending
+  @grd_settings settings∈Setting
+  @grd_version version∈Version
+  @grd_ordering ordering∈Portable
+  then
+  @act_phase phase ≔ agreed
+  @act_flag agreedFlag ≔ TRUE
+  end
+
+end

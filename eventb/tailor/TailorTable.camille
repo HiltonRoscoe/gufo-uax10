@@ -1,0 +1,27 @@
+machine TailorTable /* A base table becomes a tailored table. The base individual and the result individual stay distinct classes. */
+
+sees Uax10Tailor
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event tailor /* Clause 8. A well-defined change has been applied. Which kind of change is a separate sentence. */
+  any base result
+  where
+  @grd_phase phase=pending
+  @grd_base base∈DefaultTable
+  @grd_result result∈Tailored
+  then
+  @act_phase phase ≔ tailored
+  end
+
+end

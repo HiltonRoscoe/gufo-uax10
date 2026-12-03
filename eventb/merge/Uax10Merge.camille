@@ -1,0 +1,17 @@
+context Uax10Merge /* Clause 1.6. Key is uax10:SortKey. Separator and the phase are machine state. fffe stands for the separator this version uses when fields are concatenated. It is not a character class. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Key /* Individuals of uax10:SortKey. The field keys and the combined key are different individuals of this class. */
+  Separator /* Machine state for the separator used when field strings are concatenated. Not a gUFO class. */
+
+constants
+  pending
+  combined
+  fffe
+
+axioms
+  @phases partition(Phase,{pending},{combined}) /* The two phases are distinct and exhaust Phase. */
+  @fffe fffe∈Separator /* The separator this version uses for the concatenation that has the same effect as merging levels. Machine state, not a character class. */
+
+end

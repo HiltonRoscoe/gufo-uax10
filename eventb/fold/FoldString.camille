@@ -1,0 +1,30 @@
+machine FoldString /* Collation folding. A string that has been normalized becomes folded at the chosen strength and variable-weight option. */
+
+sees Uax10Fold
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unfolded
+  end
+
+  event fold /* Enabled for a normalized input, a strength, and a current variable-weight option. Afterwards the string is folded. */
+  any input normForm strength option
+  where
+  @grd_phase phase=unfolded
+  @grd_input input∈Input
+  @grd_form normForm∈Form
+  @grd_nfd normForm=nfd
+  @grd_strength strength∈Level
+  @grd_option option∈Weighting
+  then
+  @act_phase phase ≔ folded
+  end
+
+end

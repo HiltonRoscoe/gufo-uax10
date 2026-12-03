@@ -1,0 +1,45 @@
+machine TailorTable_flag /* Superposition. The initial choice is shifted and the initial strength is tertiary, the UCA defaults before a tailoring. The event then stores the selected option and level. */
+
+refines TailorTable
+
+sees Uax10Tailor
+
+variables
+  phase
+  tailoredFlag /* True exactly when the phase is tailored. */
+  choice /* The variable-weight option in force. */
+  strength /* The maximum level in force. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag tailoredFlag∈BOOL
+  @typing_choice choice∈Weighting
+  @typing_strength strength∈Level
+  @glue (tailoredFlag=TRUE)⇔(phase=tailored)
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag tailoredFlag ≔ FALSE
+  @init_choice choice ≔ shifted
+  @init_strength strength ≔ tertiary
+  end
+
+  event tailor /* The selected current option and the selected level become the settings of the tailored table. */
+  refines tailor
+  any base result option level
+  where
+  @grd_phase phase=pending
+  @grd_base base∈DefaultTable
+  @grd_result result∈Tailored
+  @grd_option option∈Weighting
+  @grd_level level∈Level
+  then
+  @act_phase phase ≔ tailored
+  @act_flag tailoredFlag ≔ TRUE
+  @act_choice choice ≔ option
+  @act_strength strength ≔ level
+  end
+
+end

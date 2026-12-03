@@ -68,7 +68,6 @@ class FoundationalGateTest {
             assertFalse(text.contains("eventb-coverage"), file.toString());
         }
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
-        assertFalse(Files.exists(ROOT.resolve("eventb")));
 
         var editions = editionFiles();
         String clauses = Files.readString(ROOT.resolve("ontology/clauses.ttl"), StandardCharsets.UTF_8);

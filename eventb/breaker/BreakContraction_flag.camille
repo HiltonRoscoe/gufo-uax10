@@ -1,0 +1,36 @@
+machine BreakContraction_flag /* The concrete event sets brokenFlag as the phase becomes broken. */
+
+refines BreakContraction
+
+sees Uax10Breaker
+
+variables
+  phase /* Retained from BreakContraction. */
+  brokenFlag /* True exactly when the phase is broken. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag brokenFlag∈BOOL
+  @glue (brokenFlag=TRUE)⇔(phase=broken) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag brokenFlag ≔ FALSE
+  end
+
+  event breakContraction /* The breaker and the sequence stay distinct. Afterwards the phase is broken. */
+  refines breakContraction
+  any sequence breaker
+  where
+  @grd_phase phase=pending
+  @grd_sequence sequence∈Input
+  @grd_breaker breaker∈Breaker
+  @grd_distinct sequence≠breaker
+  then
+  @act_phase phase ≔ broken
+  @act_flag brokenFlag ≔ TRUE
+  end
+
+end

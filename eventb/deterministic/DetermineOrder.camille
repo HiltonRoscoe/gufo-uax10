@@ -1,0 +1,26 @@
+machine DetermineOrder /* A deterministic sort. Afterwards the output order is unique for the input. */
+
+sees Uax10Deterministic
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event settle /* A tie-break beyond collation equality makes one output order. Which sorting algorithm is used is a separate sentence. */
+  any ordering
+  where
+  @grd_phase phase=pending
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ unique
+  end
+
+end

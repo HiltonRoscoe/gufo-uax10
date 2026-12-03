@@ -1,0 +1,14 @@
+context Uax10Deterministic /* Clause A.2. Ordering is uax10:StringOrdering. Phase is machine state. The event is not a stable sort and not a particular sorting algorithm. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Ordering /* Individuals of uax10:StringOrdering. The unique output order. The event is not that ordering. */
+
+constants
+  pending
+  unique
+
+axioms
+  @phases partition(Phase,{pending},{unique}) /* The two phases are distinct and exhaust Phase. */
+
+end

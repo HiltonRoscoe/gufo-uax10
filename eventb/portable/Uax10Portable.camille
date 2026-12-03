@@ -1,0 +1,16 @@
+context Uax10Portable /* Clause A.4. Setting is uax10:ParametricSetting. Portable is uax10:PortableComparison, a subclass of string ordering, and this set is not every string ordering. Version is machine state for the table version. It is not a gUFO class. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Setting /* Individuals of uax10:ParametricSetting. The settings two implementations share. */
+  Portable /* Individuals of uax10:PortableComparison. Not the whole of uax10:StringOrdering. A tailored table is not portable merely by being a string ordering. */
+  Version /* Machine state for the collation version the two implementations share. Not a gUFO class. */
+
+constants
+  pending
+  agreed
+
+axioms
+  @phases partition(Phase,{pending},{agreed}) /* The two phases are distinct and exhaust Phase. */
+
+end

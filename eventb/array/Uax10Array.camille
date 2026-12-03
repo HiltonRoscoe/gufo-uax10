@@ -1,0 +1,55 @@
+context Uax10Array /* Clause 7.2. Each set is one closure class. Contiguous and discontiguous matches stay apart. Primary, variable, and the element set stay apart. Explicit mappings, implicit weights, Hangul syllables, and ill-formed inputs stay apart. Weighting is the three current options and no other. Form and Phase are machine state. Form is not a class from the normalization annex. */
+
+sets
+  Phase /* Walk phases. Not a gUFO class. */
+  Form /* Normalized form or not. Machine state. */
+  Input /* uax10:CollationInput. */
+  Contiguous /* uax10:ContiguousMatch. Not a discontiguous match. */
+  Discontiguous /* uax10:DiscontiguousMatch. Not a contiguous match. */
+  Unblocked /* uax10:UnblockedNonStarter. */
+  Blocking /* uax10:BlockingContext. */
+  Element /* uax10:CollationElement. */
+  Primary /* uax10:PrimaryCollationElement. */
+  Variable /* uax10:VariableCollationElement. */
+  Explicit /* uax10:ExplicitWeightMapping. */
+  Implicit /* uax10:ImplicitWeight. */
+  Hangul /* uax10:HangulSyllableCollation. */
+  IllFormed /* uax10:IllFormedCodeUnitSequence. */
+  Array /* uax10:CollationElementArray. The array is not the element. */
+  Weighting /* The three current variable-weight options. */
+
+constants
+  awaiting
+  contiguous
+  matched
+  fetched
+  weighted
+  arrayed
+  nfd
+  other
+  nonIgnorable
+  blanked
+  shifted
+
+axioms
+  @phases partition(Phase,{awaiting},{contiguous},{matched},{fetched},{weighted},{arrayed}) /* The six phases are distinct and exhaust Phase. */
+  @awaiting_contiguous awaiting≠contiguous
+  @awaiting_matched awaiting≠matched
+  @awaiting_fetched awaiting≠fetched
+  @awaiting_weighted awaiting≠weighted
+  @awaiting_arrayed awaiting≠arrayed
+  @contiguous_matched contiguous≠matched
+  @contiguous_fetched contiguous≠fetched
+  @contiguous_weighted contiguous≠weighted
+  @contiguous_arrayed contiguous≠arrayed
+  @matched_fetched matched≠fetched
+  @matched_weighted matched≠weighted
+  @matched_arrayed matched≠arrayed
+  @fetched_weighted fetched≠weighted
+  @fetched_arrayed fetched≠arrayed
+  @weighted_arrayed weighted≠arrayed
+  @forms partition(Form,{nfd},{other}) /* nfd is machine state for the normalized form this step requires. other keeps that guard from being the only member of Form. Neither constant is a class from the normalization annex. */
+  @nfd_other nfd≠other
+  @weighting partition(Weighting,{nonIgnorable},{blanked},{shifted}) /* The three current options, and no other. Shift-Trimmed and IgnoreSP are not members. */
+
+end

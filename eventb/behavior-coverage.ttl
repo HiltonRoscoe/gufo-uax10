@@ -1,0 +1,1867 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+
+# Sentences of UTS #10 considered for Rodin.
+# Not part of the reasoned ontology. collation.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the collation module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/uax10#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Unicode Collation Algorithm Event-B coverage"@en ;
+    rdfs:comment "Sentences of UTS #10 considered for Rodin. Developments are the directories under eventb/."@en .
+
+uax10:EventB-normalize-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-normalize-each-string" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Normalize.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition raw normalized. Axiom phases partitions Phase into raw and normalized. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "normalize phase"@en .
+
+uax10:EventB-normalize-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-normalize-each-string" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10Normalize.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. Individuals of uax10:CollationInput. The string before the step and the string after it are both inputs, and they stay distinct."@en ;
+    rdfs:label "normalize Input"@en .
+
+uax10:EventB-normalize-normalize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-normalize-each-string" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "NormalizeString.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:guard "rawInput∈Input" ;
+    ebcov:guard "normalizedInput∈Input" ;
+    ebcov:guard "rawInput≠normalizedInput" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#StringNormalization; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Transition; claim: raw, after normalized. Clause 7.1 replaces an input with the normalized form before weights are looked up. The normalized form is the phase normalized. That phase is machine state, not a class taken from the cited normalization annex. The input before the event and the input after it stay distinct individuals."@en ;
+    rdfs:label "normalize normalize"@en .
+
+uax10:EventB-normalize-normalize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-normalize-each-string" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "NormalizeString_flag.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:guard "rawInput∈Input" ;
+    ebcov:guard "normalizedInput∈Input" ;
+    ebcov:guard "rawInput≠normalizedInput" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:action "normalizedFlag ≔ TRUE" ;
+    ebcov:refines "normalize" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#StringNormalization; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Transition; claim: raw, after normalized. The concrete event sets normalizedFlag as the phase becomes normalized."@en ;
+    rdfs:label "normalize normalize refinement"@en .
+
+uax10:EventB-normalize-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-normalize-each-string" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NormalizeString_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals normalized exactly when normalizedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "normalize gluing invariant"@en .
+
+uax10:EventB-normalize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-normalize-each-string" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NormalizeString_flag.bum" ;
+    ebcov:rodinElement "normalizedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase normalized. normalizedFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "normalize flag"@en .
+
+uax10:EventB-run-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Run.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending ordered. Axiom phases partitions Phase into pending and ordered. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "run phase"@en .
+
+uax10:EventB-run-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10Run.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. Individuals of uax10:CollationInput. The two strings the run orders."@en ;
+    rdfs:label "run Input"@en .
+
+uax10:EventB-run-table a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationElementTable ;
+    ebcov:rodinComponent "Uax10Run.buc" ;
+    ebcov:rodinElement "Table" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementTable; class: Classification; claim: carrier set. Individuals of uax10:CollationElementTable. The table the run uses. Default and tailored tables stay in their own developments, not one merged set here."@en ;
+    rdfs:label "run Table"@en .
+
+uax10:EventB-run-ordering a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "Uax10Run.buc" ;
+    ebcov:rodinElement "Ordering" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Classification; claim: carrier set. Individuals of uax10:StringOrdering. The ordering the run produces. It is not the run."@en ;
+    rdfs:label "run Ordering"@en .
+
+uax10:EventB-run-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "OrderInputs.bum" ;
+    ebcov:rodinElement "order" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Input" ;
+    ebcov:guard "right∈Input" ;
+    ebcov:guard "table∈Table" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ ordered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationRun; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after ordered. Clauses 7 and 1.9 take two inputs and a collation element table and produce a string ordering. The phase moves from pending to ordered. The ordering parameter is not the run, and this event is not the sort key."@en ;
+    rdfs:label "run order"@en .
+
+uax10:EventB-run-order-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "OrderInputs_flag.bum" ;
+    ebcov:rodinElement "order" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Input" ;
+    ebcov:guard "right∈Input" ;
+    ebcov:guard "table∈Table" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ ordered" ;
+    ebcov:action "orderedFlag ≔ TRUE" ;
+    ebcov:refines "order" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationRun; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after ordered. The concrete event sets orderedFlag as the phase becomes ordered."@en ;
+    rdfs:label "run order refinement"@en .
+
+uax10:EventB-run-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OrderInputs_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals ordered exactly when orderedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "run gluing invariant"@en .
+
+uax10:EventB-run-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OrderInputs_flag.bum" ;
+    ebcov:rodinElement "orderedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase ordered. orderedFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "run flag"@en .
+
+uax10:EventB-merge-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-merging-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Merge.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending combined. Axiom phases partitions Phase into pending and combined. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "merge phase"@en .
+
+uax10:EventB-merge-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-merging-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "Uax10Merge.buc" ;
+    ebcov:rodinElement "Key" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Classification; claim: carrier set. Individuals of uax10:SortKey. The field keys and the combined key are different individuals of this class."@en ;
+    rdfs:label "merge Key"@en .
+
+uax10:EventB-merge-separator a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-merging-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Merge.buc" ;
+    ebcov:rodinElement "Separator" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for the separator used when field strings are concatenated. Not a gUFO class."@en ;
+    rdfs:label "merge Separator"@en .
+
+uax10:EventB-merge-merge a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-merging-sort-keys" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "MergeKeys.bum" ;
+    ebcov:rodinElement "merge" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "merged∈Key" ;
+    ebcov:guard "separator∈Separator" ;
+    ebcov:guard "separator=fffe" ;
+    ebcov:guard "left≠merged" ;
+    ebcov:guard "right≠merged" ;
+    ebcov:action "phase ≔ combined" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyMerge; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Transition; claim: pending, after combined. Clause 1.6 merges field keys so that levels stay uniform across fields. Since this version, concatenating the field strings with the reserved separator has that effect. The separator is machine state. The combined key stays distinct from each field key. Sequential field-by-field comparison and a weak-first order are not this after-state."@en ;
+    rdfs:label "merge merge"@en .
+
+uax10:EventB-merge-merge-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-merging-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "MergeKeys_flag.bum" ;
+    ebcov:rodinElement "merge" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "merged∈Key" ;
+    ebcov:guard "separator∈Separator" ;
+    ebcov:guard "separator=fffe" ;
+    ebcov:guard "left≠merged" ;
+    ebcov:guard "right≠merged" ;
+    ebcov:action "phase ≔ combined" ;
+    ebcov:action "combinedFlag ≔ TRUE" ;
+    ebcov:refines "merge" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyMerge; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Transition; claim: pending, after combined. The concrete event sets combinedFlag as the phase becomes combined."@en ;
+    rdfs:label "merge merge refinement"@en .
+
+uax10:EventB-merge-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-merging-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MergeKeys_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals combined exactly when combinedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "merge gluing invariant"@en .
+
+uax10:EventB-merge-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-6-merging-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MergeKeys_flag.bum" ;
+    ebcov:rodinElement "combinedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase combined. combinedFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "merge flag"@en .
+
+uax10:EventB-preprocess-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-4-preprocessing" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Preprocess.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending rewrittenForm. Axiom phases partitions Phase into pending and rewrittenForm. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "preprocess phase"@en .
+
+uax10:EventB-preprocess-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-4-preprocessing" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10Preprocess.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. Individuals of uax10:CollationInput. The original text and the rewritten text are both inputs."@en ;
+    rdfs:label "preprocess Input"@en .
+
+uax10:EventB-preprocess-rewrite a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-4-preprocessing" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "PreprocessInput.bum" ;
+    ebcov:rodinElement "rewrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "original∈Input" ;
+    ebcov:guard "rewritten∈Input" ;
+    ebcov:guard "original≠rewritten" ;
+    ebcov:action "phase ≔ rewrittenForm" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#Preprocessing; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Transition; claim: pending, after rewrittenForm. Clause 8.4 rewrites an input before the four steps, and the later comparison sees the rewritten string. The phase rewrittenForm is that after-state. The original and the rewritten string stay distinct individuals. Which rewriting is chosen is a separate sentence."@en ;
+    rdfs:label "preprocess rewrite"@en .
+
+uax10:EventB-preprocess-rewrite-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-4-preprocessing" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "PreprocessInput_flag.bum" ;
+    ebcov:rodinElement "rewrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "original∈Input" ;
+    ebcov:guard "rewritten∈Input" ;
+    ebcov:guard "original≠rewritten" ;
+    ebcov:action "phase ≔ rewrittenForm" ;
+    ebcov:action "rewrittenFlag ≔ TRUE" ;
+    ebcov:refines "rewrite" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#Preprocessing; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Transition; claim: pending, after rewrittenForm. The concrete event sets rewrittenFlag as the phase becomes rewrittenForm."@en ;
+    rdfs:label "preprocess rewrite refinement"@en .
+
+uax10:EventB-preprocess-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-4-preprocessing" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PreprocessInput_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals rewrittenForm exactly when rewrittenFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "preprocess gluing invariant"@en .
+
+uax10:EventB-preprocess-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-4-preprocessing" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PreprocessInput_flag.bum" ;
+    ebcov:rodinElement "rewrittenFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase rewrittenForm. rewrittenFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "preprocess flag"@en .
+
+uax10:EventB-fold-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Fold.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition unfolded folded. Axiom phases partitions Phase into unfolded and folded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "fold phase"@en .
+
+uax10:EventB-fold-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10Fold.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. Individuals of uax10:CollationInput. The string being folded. The folded value is not a sort key."@en ;
+    rdfs:label "fold Input"@en .
+
+uax10:EventB-fold-level a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationLevel ;
+    ebcov:rodinComponent "Uax10Fold.buc" ;
+    ebcov:rodinElement "Level" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationLevel; class: Classification; claim: carrier set. Individuals of uax10:CollationLevel. The strength of the fold. The four named levels are members. The set is not closed."@en ;
+    rdfs:label "fold Level"@en .
+
+uax10:EventB-fold-weighting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:VariableWeighting ;
+    ebcov:rodinComponent "Uax10Fold.buc" ;
+    ebcov:rodinElement "Weighting" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableWeighting; class: Classification; claim: carrier set. The three current variable-weight options, every individual of the enumeration and no other."@en ;
+    rdfs:label "fold Weighting"@en .
+
+uax10:EventB-fold-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Fold.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for the normalized form folding requires first. Not a class from the normalization annex."@en ;
+    rdfs:label "fold Form"@en .
+
+uax10:EventB-fold-fold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "FoldString.bum" ;
+    ebcov:rodinElement "fold" ;
+    ebcov:guard "phase=unfolded" ;
+    ebcov:guard "input∈Input" ;
+    ebcov:guard "normForm∈Form" ;
+    ebcov:guard "normForm=nfd" ;
+    ebcov:guard "strength∈Level" ;
+    ebcov:guard "option∈Weighting" ;
+    ebcov:action "phase ≔ folded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationFolding; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Transition; claim: unfolded, after folded. Clause 11.1 reduces a string to the weight information a search uses, after the normalized form, at a chosen strength and a current variable-weight option. The after-state is the phase folded. That phase is machine state. The folded value is not a sort key, so the carrier is the input string and not uax10:SortKey. No locale mapping table is copied."@en ;
+    rdfs:label "fold fold"@en .
+
+uax10:EventB-fold-fold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "FoldString_flag.bum" ;
+    ebcov:rodinElement "fold" ;
+    ebcov:guard "phase=unfolded" ;
+    ebcov:guard "input∈Input" ;
+    ebcov:guard "normForm∈Form" ;
+    ebcov:guard "normForm=nfd" ;
+    ebcov:guard "strength∈Level" ;
+    ebcov:guard "option∈Weighting" ;
+    ebcov:action "phase ≔ folded" ;
+    ebcov:action "foldedFlag ≔ TRUE" ;
+    ebcov:refines "fold" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationFolding; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Transition; claim: unfolded, after folded. The concrete event sets foldedFlag as the phase becomes folded."@en ;
+    rdfs:label "fold fold refinement"@en .
+
+uax10:EventB-fold-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FoldString_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals folded exactly when foldedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "fold gluing invariant"@en .
+
+uax10:EventB-fold-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FoldString_flag.bum" ;
+    ebcov:rodinElement "foldedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase folded. foldedFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "fold flag"@en .
+
+uax10:EventB-stable-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Stable.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending kept. Axiom phases partitions Phase into pending and kept. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "stable phase"@en .
+
+uax10:EventB-stable-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "Uax10Stable.buc" ;
+    ebcov:rodinElement "Key" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Classification; claim: carrier set. Individuals of uax10:SortKey. The keys that compared equal."@en ;
+    rdfs:label "stable Key"@en .
+
+uax10:EventB-stable-equality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:LevelEquality ;
+    ebcov:rodinComponent "Uax10Stable.buc" ;
+    ebcov:rodinElement "Equality" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#LevelEquality; class: Classification; claim: carrier set. Individuals of uax10:LevelEquality. The enabling comparison. Level-less-than is not a member of this set."@en ;
+    rdfs:label "stable Equality"@en .
+
+uax10:EventB-stable-ordering a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "Uax10Stable.buc" ;
+    ebcov:rodinElement "Ordering" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Classification; claim: carrier set. Individuals of uax10:StringOrdering. The order that keeps the original record order."@en ;
+    rdfs:label "stable Ordering"@en .
+
+uax10:EventB-stable-record a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Stable.buc" ;
+    ebcov:rodinElement "Record" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for a monotonically increasing record number. Not a gUFO class."@en ;
+    rdfs:label "stable Record"@en .
+
+uax10:EventB-stable-tieBreak a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "StableTie.bum" ;
+    ebcov:rodinElement "tieBreak" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "earlier∈Record" ;
+    ebcov:guard "later∈Record" ;
+    ebcov:guard "earlier≠later" ;
+    ebcov:guard "comparison∈Equality" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ kept" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#StableSort; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after kept. Clause A.1.1 forces a stable order by comparing a monotonically increasing record number when the collation comparison says the keys are equal. The record number is machine state. The earlier record and the later record stay distinct. The comparison event stays disjoint from this event."@en ;
+    rdfs:label "stable tieBreak"@en .
+
+uax10:EventB-stable-tieBreak-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "StableTie_flag.bum" ;
+    ebcov:rodinElement "tieBreak" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "earlier∈Record" ;
+    ebcov:guard "later∈Record" ;
+    ebcov:guard "earlier≠later" ;
+    ebcov:guard "comparison∈Equality" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ kept" ;
+    ebcov:action "keptFlag ≔ TRUE" ;
+    ebcov:refines "tieBreak" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#StableSort; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after kept. The concrete event sets keptFlag as the phase becomes kept."@en ;
+    rdfs:label "stable tieBreak refinement"@en .
+
+uax10:EventB-stable-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StableTie_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals kept exactly when keptFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "stable gluing invariant"@en .
+
+uax10:EventB-stable-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StableTie_flag.bum" ;
+    ebcov:rodinElement "keptFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase kept. keptFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "stable flag"@en .
+
+uax10:EventB-deterministic-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-2-deterministic-sort" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Deterministic.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending unique. Axiom phases partitions Phase into pending and unique. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "deterministic phase"@en .
+
+uax10:EventB-deterministic-ordering a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-2-deterministic-sort" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "Uax10Deterministic.buc" ;
+    ebcov:rodinElement "Ordering" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Classification; claim: carrier set. Individuals of uax10:StringOrdering. The unique output order. The event is not that ordering."@en ;
+    rdfs:label "deterministic Ordering"@en .
+
+uax10:EventB-deterministic-settle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-2-deterministic-sort" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "DetermineOrder.bum" ;
+    ebcov:rodinElement "settle" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ unique" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#DeterministicSort; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after unique. Clause A.2 is a sort whose tie-break makes the output order unique. The phase moves from pending to unique. The ordering parameter stays distinct from the event. A stable sort is not identified with this event."@en ;
+    rdfs:label "deterministic settle"@en .
+
+uax10:EventB-deterministic-settle-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-2-deterministic-sort" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "DetermineOrder_flag.bum" ;
+    ebcov:rodinElement "settle" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ unique" ;
+    ebcov:action "uniqueFlag ≔ TRUE" ;
+    ebcov:refines "settle" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#DeterministicSort; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after unique. The concrete event sets uniqueFlag as the phase becomes unique."@en ;
+    rdfs:label "deterministic settle refinement"@en .
+
+uax10:EventB-deterministic-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-2-deterministic-sort" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DetermineOrder_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals unique exactly when uniqueFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "deterministic gluing invariant"@en .
+
+uax10:EventB-deterministic-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-2-deterministic-sort" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DetermineOrder_flag.bum" ;
+    ebcov:rodinElement "uniqueFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase unique. uniqueFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "deterministic flag"@en .
+
+uax10:EventB-portable-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Portable.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending agreed. Axiom phases partitions Phase into pending and agreed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "portable phase"@en .
+
+uax10:EventB-portable-setting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:ParametricSetting ;
+    ebcov:rodinComponent "Uax10Portable.buc" ;
+    ebcov:rodinElement "Setting" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ParametricSetting; class: Classification; claim: carrier set. Individuals of uax10:ParametricSetting. The settings two implementations share."@en ;
+    rdfs:label "portable Setting"@en .
+
+uax10:EventB-portable-portable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:PortableComparison ;
+    ebcov:rodinComponent "Uax10Portable.buc" ;
+    ebcov:rodinElement "Portable" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#PortableComparison; class: Classification; claim: carrier set. Individuals of uax10:PortableComparison. Not the whole of uax10:StringOrdering. A tailored table is not portable merely by being a string ordering."@en ;
+    rdfs:label "portable Portable"@en .
+
+uax10:EventB-portable-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Portable.buc" ;
+    ebcov:rodinElement "Version" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for the collation version the two implementations share. Not a gUFO class."@en ;
+    rdfs:label "portable Version"@en .
+
+uax10:EventB-portable-agree a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:PortableComparison ;
+    ebcov:rodinComponent "AgreeOrder.bum" ;
+    ebcov:rodinElement "agree" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "settings∈Setting" ;
+    ebcov:guard "version∈Version" ;
+    ebcov:guard "ordering∈Portable" ;
+    ebcov:action "phase ≔ agreed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#PortableComparison; class: Transition; claim: pending, after agreed. Clause A.4 says the same settings and the same version yield the same order. There is no event class for that comparison. The carrier is uax10:PortableComparison. The version is machine state. The ordering is not the whole of string ordering."@en ;
+    rdfs:label "portable agree"@en .
+
+uax10:EventB-portable-agree-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:PortableComparison ;
+    ebcov:rodinComponent "AgreeOrder_flag.bum" ;
+    ebcov:rodinElement "agree" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "settings∈Setting" ;
+    ebcov:guard "version∈Version" ;
+    ebcov:guard "ordering∈Portable" ;
+    ebcov:action "phase ≔ agreed" ;
+    ebcov:action "agreedFlag ≔ TRUE" ;
+    ebcov:refines "agree" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#PortableComparison; class: Transition; claim: pending, after agreed. The concrete event sets agreedFlag as the phase becomes agreed."@en ;
+    rdfs:label "portable agree refinement"@en .
+
+uax10:EventB-portable-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AgreeOrder_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals agreed exactly when agreedFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "portable gluing invariant"@en .
+
+uax10:EventB-portable-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AgreeOrder_flag.bum" ;
+    ebcov:rodinElement "agreedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase agreed. agreedFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "portable flag"@en .
+
+uax10:EventB-breaker-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Breaker.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending broken. Axiom phases partitions Phase into pending and broken. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "breaker phase"@en .
+
+uax10:EventB-breaker-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10Breaker.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. Individuals of uax10:CollationInput. The sequence that would have been a contraction."@en ;
+    rdfs:label "breaker Input"@en .
+
+uax10:EventB-breaker-breaker a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:ContractionBreaker ;
+    ebcov:rodinComponent "Uax10Breaker.buc" ;
+    ebcov:rodinElement "Breaker" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ContractionBreaker; class: Classification; claim: carrier set. Individuals of uax10:ContractionBreaker. The starter placed in the sequence. It is not the sequence."@en ;
+    rdfs:label "breaker Breaker"@en .
+
+uax10:EventB-breaker-breakContraction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:ContractionBreaker ;
+    ebcov:rodinComponent "BreakContraction.bum" ;
+    ebcov:rodinElement "breakContraction" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "sequence∈Input" ;
+    ebcov:guard "breaker∈Breaker" ;
+    ebcov:guard "sequence≠breaker" ;
+    ebcov:action "phase ≔ broken" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ContractionBreaker; class: Transition; claim: pending, after broken. Clause 8.3 places a contraction breaker in a sequence so the sequence is not a contraction match. There is no event class for that insertion. The breaker and the sequence stay distinct individuals. The after-state is the phase broken, which is machine state."@en ;
+    rdfs:label "breaker breakContraction"@en .
+
+uax10:EventB-breaker-breakContraction-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:ContractionBreaker ;
+    ebcov:rodinComponent "BreakContraction_flag.bum" ;
+    ebcov:rodinElement "breakContraction" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "sequence∈Input" ;
+    ebcov:guard "breaker∈Breaker" ;
+    ebcov:guard "sequence≠breaker" ;
+    ebcov:action "phase ≔ broken" ;
+    ebcov:action "brokenFlag ≔ TRUE" ;
+    ebcov:refines "breakContraction" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ContractionBreaker; class: Transition; claim: pending, after broken. The concrete event sets brokenFlag as the phase becomes broken."@en ;
+    rdfs:label "breaker breakContraction refinement"@en .
+
+uax10:EventB-breaker-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BreakContraction_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals broken exactly when brokenFlag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "breaker gluing invariant"@en .
+
+uax10:EventB-breaker-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BreakContraction_flag.bum" ;
+    ebcov:rodinElement "brokenFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of phase broken. brokenFlag is machine state, not a gUFO class."@en ;
+    rdfs:label "breaker flag"@en .
+
+uax10:EventB-tailor-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Tailor.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending tailored. Axiom phases partitions Phase. The constants are machine state."@en ;
+    rdfs:label "tailor phase"@en .
+
+uax10:EventB-tailor-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:DefaultUnicodeCollationElementTable ;
+    ebcov:rodinComponent "Uax10Tailor.buc" ;
+    ebcov:rodinElement "DefaultTable" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#DefaultUnicodeCollationElementTable; class: Classification; claim: carrier set. The base table. It is not a member of the tailored set."@en ;
+    rdfs:label "tailor default table"@en .
+
+uax10:EventB-tailor-tailored a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:TailoredCollationElementTable ;
+    ebcov:rodinComponent "Uax10Tailor.buc" ;
+    ebcov:rodinElement "Tailored" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#TailoredCollationElementTable; class: Classification; claim: carrier set. The result table. The set does not include the default table."@en ;
+    rdfs:label "tailor result table"@en .
+
+uax10:EventB-tailor-weighting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:VariableWeighting ;
+    ebcov:rodinComponent "Uax10Tailor.buc" ;
+    ebcov:rodinElement "Weighting" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableWeighting; class: Classification; claim: enumeration nonIgnorable blanked shifted. Axiom weighting copies every current option and no other. The retired options are not constants of this context."@en ;
+    rdfs:label "tailor weighting enumeration"@en .
+
+uax10:EventB-tailor-level a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationLevel ;
+    ebcov:rodinComponent "Uax10Tailor.buc" ;
+    ebcov:rodinElement "Level" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationLevel; class: Classification; claim: carrier set. The four named levels are members. The axioms do not say they are the only levels."@en ;
+    rdfs:label "tailor level carrier"@en .
+
+uax10:EventB-tailor-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:TailoredCollationElementTable ;
+    ebcov:rodinComponent "TailorTable.bum" ;
+    ebcov:rodinElement "tailor" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "base∈DefaultTable" ;
+    ebcov:guard "result∈Tailored" ;
+    ebcov:action "phase ≔ tailored" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#Tailoring; carrier: https://hiltonroscoe.com/ns/gufo/uax10#TailoredCollationElementTable; class: Transition; claim: pending, after tailored. Clause 8 changes a base table into a tailored table. The base stays in the default set and the result stays in the tailored set. The kind of row change is a separate sentence."@en ;
+    rdfs:label "tailor event"@en .
+
+uax10:EventB-tailor-event-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:TailoredCollationElementTable ;
+    ebcov:rodinComponent "TailorTable_flag.bum" ;
+    ebcov:rodinElement "tailor" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "base∈DefaultTable" ;
+    ebcov:guard "result∈Tailored" ;
+    ebcov:guard "option∈Weighting" ;
+    ebcov:guard "level∈Level" ;
+    ebcov:action "phase ≔ tailored" ;
+    ebcov:action "tailoredFlag ≔ TRUE" ;
+    ebcov:action "choice ≔ option" ;
+    ebcov:action "strength ≔ level" ;
+    ebcov:refines "tailor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#Tailoring; carrier: https://hiltonroscoe.com/ns/gufo/uax10#TailoredCollationElementTable; class: Transition; claim: pending, after tailored. Clause 8.1 applies a parametric setting. The concrete event stores the selected current variable-weight option and the selected level. No locale-data class is named. The initial values, before this event, are shifted and tertiary."@en ;
+    rdfs:label "tailor refinement"@en .
+
+uax10:EventB-tailor-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TailorTable_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals tailored exactly when tailoredFlag is true. The flag is machine state."@en ;
+    rdfs:label "tailor gluing invariant"@en .
+
+uax10:EventB-tailor-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:VariableWeighting ;
+    ebcov:rodinComponent "TailorTable_flag.bum" ;
+    ebcov:rodinElement "choice" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableWeighting; class: Transition; claim: choice holds the selected option, and starts as shifted. choice is machine state for the option in force. Initialisation sets shifted, the UCA default, and tertiary, the default strength. The event replaces those values. The variables are not a second class and not a functional property rewritten in the ontology."@en ;
+    rdfs:label "tailor choice"@en .
+
+uax10:EventB-array-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition awaiting contiguous matched fetched weighted arrayed. Axiom phases partitions Phase. The constants are machine state, not a gUFO class. The pairwise inequalities repeat that the phases are distinct."@en ;
+    rdfs:label "array phase"@en .
+
+uax10:EventB-array-set-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. The string the walk reads."@en ;
+    rdfs:label "array Input"@en .
+
+uax10:EventB-array-set-contiguous a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:ContiguousMatch ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Contiguous" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ContiguousMatch; class: Classification; claim: carrier set. A contiguous match. Discontiguous matches are not members."@en ;
+    rdfs:label "array Contiguous"@en .
+
+uax10:EventB-array-set-discontiguous a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:DiscontiguousMatch ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Discontiguous" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#DiscontiguousMatch; class: Classification; claim: carrier set. A discontiguous match. Contiguous matches are not members."@en ;
+    rdfs:label "array Discontiguous"@en .
+
+uax10:EventB-array-set-unblocked a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:UnblockedNonStarter ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Unblocked" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#UnblockedNonStarter; class: Classification; claim: carrier set. A non-starter that is not blocked."@en ;
+    rdfs:label "array Unblocked"@en .
+
+uax10:EventB-array-set-blocking a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:BlockingContext ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Blocking" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#BlockingContext; class: Classification; claim: carrier set. A context that blocks a non-starter."@en ;
+    rdfs:label "array Blocking"@en .
+
+uax10:EventB-array-set-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationElement ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElement; class: Classification; claim: carrier set. A collation element. The array is a different set."@en ;
+    rdfs:label "array Element"@en .
+
+uax10:EventB-array-set-primary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:PrimaryCollationElement ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Primary" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#PrimaryCollationElement; class: Classification; claim: carrier set. A primary element. Implicit, Hangul, and ill-formed replacement elements are taken from this set so they are not ignorable primaries."@en ;
+    rdfs:label "array Primary"@en .
+
+uax10:EventB-array-set-variable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:VariableCollationElement ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Variable" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableCollationElement; class: Classification; claim: carrier set. A variable element, the only element the three reset events take."@en ;
+    rdfs:label "array Variable"@en .
+
+uax10:EventB-array-set-explicit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:ExplicitWeightMapping ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Explicit" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ExplicitWeightMapping; class: Classification; claim: carrier set. An explicit table mapping."@en ;
+    rdfs:label "array Explicit"@en .
+
+uax10:EventB-array-set-implicit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:ImplicitWeight ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Implicit" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ImplicitWeight; class: Classification; claim: carrier set. An implicit weight for a code point the table does not list."@en ;
+    rdfs:label "array Implicit"@en .
+
+uax10:EventB-array-set-hangul a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:HangulSyllableCollation ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Hangul" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#HangulSyllableCollation; class: Classification; claim: carrier set. The derived mapping of a Hangul syllable."@en ;
+    rdfs:label "array Hangul"@en .
+
+uax10:EventB-array-set-illformed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:IllFormedCodeUnitSequence ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "IllFormed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#IllFormedCodeUnitSequence; class: Classification; claim: carrier set. An ill-formed input. It is not a well-formed input merely by sharing a parameter."@en ;
+    rdfs:label "array IllFormed"@en .
+
+uax10:EventB-array-set-array a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationElementArray ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Array" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArray; class: Classification; claim: carrier set. The array the pass produces. It is not the element and not the walk event."@en ;
+    rdfs:label "array Array"@en .
+
+uax10:EventB-array-set-weighting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:VariableWeighting ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Weighting" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableWeighting; class: Classification; claim: carrier set. The three current options, every individual and no other."@en ;
+    rdfs:label "array Weighting"@en .
+
+uax10:EventB-array-set-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Array.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for the normalized form. Not a class from the normalization annex."@en ;
+    rdfs:label "array Form"@en .
+
+uax10:EventB-array-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:CollationElementArray ;
+    ebcov:rodinComponent "FormArray.bum" ;
+    ebcov:rodinElement "form" ;
+    ebcov:guard "phase∈{awaiting,contiguous,matched,fetched,weighted}" ;
+    ebcov:action "phase:∈{contiguous,matched,fetched,weighted,arrayed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArray; class: Transition; claim: phase in awaiting contiguous matched fetched or weighted, after contiguous or matched or fetched or weighted or arrayed. Clause 7.2 walks a normalized string and produces a collation element array. The abstract step ends in one of the later phases of one pass. The concrete events are that pass, in order: contiguous match, discontiguous extension or a blocked stop, fetch, variable weighting, append."@en ;
+    rdfs:label "array formation step"@en .
+
+uax10:EventB-array-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:ContiguousMatch ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "matchContiguous" ;
+    ebcov:guard "phase=awaiting" ;
+    ebcov:guard "normForm∈Form" ;
+    ebcov:guard "normForm=nfd" ;
+    ebcov:guard "input∈Input" ;
+    ebcov:guard "span∈Contiguous" ;
+    ebcov:action "phase ≔ contiguous" ;
+    ebcov:action "contiguousFlag ≔ TRUE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ContiguousMatch; class: Transition; claim: awaiting, after contiguous. The pass is enabled only for the normalized form. It takes the longest contiguous match. A contraction is that longest match when the table has one, which is why it is taken before a shorter simple mapping. The normalized form is machine state."@en ;
+    rdfs:label "matchContiguous"@en .
+
+uax10:EventB-array-extend a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:DiscontiguousMatch ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "extendDiscontiguous" ;
+    ebcov:guard "phase=contiguous" ;
+    ebcov:guard "unblocked∈Unblocked" ;
+    ebcov:guard "discontiguous∈Discontiguous" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ TRUE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#DiscontiguousMatch; class: Transition; claim: contiguous, after matched. After the contiguous match, unblocked non-starters extend it. The discontiguous match stays a different carrier from the contiguous match."@en ;
+    rdfs:label "extendDiscontiguous"@en .
+
+uax10:EventB-array-blocked a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:BlockingContext ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "keepBlocked" ;
+    ebcov:guard "phase=contiguous" ;
+    ebcov:guard "blocked∈Blocking" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ TRUE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#BlockingContext; class: Transition; claim: contiguous, after matched. A blocked non-starter does not extend the match. The blocking context is the enabling condition, and the phase still advances so the pass can fetch an element."@en ;
+    rdfs:label "keepBlocked"@en .
+
+uax10:EventB-array-explicit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:ExplicitWeightMapping ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "fetchExplicit" ;
+    ebcov:guard "phase=matched" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "mapping∈Explicit" ;
+    ebcov:action "phase ≔ fetched" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ TRUE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ExplicitWeightMapping; class: Transition; claim: matched, after fetched. The table's explicit mapping supplies the element. The mapping individual is not the element."@en ;
+    rdfs:label "fetchExplicit"@en .
+
+uax10:EventB-array-implicit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:clauseNumber "10-1-2-unassigned-and-other-code-points" ;
+    ebcov:clauseNumber "10-1-3-implicit-weights" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:ImplicitWeight ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "fetchImplicit" ;
+    ebcov:guard "phase=matched" ;
+    ebcov:guard "element∈Primary" ;
+    ebcov:guard "implicit∈Implicit" ;
+    ebcov:action "phase ≔ fetched" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ TRUE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ImplicitWeight; class: Transition; claim: matched, after fetched. A code point the table does not list, including an unassigned code point, receives a derived primary element. The element parameter is a primary element, so the derived weight is not an ignorable primary. The scalar formula is not a second phase."@en ;
+    rdfs:label "fetchImplicit"@en .
+
+uax10:EventB-array-hangul a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:clauseNumber "10-1-6-hangul-collation" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:HangulSyllableCollation ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "fetchHangul" ;
+    ebcov:guard "phase=matched" ;
+    ebcov:guard "element∈Primary" ;
+    ebcov:guard "syllable∈Hangul" ;
+    ebcov:action "phase ≔ fetched" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ TRUE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#HangulSyllableCollation; class: Transition; claim: matched, after fetched. A Hangul syllable receives a derived primary element from its choseong, jungseong, and jongseong. The syllable arithmetic is not a second phase. The element parameter is a primary element."@en ;
+    rdfs:label "fetchHangul"@en .
+
+uax10:EventB-array-illformed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-1-1-handling-ill-formed-code-unit-sequences" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:IllFormedCodeUnitSequence ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "fetchIllFormed" ;
+    ebcov:guard "phase=matched" ;
+    ebcov:guard "ill∈IllFormed" ;
+    ebcov:guard "element∈Primary" ;
+    ebcov:action "phase ≔ fetched" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ TRUE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#IllFormedCodeUnitSequence; class: Transition; claim: matched, after fetched. When an implementation treats an ill-formed sequence as the replacement mapping, the element is a primary element and not an ignorable primary. Whether the implementation must do that is a separate sentence."@en ;
+    rdfs:label "fetchIllFormed"@en .
+
+uax10:EventB-array-nonignorable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:clauseNumber "4-variable-weighting" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:VariableCollationElement ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "applyNonIgnorable" ;
+    ebcov:guard "phase=fetched" ;
+    ebcov:guard "variable∈Variable" ;
+    ebcov:guard "option∈Weighting" ;
+    ebcov:guard "option=nonIgnorable" ;
+    ebcov:action "phase ≔ weighted" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ TRUE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "choice ≔ option" ;
+    ebcov:action "appliedFlag ≔ TRUE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableCollationElement; class: Transition; claim: fetched, after weighted. Non-ignorable leaves the variable element's weights in place. The option is the current enumeration member, and choice stores it."@en ;
+    rdfs:label "applyNonIgnorable"@en .
+
+uax10:EventB-array-blanked a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:clauseNumber "4-variable-weighting" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:VariableCollationElement ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "applyBlanked" ;
+    ebcov:guard "phase=fetched" ;
+    ebcov:guard "variable∈Variable" ;
+    ebcov:guard "option∈Weighting" ;
+    ebcov:guard "option=blanked" ;
+    ebcov:action "phase ≔ weighted" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ TRUE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "choice ≔ option" ;
+    ebcov:action "appliedFlag ≔ TRUE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableCollationElement; class: Transition; claim: fetched, after weighted. Blanked resets the variable element's weights. The option is the current enumeration member, and choice stores it. The level-by-level zeros are not a second phase."@en ;
+    rdfs:label "applyBlanked"@en .
+
+uax10:EventB-array-shifted a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:clauseNumber "4-variable-weighting" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:VariableCollationElement ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "applyShifted" ;
+    ebcov:guard "phase=fetched" ;
+    ebcov:guard "variable∈Variable" ;
+    ebcov:guard "option∈Weighting" ;
+    ebcov:guard "option=shifted" ;
+    ebcov:action "phase ≔ weighted" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ TRUE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "choice ≔ option" ;
+    ebcov:action "appliedFlag ≔ TRUE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableCollationElement; class: Transition; claim: fetched, after weighted. Shifted resets the variable element and keeps a quaternary distinction. The option is the current enumeration member, and choice stores it. The level-by-level zeros are not a second phase."@en ;
+    rdfs:label "applyShifted"@en .
+
+uax10:EventB-array-pass a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:CollationElement ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "passUnweighted" ;
+    ebcov:guard "phase=fetched" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ weighted" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ TRUE" ;
+    ebcov:action "arrayedFlag ≔ FALSE" ;
+    ebcov:action "appliedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElement; class: Transition; claim: fetched, after weighted. An element that is not reset still finishes the weighting step. The reset events are the ones whose parameter is a variable element. This event does not store a new option."@en ;
+    rdfs:label "passUnweighted"@en .
+
+uax10:EventB-array-append a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:CollationElementArray ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "append" ;
+    ebcov:guard "phase=weighted" ;
+    ebcov:guard "array∈Array" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ arrayed" ;
+    ebcov:action "contiguousFlag ≔ FALSE" ;
+    ebcov:action "matchedFlag ≔ FALSE" ;
+    ebcov:action "fetchedFlag ≔ FALSE" ;
+    ebcov:action "weightedFlag ≔ FALSE" ;
+    ebcov:action "arrayedFlag ≔ TRUE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArray; class: Transition; claim: weighted, after arrayed. The element is appended and the array for this pass exists. The array individual is not the element. The position then advances; repeating until the input is consumed is a separate sentence because the translator rejects variant."@en ;
+    rdfs:label "append"@en .
+
+uax10:EventB-array-glue-contiguous a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "glue_contiguous" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: contiguousFlag is true exactly in phase contiguous. The flag is machine state."@en ;
+    rdfs:label "array contiguous glue"@en .
+
+uax10:EventB-array-glue-matched a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "glue_matched" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: matchedFlag is true exactly in phase matched. The flag is machine state."@en ;
+    rdfs:label "array matched glue"@en .
+
+uax10:EventB-array-glue-fetched a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "glue_fetched" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: fetchedFlag is true exactly in phase fetched. The flag is machine state."@en ;
+    rdfs:label "array fetched glue"@en .
+
+uax10:EventB-array-glue-weighted a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "glue_weighted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: weightedFlag is true exactly in phase weighted. The flag is machine state."@en ;
+    rdfs:label "array weighted glue"@en .
+
+uax10:EventB-array-glue-arrayed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "glue_arrayed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: arrayedFlag is true exactly in phase arrayed. The flag is machine state."@en ;
+    rdfs:label "array arrayed glue"@en .
+
+uax10:EventB-array-glue-applied a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:clauseNumber "4-variable-weighting" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "glue_applied" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: an applied option is true only in weighted or arrayed. appliedFlag is machine state. It does not add a fourth current option."@en ;
+    rdfs:label "array applied glue"@en .
+
+uax10:EventB-array-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-variable-weighting" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:VariableWeighting ;
+    ebcov:rodinComponent "FormArray_flag.bum" ;
+    ebcov:rodinElement "choice" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableWeighting; class: Transition; claim: choice stores the applied option. choice is machine state. Initialisation sets nonIgnorable only so the variable has a member of the enumeration before any reset. appliedFlag says whether a reset event has stored an option."@en ;
+    rdfs:label "array choice"@en .
+
+uax10:EventB-sortkey-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending formed identical. Axiom phases partitions Phase. identical is the key after the normalized original has been appended. That phase is machine state, not a class from the normalization annex."@en ;
+    rdfs:label "sort key phase"@en .
+
+uax10:EventB-sortkey-set-array a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationElementArray ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Array" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArray; class: Classification; claim: carrier set. The array the key is formed from."@en ;
+    rdfs:label "sort key Array"@en .
+
+uax10:EventB-sortkey-set-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Key" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Classification; claim: carrier set. The sort key. It is not a collation element."@en ;
+    rdfs:label "sort key Key"@en .
+
+uax10:EventB-sortkey-set-level a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationLevel ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Level" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationLevel; class: Classification; claim: carrier set. The level being written. The four named levels are members and the set is not closed."@en ;
+    rdfs:label "sort key Level"@en .
+
+uax10:EventB-sortkey-set-backward a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:BackwardAtLevel ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Backward" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#BackwardAtLevel; class: Classification; claim: carrier set. The setting that scans a level in reverse."@en ;
+    rdfs:label "sort key Backward"@en .
+
+uax10:EventB-sortkey-set-reserved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:ReservedWeight ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Reserved" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ReservedWeight; class: Classification; claim: carrier set. The reserved weight that bounds a backward segment. The lowest primary is not a variable weight."@en ;
+    rdfs:label "sort key Reserved"@en .
+
+uax10:EventB-sortkey-set-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. The original string whose normalized form may be appended."@en ;
+    rdfs:label "sort key Input"@en .
+
+uax10:EventB-sortkey-set-direction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Direction" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state forward or backward. Not a closed class of settings."@en ;
+    rdfs:label "sort key Direction"@en .
+
+uax10:EventB-sortkey-set-separator a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Separator" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for the level separator. Not a weight class."@en ;
+    rdfs:label "sort key Separator"@en .
+
+uax10:EventB-sortkey-set-segment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Segment" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for one backward segment. Not a gUFO class."@en ;
+    rdfs:label "sort key Segment"@en .
+
+uax10:EventB-sortkey-set-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10SortKey.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state set. Machine state for the normalized original. Not a class from the normalization annex."@en ;
+    rdfs:label "sort key Form"@en .
+
+uax10:EventB-sortkey-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "FormSortKey.bum" ;
+    ebcov:rodinElement "form" ;
+    ebcov:guard "phase∈{pending,formed}" ;
+    ebcov:action "phase:∈{formed,identical}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Transition; claim: phase in pending or formed, after formed or identical. Clause 7.3 builds a sort key from the array. The ordinary key is the phase formed. The key with the normalized original appended is the phase identical, and only when that comparison is required."@en ;
+    rdfs:label "sort key step"@en .
+
+uax10:EventB-sortkey-forward a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:clauseNumber "a-3-1-avoid-deterministic-comparisons" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "FormSortKey_flag.bum" ;
+    ebcov:rodinElement "formForward" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "array∈Array" ;
+    ebcov:guard "key∈Key" ;
+    ebcov:guard "level∈Level" ;
+    ebcov:guard "direction∈Direction" ;
+    ebcov:guard "direction=forward" ;
+    ebcov:guard "separator∈Separator" ;
+    ebcov:guard "separator=levelSep" ;
+    ebcov:action "phase ≔ formed" ;
+    ebcov:action "formedFlag ≔ TRUE" ;
+    ebcov:action "identicalFlag ≔ FALSE" ;
+    ebcov:action "reversedFlag ≔ FALSE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Transition; claim: pending, after formed. Forward formation appends the non-zero weights of each level and writes the level separator between levels. Clause A.3.1 avoids the deterministic comparison, so this event does not append the normalized original. The default direction is this forward event."@en ;
+    rdfs:label "forward sort key"@en .
+
+uax10:EventB-sortkey-backward a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:clauseNumber "3-8-1-backward-accents" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "FormSortKey_flag.bum" ;
+    ebcov:rodinElement "formBackward" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "array∈Array" ;
+    ebcov:guard "key∈Key" ;
+    ebcov:guard "level∈Level" ;
+    ebcov:guard "direction∈Direction" ;
+    ebcov:guard "direction=backward" ;
+    ebcov:guard "separator∈Separator" ;
+    ebcov:guard "separator=levelSep" ;
+    ebcov:guard "setting∈Backward" ;
+    ebcov:guard "segment∈Segment" ;
+    ebcov:guard "boundary∈Reserved" ;
+    ebcov:action "phase ≔ formed" ;
+    ebcov:action "formedFlag ≔ TRUE" ;
+    ebcov:action "identicalFlag ≔ FALSE" ;
+    ebcov:action "reversedFlag ≔ TRUE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Transition; claim: pending, after formed. Clause 3.8.1 scans one level in reverse inside each segment. Segments split by the reserved lowest primary stay in forward order. The segment and the boundary are parameters. The key individual is the carrier, not the setting."@en ;
+    rdfs:label "backward sort key"@en .
+
+uax10:EventB-sortkey-identical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:clauseNumber "deterministic-comparison" ;
+    ebcov:clauseNumber "a-3-2-forcing-deterministic-comparisons" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "FormSortKey_flag.bum" ;
+    ebcov:rodinElement "appendIdentical" ;
+    ebcov:guard "phase=formed" ;
+    ebcov:guard "key∈Key" ;
+    ebcov:guard "norm∈Input" ;
+    ebcov:guard "normForm∈Form" ;
+    ebcov:guard "normForm=nfd" ;
+    ebcov:guard "required∈BOOL" ;
+    ebcov:guard "required=TRUE" ;
+    ebcov:action "phase ≔ identical" ;
+    ebcov:action "formedFlag ≔ FALSE" ;
+    ebcov:action "identicalFlag ≔ TRUE" ;
+    ebcov:refines "form" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Transition; claim: formed, after identical. When a deterministic comparison is required, the normalized form of the original string is appended after the sort key. That form is the machine-state constant nfd, not a class from the normalization annex. The key stays a sort key. Deterministic comparison stays disjoint from canonical equivalence, and this event does not identify them."@en ;
+    rdfs:label "identical level"@en .
+
+uax10:EventB-sortkey-glue-formed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormSortKey_flag.bum" ;
+    ebcov:rodinElement "glue_formed" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: formedFlag is true exactly in phase formed. The flag is machine state."@en ;
+    rdfs:label "formed glue"@en .
+
+uax10:EventB-sortkey-glue-identical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormSortKey_flag.bum" ;
+    ebcov:rodinElement "glue_identical" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: identicalFlag is true exactly in phase identical. The flag is machine state."@en ;
+    rdfs:label "identical glue"@en .
+
+uax10:EventB-sortkey-reversed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-8-1-backward-accents" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FormSortKey_flag.bum" ;
+    ebcov:rodinElement "reversedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reversedFlag is true when the key was formed backward. The flag is machine state for the backward scan. appendIdentical does not clear it."@en ;
+    rdfs:label "reversed flag"@en .
+
+uax10:EventB-compare-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Compare.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending compared. Phase is machine state."@en ;
+    rdfs:label "compare phase"@en .
+
+uax10:EventB-compare-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Compare.buc" ;
+    ebcov:rodinElement "Order" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: order partition unset less equal greater. less, equal, and greater are machine state for the binary result. They are not a gUFO class. unset is the value before the event."@en ;
+    rdfs:label "compare order"@en .
+
+uax10:EventB-compare-key a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rodinComponent "Uax10Compare.buc" ;
+    ebcov:rodinElement "Key" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Classification; claim: carrier set. The two keys that are compared."@en ;
+    rdfs:label "compare keys"@en .
+
+uax10:EventB-compare-ordering a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "Uax10Compare.buc" ;
+    ebcov:rodinElement "Ordering" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Classification; claim: carrier set. The string ordering that holds after the keys are compared. It is not the comparison event."@en ;
+    rdfs:label "compare ordering"@en .
+
+uax10:EventB-compare-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "CompareKeys.bum" ;
+    ebcov:rodinElement "compare" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ compared" ;
+    ebcov:action "outcome:∈{less,equal,greater}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyComparison; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after compared and less or equal or greater. Clause 7.4 compares two sort keys by binary order, and that order is the order of the original inputs. A level-1 difference decides before level 2, and level 2 before level 3, because those weights were written in that order. The event is disjoint from a stable sort. The byte string of a particular key is not a second phase."@en ;
+    rdfs:label "compare event"@en .
+
+uax10:EventB-compare-less a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "CompareKeys_flag.bum" ;
+    ebcov:rodinElement "compareLess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ compared" ;
+    ebcov:action "outcome ≔ less" ;
+    ebcov:action "comparedFlag ≔ TRUE" ;
+    ebcov:refines "compare" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyComparison; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after compared and less. The keys compare less."@en ;
+    rdfs:label "compareLess"@en .
+
+uax10:EventB-compare-equal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "CompareKeys_flag.bum" ;
+    ebcov:rodinElement "compareEqual" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ compared" ;
+    ebcov:action "outcome ≔ equal" ;
+    ebcov:action "comparedFlag ≔ TRUE" ;
+    ebcov:refines "compare" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyComparison; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after compared and equal. The keys compare equal."@en ;
+    rdfs:label "compareEqual"@en .
+
+uax10:EventB-compare-greater a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rodinComponent "CompareKeys_flag.bum" ;
+    ebcov:rodinElement "compareGreater" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈Key" ;
+    ebcov:guard "right∈Key" ;
+    ebcov:guard "ordering∈Ordering" ;
+    ebcov:action "phase ≔ compared" ;
+    ebcov:action "outcome ≔ greater" ;
+    ebcov:action "comparedFlag ≔ TRUE" ;
+    ebcov:refines "compare" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyComparison; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Transition; claim: pending, after compared and greater. The keys compare greater."@en ;
+    rdfs:label "compareGreater"@en .
+
+uax10:EventB-compare-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-4-compare-sort-keys" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompareKeys_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: comparedFlag is true exactly when the phase is compared. The flag is machine state."@en ;
+    rdfs:label "compare glue"@en .
+
+uax10:EventB-search-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Search.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending decided. Phase is machine state. There is no event class for asymmetric search."@en ;
+    rdfs:label "search phase"@en .
+
+uax10:EventB-search-mark a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Search.buc" ;
+    ebcov:rodinElement "Mark" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: unmarked is a member of Mark. Mark is machine state. unmarked is the query with no mark. A particular mark is any other member. The set is not a two-value enumeration."@en ;
+    rdfs:label "search marks"@en .
+
+uax10:EventB-search-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Uax10Search.buc" ;
+    ebcov:rodinElement "Order" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: order partition unset hit miss. hit and miss are machine state for the match result."@en ;
+    rdfs:label "search order"@en .
+
+uax10:EventB-search-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rodinComponent "Uax10Search.buc" ;
+    ebcov:rodinElement "Input" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Classification; claim: carrier set. The pattern and the target."@en ;
+    rdfs:label "search input"@en .
+
+uax10:EventB-search-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "context" ;
+    ebcov:subject uax10:SearchResult ;
+    ebcov:rodinComponent "Uax10Search.buc" ;
+    ebcov:rodinElement "Result" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SearchResult; class: Classification; claim: carrier set. The span returned for a hit. It is a stretch of the target, not a sort key."@en ;
+    rdfs:label "search result"@en .
+
+uax10:EventB-search-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax10:SearchResult ;
+    ebcov:rodinComponent "SearchMarks.bum" ;
+    ebcov:rodinElement "search" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "query∈Input" ;
+    ebcov:guard "target∈Input" ;
+    ebcov:guard "qmark∈Mark" ;
+    ebcov:guard "tmark∈Mark" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "outcome:∈{hit,miss}" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SearchResult; class: Transition; claim: pending, after decided and hit or miss. Clause 11.2 compares a pattern with a target under two mark rules. There is no event class. The abstract step decides a hit or a miss."@en ;
+    rdfs:label "search step"@en .
+
+uax10:EventB-search-unmarked a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:SearchResult ;
+    ebcov:rodinComponent "SearchMarks_flag.bum" ;
+    ebcov:rodinElement "unmarkedQuery" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "query∈Input" ;
+    ebcov:guard "target∈Input" ;
+    ebcov:guard "qmark∈Mark" ;
+    ebcov:guard "tmark∈Mark" ;
+    ebcov:guard "qmark=unmarked" ;
+    ebcov:guard "result∈Result" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "outcome ≔ hit" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:refines "search" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SearchResult; class: Transition; claim: pending, after decided and hit. An unmarked query matches a marked target and an unmarked target. The result is a span of the target."@en ;
+    rdfs:label "unmarked query"@en .
+
+uax10:EventB-search-marked-hit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax10:SearchResult ;
+    ebcov:rodinComponent "SearchMarks_flag.bum" ;
+    ebcov:rodinElement "markedHit" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "query∈Input" ;
+    ebcov:guard "target∈Input" ;
+    ebcov:guard "qmark∈Mark" ;
+    ebcov:guard "tmark∈Mark" ;
+    ebcov:guard "qmark≠unmarked" ;
+    ebcov:guard "tmark=qmark" ;
+    ebcov:guard "result∈Result" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "outcome ≔ hit" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:refines "search" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SearchResult; class: Transition; claim: pending, after decided and hit. A marked query matches only when the target carries the same mark. The result is a span of the target."@en ;
+    rdfs:label "marked hit"@en .
+
+uax10:EventB-search-marked-miss a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchMarks_flag.bum" ;
+    ebcov:rodinElement "markedMiss" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "query∈Input" ;
+    ebcov:guard "target∈Input" ;
+    ebcov:guard "qmark∈Mark" ;
+    ebcov:guard "tmark∈Mark" ;
+    ebcov:guard "qmark≠unmarked" ;
+    ebcov:guard "tmark≠qmark" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "outcome ≔ miss" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:refines "search" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pending, after decided and miss. A marked query does not match a different mark. No span is returned."@en ;
+    rdfs:label "marked miss"@en .
+
+uax10:EventB-search-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-2-asymmetric-search" ;
+    ebcov:clauseNumber "11-2-1-returning-results" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchMarks_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: decidedFlag is true exactly when the phase is decided. The flag is machine state."@en ;
+    rdfs:label "search glue"@en .
+
+uax10:EventB-normalize-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-1-normalize-each-string" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#StringNormalization; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Undetermined; claim: unresolved. Clause 7.1 permits an implementation to skip the normalization step when the comparisons stay the same. The edition does not choose performing the step versus skipping it. The step that does run is the normalize event, whose after-state is the phase normalized."@en ;
+    rdfs:label "normalization may be skipped"@en .
+
+uax10:EventB-array-repeat a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:CollationElementArray ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArray; class: Transition; claim: arrayed, after the walk repeats until the input is consumed. The pass in FormArray is one match, one fetch, one weighting, and one append. The walk repeats until the normalized string is consumed. The translator rejects variant, so that repetition is not a second abstract event and not an event added beside form."@en ;
+    rdfs:label "array walk repetition"@en .
+
+uax10:EventB-array-illformed-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10-1-1-handling-ill-formed-code-unit-sequences" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:IllFormedCodeUnitSequence ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationElementArrayFormation; carrier: https://hiltonroscoe.com/ns/gufo/uax10#IllFormedCodeUnitSequence; class: Undetermined; claim: unresolved. Clause 10.1.1 allows an implementation to treat an ill-formed sequence as the replacement mapping, or to reject it. The edition does not choose. The replacement path, when taken, is fetchIllFormed, and that element is a primary element."@en ;
+    rdfs:label "ill-formed treatment"@en .
+
+uax10:EventB-tailor-which-change a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:TailoredCollationElementTable ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#Tailoring; carrier: https://hiltonroscoe.com/ns/gufo/uax10#TailoredCollationElementTable; class: Undetermined; claim: unresolved. Clause 8 lists reorderings, removed contractions, backward seconds, and other well-defined changes. The edition does not choose one of them. The tailor event's after-state is that a tailored table exists, whichever of those changes was applied."@en ;
+    rdfs:label "which tailoring"@en .
+
+uax10:EventB-tailor-ldml a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-1-parametric-tailoring" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The closure document https://hiltonroscoe.com/ns/gufo/uax10#collation imports the spine, gUFO, and markup. It does not import an ontology of UTS #35. The machine does not name a locale-data class. The UCA defaults and the selected variable-weight option are already in TailorTable_flag."@en ;
+    rdfs:label "locale-data attribute catalog"@en .
+
+uax10:EventB-preprocess-which a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-4-preprocessing" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#Preprocessing; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Undetermined; claim: unresolved. Clause 8.4 gives examples of rewrites and says the choice is outside the algorithm. The edition does not choose one mapping. The rewrite event still ends in the phase rewrittenForm."@en ;
+    rdfs:label "which preprocessing"@en .
+
+uax10:EventB-fold-repeat a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:CollationInput ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#CollationFolding; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CollationInput; class: Transition; claim: folded, after the longest match repeats. Folding walks the normalized string by longest match and replaces each match. The translator rejects variant, so that repetition is not a second abstract event. The fold event is the after-state of the walk."@en ;
+    rdfs:label "folding repetition"@en .
+
+uax10:EventB-fold-cldr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "11-1-collation-folding" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The closure does not import an ontology of the Common Locale Data Repository. An example locale mapping is not the after-state of folding, and it is not copied. The fold event does not name a locale-data class."@en ;
+    rdfs:label "folding example table"@en .
+
+uax10:EventB-deterministic-which a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-2-deterministic-sort" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:StringOrdering ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/uax10#DeterministicSort; carrier: https://hiltonroscoe.com/ns/gufo/uax10#StringOrdering; class: Undetermined; claim: unresolved. Clause A.2 names randomized quicksort and multiprocessor sorts as orders that are not deterministic, and it does not choose an algorithm. The settle event's after-state is a unique order, not one of those algorithms."@en ;
+    rdfs:label "which deterministic algorithm"@en .
+
+uax10:EventB-portable-history a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    ebcov:status "recorded" ;
+    ebcov:subject uax10:PortableComparison ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#PortableComparison; class: Undetermined; claim: unresolved. Clause A.4 says that products have not always agreed. The edition does not give one after-state for every historical implementation. The agree event is the case where the settings and the version do match."@en ;
+    rdfs:label "historical portability"@en .
+
+uax10:EventB-steps-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-main-algorithm" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order StringNormalization CollationElementArrayFormation SortKeyFormation SortKeyComparison. Clause 7 lists the four steps as parts of one procedure. The list itself replaces no value, so the shape is not a phase. Each step that produces a value is its own development."@en ;
+    rdfs:label "four steps as parts"@en .
+
+uax10:EventB-weighting-enumeration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-variable-weighting" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:VariableWeighting ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableWeighting; class: Classification; claim: enumeration nonIgnorable blanked shifted. Clause 4 closes the current options at non-ignorable, blanked, and shifted. The collation module keeps that enumeration. The array and tailor contexts copy every member and no other."@en ;
+    rdfs:label "current variable weighting"@en .
+
+uax10:EventB-weighting-retired a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-variable-weighting" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:RetiredVariableWeighting ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#RetiredVariableWeighting; class: Classification; claim: enumeration shiftTrimmed ignoreSp. Shift-Trimmed and IgnoreSP are the retired options and they are disjoint from the current options. No machine constant adds either of them to Weighting."@en ;
+    rdfs:label "retired variable weighting"@en .
+
+uax10:EventB-weighting-interleaving a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-interleaving" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:VariableWeightInterleaving ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#VariableWeightInterleaving; class: Classification; claim: subclass Constraint. Clause 4.2 is a constraint on variable primary weights. It has no before and no after, so it is not a phase. The collation module keeps it."@en ;
+    rdfs:label "variable-weight interleaving"@en .
+
+uax10:EventB-stable-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "stable-sort" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:SortKeyComparison ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKeyComparison; class: Classification; claim: disjoint StableSort. The collation comparison does not by itself preserve the original order of equal keys. The collation module keeps uax10:SortKeyComparison disjoint from uax10:StableSort. The tie-break that forces stability is a different event."@en ;
+    rdfs:label "comparison is not a stable sort"@en .
+
+uax10:EventB-deterministic-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "deterministic-comparison" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:DeterministicComparison ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#DeterministicComparison; class: Classification; claim: disjoint CanonicalEquivalence. A deterministic comparison distinguishes inputs the algorithm treats as equal, including canonically equivalent inputs. The collation module keeps it disjoint from canonical equivalence. Appending the normalized original is the sort-key event, and it does not identify the two classes."@en ;
+    rdfs:label "deterministic comparison is not canonical equivalence"@en .
+
+uax10:EventB-tables-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-tailoring" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:TailoredCollationElementTable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#TailoredCollationElementTable; class: Classification; claim: disjoint DefaultUnicodeCollationElementTable. A tailored table is not the default table. The collation module keeps the two classes disjoint. The tailor machine uses one set for each and does not merge them."@en ;
+    rdfs:label "tailored table is not the default"@en .
+
+uax10:EventB-levels-cardinality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-conformance" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:ConformantImplementation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ConformantImplementation; class: Classification; claim: cardinality supportsCollationLevel. A conformant implementation supports at least three collation levels. That minimum stays in the collation module. It is not a phase, and the level set in the machines is not closed at three."@en ;
+    rdfs:label "three collation levels"@en .
+
+uax10:EventB-code-point-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-1-collation-order-and-code-chart-order" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:CodePointOrder ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#CodePointOrder; class: Classification; claim: disjoint StringOrdering. Order by code point is not the collation order. The collation module keeps the two disjoint. No comparison event uses a code-point carrier."@en ;
+    rdfs:label "code point order is not collation"@en .
+
+uax10:EventB-sortkey-not-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-3-form-sort-keys" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject uax10:SortKey ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#SortKey; class: Classification; claim: disjoint CollationElement. A sort key is not a collation element. The collation module keeps them disjoint. The sort-key machine and the array machine use different sets."@en ;
+    rdfs:label "sort key is not an element"@en .

@@ -1,0 +1,34 @@
+machine DetermineOrder_flag /* The concrete event sets uniqueFlag as the phase becomes unique. */
+
+refines DetermineOrder
+
+sees Uax10Deterministic
+
+variables
+  phase /* Retained from DetermineOrder. */
+  uniqueFlag /* True exactly when the phase is unique. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag uniqueFlag∈BOOL
+  @glue (uniqueFlag=TRUE)⇔(phase=unique) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag uniqueFlag ≔ FALSE
+  end
+
+  event settle /* A tie-break beyond collation equality makes one output order. Which sorting algorithm is used is a separate sentence. */
+  refines settle
+  any ordering
+  where
+  @grd_phase phase=pending
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ unique
+  @act_flag uniqueFlag ≔ TRUE
+  end
+
+end

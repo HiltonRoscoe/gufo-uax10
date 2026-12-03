@@ -1,0 +1,39 @@
+context Uax10Fold /* Clause 11.1. Input is uax10:CollationInput. Level is uax10:CollationLevel and is not a closed set. Weighting is the three current options. Form is machine state for the normalized form, not a class from the normalization annex. The folded value is the phase folded. It is not a sort key. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Input /* Individuals of uax10:CollationInput. The string being folded. The folded value is not a sort key. */
+  Level /* Individuals of uax10:CollationLevel. The strength of the fold. The four named levels are members. The set is not closed. */
+  Weighting /* The three current variable-weight options, every individual of the enumeration and no other. */
+  Form /* Machine state for the normalized form folding requires first. Not a class from the normalization annex. */
+
+constants
+  unfolded
+  folded
+  nfd
+  other
+  nonIgnorable
+  blanked
+  shifted
+  primary
+  secondary
+  tertiary
+  quaternary
+
+axioms
+  @phases partition(Phase,{unfolded},{folded}) /* The two phases are distinct and exhaust Phase. */
+  @forms partition(Form,{nfd},{other}) /* nfd is machine state for the normalized form this step requires. other keeps that guard from being the only member of Form. Neither constant is a class from the normalization annex. */
+  @nfd_other nfd≠other
+  @weighting partition(Weighting,{nonIgnorable},{blanked},{shifted}) /* The three current options, and no other. Shift-Trimmed and IgnoreSP are not members. */
+  @primary primary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @secondary secondary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @tertiary tertiary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @quaternary quaternary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @primary_secondary primary≠secondary
+  @primary_tertiary primary≠tertiary
+  @primary_quaternary primary≠quaternary
+  @secondary_tertiary secondary≠tertiary
+  @secondary_quaternary secondary≠quaternary
+  @tertiary_quaternary tertiary≠quaternary
+
+end

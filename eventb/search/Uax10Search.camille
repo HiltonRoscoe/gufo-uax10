@@ -1,0 +1,23 @@
+context Uax10Search /* Clause 11.2. Input is uax10:CollationInput. Result is uax10:SearchResult, a span of the target, not a sort key. Mark and Order are machine state. unmarked is the query that has no mark. Other members of Mark are particular marks. Mark is not a two-value enumeration. */
+
+sets
+  Phase
+  Input /* uax10:CollationInput. The pattern and the target. */
+  Result /* uax10:SearchResult. */
+  Mark /* Machine state. unmarked, or a particular mark. */
+  Order /* unset, hit, or miss. Machine state. */
+
+constants
+  pending
+  decided
+  unmarked
+  unset
+  hit
+  miss
+
+axioms
+  @phases partition(Phase,{pending},{decided})
+  @orders partition(Order,{unset},{hit},{miss})
+  @unmarked unmarked∈Mark /* The query character that carries no mark. A marked query is any other member of Mark. */
+
+end

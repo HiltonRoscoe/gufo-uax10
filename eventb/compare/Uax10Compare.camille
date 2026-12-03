@@ -1,0 +1,21 @@
+context Uax10Compare /* Clause 7.4. Key is uax10:SortKey. Ordering is uax10:StringOrdering. Order is machine state for less, equal, and greater. It is not a gUFO class. The comparison event is not a stable sort. */
+
+sets
+  Phase
+  Key /* uax10:SortKey. */
+  Ordering /* uax10:StringOrdering. The order of the original inputs. */
+  Order /* unset, less, equal, or greater. Machine state. */
+
+constants
+  pending
+  compared
+  unset
+  less
+  equal
+  greater
+
+axioms
+  @phases partition(Phase,{pending},{compared})
+  @orders partition(Order,{unset},{less},{equal},{greater}) /* Binary comparison yields one of less, equal, or greater. unset is only the value before the event. */
+
+end

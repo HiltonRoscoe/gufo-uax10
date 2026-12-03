@@ -1,0 +1,32 @@
+machine CompareKeys /* Two sort keys are compared. The outcome is less, equal, or greater, and that outcome is the order of the original inputs. */
+
+sees Uax10Compare
+
+variables
+  phase
+  outcome
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_outcome outcome∈Order
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_outcome outcome ≔ unset
+  end
+
+  event compare
+  any left right ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ compared
+  @act_outcome outcome:∈{less,equal,greater}
+  end
+
+end

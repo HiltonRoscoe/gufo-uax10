@@ -1,0 +1,24 @@
+machine FormSortKey /* Sort-key formation. The key is formed, and when a deterministic comparison is required the normalized original is appended. */
+
+sees Uax10SortKey
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event form
+  where
+  @grd_phase phase∈{pending,formed}
+  then
+  @act_phase phase:∈{formed,identical}
+  end
+
+end

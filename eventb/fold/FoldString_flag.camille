@@ -1,0 +1,38 @@
+machine FoldString_flag /* The concrete event sets foldedFlag as the phase becomes folded. */
+
+refines FoldString
+
+sees Uax10Fold
+
+variables
+  phase /* Retained from FoldString. */
+  foldedFlag /* True exactly when the phase is folded. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag foldedFlag∈BOOL
+  @glue (foldedFlag=TRUE)⇔(phase=folded) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unfolded
+  @init_flag foldedFlag ≔ FALSE
+  end
+
+  event fold /* Enabled for a normalized input, a strength, and a current variable-weight option. Afterwards the string is folded. */
+  refines fold
+  any input normForm strength option
+  where
+  @grd_phase phase=unfolded
+  @grd_input input∈Input
+  @grd_form normForm∈Form
+  @grd_nfd normForm=nfd
+  @grd_strength strength∈Level
+  @grd_option option∈Weighting
+  then
+  @act_phase phase ≔ folded
+  @act_flag foldedFlag ≔ TRUE
+  end
+
+end

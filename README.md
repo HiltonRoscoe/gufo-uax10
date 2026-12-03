@@ -40,3 +40,7 @@ docs/clause-map.md               clause to phase map, written before any class
 ```
 
 The spine imports gUFO and markup only. Incorporated documents are citations. See `docs/clause-map.md`.
+
+## Event-B
+
+Collation is a procedure: an input is normalized, a collation element array is built, a sort key is formed, and two keys are compared. Those steps, and the later steps that merge keys, tailor a table, preprocess, fold, search, and tie-break, are Camille text under `eventb/`. `eventb/behavior-coverage.ttl` is the sentence registry. The ontology does not import it. A phase that the collation module does not name as a class is machine state in the development that needs it. Rodin saves are not committed. The `eventb` workflow discharges the proofs.

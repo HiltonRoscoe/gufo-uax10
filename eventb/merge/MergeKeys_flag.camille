@@ -1,0 +1,40 @@
+machine MergeKeys_flag /* The concrete event sets combinedFlag as the phase becomes combined. */
+
+refines MergeKeys
+
+sees Uax10Merge
+
+variables
+  phase /* Retained from MergeKeys. */
+  combinedFlag /* True exactly when the phase is combined. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag combinedFlag∈BOOL
+  @glue (combinedFlag=TRUE)⇔(phase=combined) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag combinedFlag ≔ FALSE
+  end
+
+  event merge /* The merge is enabled for two field keys and the separator, and afterwards one combined key exists. */
+  refines merge
+  any left right merged separator
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_merged merged∈Key
+  @grd_separator separator∈Separator
+  @grd_fffe separator=fffe
+  @grd_left_merged left≠merged
+  @grd_right_merged right≠merged
+  then
+  @act_phase phase ≔ combined
+  @act_flag combinedFlag ≔ TRUE
+  end
+
+end
