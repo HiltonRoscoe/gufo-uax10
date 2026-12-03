@@ -1,0 +1,1039 @@
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#clauses> a owl:Ontology ;
+    dc:title "UTS #10 clause manifest"@en ;
+    rdfs:comment "Section ids are the extractor ids of references/tr10-55.html. A leaf is a section with no child, or a parent opening that states a normative definition. Heading levels in the pinned HTML make 3.8.1 a sibling of 3.8, and make 7.5 a child of 7.4. Not part of the reasoned ontology."@en .
+uax10:Clause-unicode-technical-standard-10 a cov:Clause ;
+    cov:clauseNumber "unicode-technical-standard-10" ;
+    cov:clauseTitle "Unicode® Technical Standard #10"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Unicode® Technical Standard #10"@en .
+uax10:Clause-unicode-collation-algorithm a cov:Clause ;
+    cov:clauseNumber "unicode-collation-algorithm" ;
+    cov:clauseTitle "Unicode Collation Algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "Unicode Collation Algorithm"@en .
+uax10:Clause-summary a cov:Clause ;
+    cov:clauseNumber "summary" ;
+    cov:clauseTitle "Summary"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Summary"@en .
+uax10:Clause-status a cov:Clause ;
+    cov:clauseNumber "status" ;
+    cov:clauseTitle "Status"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Status"@en .
+uax10:Clause-contents a cov:Clause ;
+    cov:clauseNumber "contents" ;
+    cov:clauseTitle "Contents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Contents"@en .
+uax10:Clause-1-introduction a cov:Clause ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseTitle "1 Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "1 Introduction"@en .
+uax10:Clause-1-1-multi-level-comparison a cov:Clause ;
+    cov:clauseNumber "1-1-multi-level-comparison" ;
+    cov:clauseTitle "1.1 Multi-Level Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.1 Multi-Level Comparison"@en .
+uax10:Clause-1-1-1-collation-order-and-code-chart-order a cov:Clause ;
+    cov:clauseNumber "1-1-1-collation-order-and-code-chart-order" ;
+    cov:clauseTitle "1.1.1 Collation Order and Code Chart Order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-1-multi-level-comparison ;
+    rdfs:label "1.1.1 Collation Order and Code Chart Order"@en .
+uax10:Clause-1-2-canonical-equivalence a cov:Clause ;
+    cov:clauseNumber "1-2-canonical-equivalence" ;
+    cov:clauseTitle "1.2 Canonical Equivalence"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.2 Canonical Equivalence"@en .
+uax10:Clause-1-3-contextual-sensitivity a cov:Clause ;
+    cov:clauseNumber "1-3-contextual-sensitivity" ;
+    cov:clauseTitle "1.3 Contextual Sensitivity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.3 Contextual Sensitivity"@en .
+uax10:Clause-1-4-customization a cov:Clause ;
+    cov:clauseNumber "1-4-customization" ;
+    cov:clauseTitle "1.4 Customization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.4 Customization"@en .
+uax10:Clause-1-5-other-applications-of-collation a cov:Clause ;
+    cov:clauseNumber "1-5-other-applications-of-collation" ;
+    cov:clauseTitle "1.5 Other Applications of Collation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.5 Other Applications of Collation"@en .
+uax10:Clause-1-6-merging-sort-keys a cov:Clause ;
+    cov:clauseNumber "1-6-merging-sort-keys" ;
+    cov:clauseTitle "1.6 Merging Sort Keys"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.6 Merging Sort Keys"@en .
+uax10:Clause-1-7-performance a cov:Clause ;
+    cov:clauseNumber "1-7-performance" ;
+    cov:clauseTitle "1.7 Performance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.7 Performance"@en .
+uax10:Clause-1-8-what-collation-is-not a cov:Clause ;
+    cov:clauseNumber "1-8-what-collation-is-not" ;
+    cov:clauseTitle "1.8 What Collation is Not"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.8 What Collation is Not"@en .
+uax10:Clause-stable-sort a cov:Clause ;
+    cov:clauseNumber "stable-sort" ;
+    cov:clauseTitle "Stable Sort"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-8-what-collation-is-not ;
+    rdfs:label "Stable Sort"@en .
+uax10:Clause-deterministic-comparison a cov:Clause ;
+    cov:clauseNumber "deterministic-comparison" ;
+    cov:clauseTitle "Deterministic Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-8-what-collation-is-not ;
+    rdfs:label "Deterministic Comparison"@en .
+uax10:Clause-1-9-the-unicode-collation-algorithm a cov:Clause ;
+    cov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    cov:clauseTitle "1.9 The Unicode Collation Algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-introduction ;
+    rdfs:label "1.9 The Unicode Collation Algorithm"@en .
+uax10:Clause-1-9-1-goals a cov:Clause ;
+    cov:clauseNumber "1-9-1-goals" ;
+    cov:clauseTitle "1.9.1 Goals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-9-the-unicode-collation-algorithm ;
+    rdfs:label "1.9.1 Goals"@en .
+uax10:Clause-1-9-2-non-goals a cov:Clause ;
+    cov:clauseNumber "1-9-2-non-goals" ;
+    cov:clauseTitle "1.9.2 Non-Goals"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-1-9-the-unicode-collation-algorithm ;
+    rdfs:label "1.9.2 Non-Goals"@en .
+uax10:Clause-2-conformance a cov:Clause ;
+    cov:clauseNumber "2-conformance" ;
+    cov:clauseTitle "2 Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "2 Conformance"@en .
+uax10:Clause-2-1-basic-conformance-requirements a cov:Clause ;
+    cov:clauseNumber "2-1-basic-conformance-requirements" ;
+    cov:clauseTitle "2.1 Basic Conformance Requirements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-2-conformance ;
+    rdfs:label "2.1 Basic Conformance Requirements"@en .
+uax10:Clause-2-2-additional-conformance-requirements a cov:Clause ;
+    cov:clauseNumber "2-2-additional-conformance-requirements" ;
+    cov:clauseTitle "2.2 Additional Conformance Requirements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-2-conformance ;
+    rdfs:label "2.2 Additional Conformance Requirements"@en .
+uax10:Clause-3-definitions-and-notation a cov:Clause ;
+    cov:clauseNumber "3-definitions-and-notation" ;
+    cov:clauseTitle "3 Definitions and Notation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "3 Definitions and Notation"@en .
+uax10:Clause-3-1-collation-weights-elements-and-levels a cov:Clause ;
+    cov:clauseNumber "3-1-collation-weights-elements-and-levels" ;
+    cov:clauseTitle "3.1 Collation Weights, Elements, and Levels"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.1 Collation Weights, Elements, and Levels"@en .
+uax10:Clause-3-2-ignorables a cov:Clause ;
+    cov:clauseNumber "3-2-ignorables" ;
+    cov:clauseTitle "3.2 Ignorables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.2 Ignorables"@en .
+uax10:Clause-3-3-mappings a cov:Clause ;
+    cov:clauseNumber "3-3-mappings" ;
+    cov:clauseTitle "3.3 Mappings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.3 Mappings"@en .
+uax10:Clause-3-3-1-simple-mappings a cov:Clause ;
+    cov:clauseNumber "3-3-1-simple-mappings" ;
+    cov:clauseTitle "3.3.1 Simple Mappings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-3-mappings ;
+    rdfs:label "3.3.1 Simple Mappings"@en .
+uax10:Clause-3-3-2-expansions a cov:Clause ;
+    cov:clauseNumber "3-3-2-expansions" ;
+    cov:clauseTitle "3.3.2 Expansions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-3-mappings ;
+    rdfs:label "3.3.2 Expansions"@en .
+uax10:Clause-3-3-3-contractions a cov:Clause ;
+    cov:clauseNumber "3-3-3-contractions" ;
+    cov:clauseTitle "3.3.3 Contractions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-3-mappings ;
+    rdfs:label "3.3.3 Contractions"@en .
+uax10:Clause-3-3-4-many-to-many-mappings a cov:Clause ;
+    cov:clauseNumber "3-3-4-many-to-many-mappings" ;
+    cov:clauseTitle "3.3.4 Many-to-Many Mappings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-3-mappings ;
+    rdfs:label "3.3.4 Many-to-Many Mappings"@en .
+uax10:Clause-3-4-collation-element-tables a cov:Clause ;
+    cov:clauseNumber "3-4-collation-element-tables" ;
+    cov:clauseTitle "3.4 Collation Element Tables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.4 Collation Element Tables"@en .
+uax10:Clause-3-5-input-matching a cov:Clause ;
+    cov:clauseNumber "3-5-input-matching" ;
+    cov:clauseTitle "3.5 Input Matching"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.5 Input Matching"@en .
+uax10:Clause-3-6-sort-keys a cov:Clause ;
+    cov:clauseNumber "3-6-sort-keys" ;
+    cov:clauseTitle "3.6 Sort Keys"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.6 Sort Keys"@en .
+uax10:Clause-3-7-comparison a cov:Clause ;
+    cov:clauseNumber "3-7-comparison" ;
+    cov:clauseTitle "3.7 Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.7 Comparison"@en .
+uax10:Clause-3-7-1-equality a cov:Clause ;
+    cov:clauseNumber "3-7-1-equality" ;
+    cov:clauseTitle "3.7.1 Equality"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-7-comparison ;
+    rdfs:label "3.7.1 Equality"@en .
+uax10:Clause-3-7-2-inequality a cov:Clause ;
+    cov:clauseNumber "3-7-2-inequality" ;
+    cov:clauseTitle "3.7.2 Inequality"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-7-comparison ;
+    rdfs:label "3.7.2 Inequality"@en .
+uax10:Clause-3-7-3-notation-for-collation-element-comparison a cov:Clause ;
+    cov:clauseNumber "3-7-3-notation-for-collation-element-comparison" ;
+    cov:clauseTitle "3.7.3 Notation for Collation Element Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-7-comparison ;
+    rdfs:label "3.7.3 Notation for Collation Element Comparison"@en .
+uax10:Clause-3-7-4-notation-for-string-comparison a cov:Clause ;
+    cov:clauseNumber "3-7-4-notation-for-string-comparison" ;
+    cov:clauseTitle "3.7.4 Notation for String Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-7-comparison ;
+    rdfs:label "3.7.4 Notation for String Comparison"@en .
+uax10:Clause-3-8-parametric-settings a cov:Clause ;
+    cov:clauseNumber "3-8-parametric-settings" ;
+    cov:clauseTitle "3.8 Parametric Settings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.8 Parametric Settings"@en .
+uax10:Clause-3-8-1-backward-accents a cov:Clause ;
+    cov:clauseNumber "3-8-1-backward-accents" ;
+    cov:clauseTitle "3.8.1 Backward Accents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-3-definitions-and-notation ;
+    rdfs:label "3.8.1 Backward Accents"@en .
+uax10:Clause-4-variable-weighting a cov:Clause ;
+    cov:clauseNumber "4-variable-weighting" ;
+    cov:clauseTitle "4 Variable Weighting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "4 Variable Weighting"@en .
+uax10:Clause-4-1-examples-of-variable-weighting a cov:Clause ;
+    cov:clauseNumber "4-1-examples-of-variable-weighting" ;
+    cov:clauseTitle "4.1 Examples of Variable Weighting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-4-variable-weighting ;
+    rdfs:label "4.1 Examples of Variable Weighting"@en .
+uax10:Clause-4-2-interleaving a cov:Clause ;
+    cov:clauseNumber "4-2-interleaving" ;
+    cov:clauseTitle "4.2 Interleaving"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-4-variable-weighting ;
+    rdfs:label "4.2 Interleaving"@en .
+uax10:Clause-5-well-formedness-of-collation-element-tables a cov:Clause ;
+    cov:clauseNumber "5-well-formedness-of-collation-element-tables" ;
+    cov:clauseTitle "5 Well-Formedness of Collation Element Tables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "5 Well-Formedness of Collation Element Tables"@en .
+uax10:Clause-6-default-unicode-collation-element-table a cov:Clause ;
+    cov:clauseNumber "6-default-unicode-collation-element-table" ;
+    cov:clauseTitle "6 Default Unicode Collation Element Table"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "6 Default Unicode Collation Element Table"@en .
+uax10:Clause-6-1-contractions-in-ducet a cov:Clause ;
+    cov:clauseNumber "6-1-contractions-in-ducet" ;
+    cov:clauseTitle "6.1 Contractions in DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.1 Contractions in DUCET"@en .
+uax10:Clause-6-1-1-rearrangement-and-contractions a cov:Clause ;
+    cov:clauseNumber "6-1-1-rearrangement-and-contractions" ;
+    cov:clauseTitle "6.1.1 Rearrangement and Contractions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-1-contractions-in-ducet ;
+    rdfs:label "6.1.1 Rearrangement and Contractions"@en .
+uax10:Clause-6-1-2-omission-of-generic-contractions a cov:Clause ;
+    cov:clauseNumber "6-1-2-omission-of-generic-contractions" ;
+    cov:clauseTitle "6.1.2 Omission of Generic Contractions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-1-contractions-in-ducet ;
+    rdfs:label "6.1.2 Omission of Generic Contractions"@en .
+uax10:Clause-6-2-weighting-considerations-in-ducet a cov:Clause ;
+    cov:clauseNumber "6-2-weighting-considerations-in-ducet" ;
+    cov:clauseTitle "6.2 Weighting Considerations in DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.2 Weighting Considerations in DUCET"@en .
+uax10:Clause-6-3-overall-order-of-ducet a cov:Clause ;
+    cov:clauseNumber "6-3-overall-order-of-ducet" ;
+    cov:clauseTitle "6.3 Overall Order of DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.3 Overall Order of DUCET"@en .
+uax10:Clause-6-4-exceptional-grouping-in-ducet a cov:Clause ;
+    cov:clauseNumber "6-4-exceptional-grouping-in-ducet" ;
+    cov:clauseTitle "6.4 Exceptional Grouping in DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.4 Exceptional Grouping in DUCET"@en .
+uax10:Clause-6-5-tailoring-of-ducet a cov:Clause ;
+    cov:clauseNumber "6-5-tailoring-of-ducet" ;
+    cov:clauseTitle "6.5 Tailoring of DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.5 Tailoring of DUCET"@en .
+uax10:Clause-6-6-default-values-in-ducet a cov:Clause ;
+    cov:clauseNumber "6-6-default-values-in-ducet" ;
+    cov:clauseTitle "6.6 Default Values in DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.6 Default Values in DUCET"@en .
+uax10:Clause-6-7-tibetan-and-well-formedness-of-ducet a cov:Clause ;
+    cov:clauseNumber "6-7-tibetan-and-well-formedness-of-ducet" ;
+    cov:clauseTitle "6.7 Tibetan and Well-Formedness of DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.7 Tibetan and Well-Formedness of DUCET"@en .
+uax10:Clause-6-8-stability-of-ducet a cov:Clause ;
+    cov:clauseNumber "6-8-stability-of-ducet" ;
+    cov:clauseTitle "6.8 Stability of DUCET"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-6-default-unicode-collation-element-table ;
+    rdfs:label "6.8 Stability of DUCET"@en .
+uax10:Clause-7-main-algorithm a cov:Clause ;
+    cov:clauseNumber "7-main-algorithm" ;
+    cov:clauseTitle "7 Main Algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "7 Main Algorithm"@en .
+uax10:Clause-7-1-normalize-each-string a cov:Clause ;
+    cov:clauseNumber "7-1-normalize-each-string" ;
+    cov:clauseTitle "7.1 Normalize Each String"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-7-main-algorithm ;
+    rdfs:label "7.1 Normalize Each String"@en .
+uax10:Clause-7-2-produce-collation-element-arrays a cov:Clause ;
+    cov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    cov:clauseTitle "7.2 Produce Collation Element Arrays"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-7-main-algorithm ;
+    rdfs:label "7.2 Produce Collation Element Arrays"@en .
+uax10:Clause-7-3-form-sort-keys a cov:Clause ;
+    cov:clauseNumber "7-3-form-sort-keys" ;
+    cov:clauseTitle "7.3 Form Sort Keys"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-7-main-algorithm ;
+    rdfs:label "7.3 Form Sort Keys"@en .
+uax10:Clause-7-4-compare-sort-keys a cov:Clause ;
+    cov:clauseNumber "7-4-compare-sort-keys" ;
+    cov:clauseTitle "7.4 Compare Sort Keys"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-7-main-algorithm ;
+    rdfs:label "7.4 Compare Sort Keys"@en .
+uax10:Clause-7-5-rationale-for-well-formed-collation-element-tables a cov:Clause ;
+    cov:clauseNumber "7-5-rationale-for-well-formed-collation-element-tables" ;
+    cov:clauseTitle "7.5 Rationale for Well-Formed Collation Element Tables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-7-4-compare-sort-keys ;
+    rdfs:label "7.5 Rationale for Well-Formed Collation Element Tables"@en .
+uax10:Clause-8-tailoring a cov:Clause ;
+    cov:clauseNumber "8-tailoring" ;
+    cov:clauseTitle "8 Tailoring"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "8 Tailoring"@en .
+uax10:Clause-8-1-parametric-tailoring a cov:Clause ;
+    cov:clauseNumber "8-1-parametric-tailoring" ;
+    cov:clauseTitle "8.1 Parametric Tailoring"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-8-tailoring ;
+    rdfs:label "8.1 Parametric Tailoring"@en .
+uax10:Clause-8-2-tailoring-example a cov:Clause ;
+    cov:clauseNumber "8-2-tailoring-example" ;
+    cov:clauseTitle "8.2 Tailoring Example"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-8-tailoring ;
+    rdfs:label "8.2 Tailoring Example"@en .
+uax10:Clause-8-3-use-of-combining-grapheme-joiner a cov:Clause ;
+    cov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    cov:clauseTitle "8.3 Use of Combining Grapheme Joiner"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-8-tailoring ;
+    rdfs:label "8.3 Use of Combining Grapheme Joiner"@en .
+uax10:Clause-8-4-preprocessing a cov:Clause ;
+    cov:clauseNumber "8-4-preprocessing" ;
+    cov:clauseTitle "8.4 Preprocessing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-8-tailoring ;
+    rdfs:label "8.4 Preprocessing"@en .
+uax10:Clause-9-implementation-notes a cov:Clause ;
+    cov:clauseNumber "9-implementation-notes" ;
+    cov:clauseTitle "9 Implementation Notes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "9 Implementation Notes"@en .
+uax10:Clause-9-1-reducing-sort-key-lengths a cov:Clause ;
+    cov:clauseNumber "9-1-reducing-sort-key-lengths" ;
+    cov:clauseTitle "9.1 Reducing Sort Key Lengths"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.1 Reducing Sort Key Lengths"@en .
+uax10:Clause-9-1-1-eliminating-level-separators a cov:Clause ;
+    cov:clauseNumber "9-1-1-eliminating-level-separators" ;
+    cov:clauseTitle "9.1.1 Eliminating Level Separators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-1-reducing-sort-key-lengths ;
+    rdfs:label "9.1.1 Eliminating Level Separators"@en .
+uax10:Clause-9-1-2-l2-l3-in-8-bits a cov:Clause ;
+    cov:clauseNumber "9-1-2-l2-l3-in-8-bits" ;
+    cov:clauseTitle "9.1.2 L2/L3 in 8 Bits"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-1-reducing-sort-key-lengths ;
+    rdfs:label "9.1.2 L2/L3 in 8 Bits"@en .
+uax10:Clause-9-1-3-machine-words a cov:Clause ;
+    cov:clauseNumber "9-1-3-machine-words" ;
+    cov:clauseTitle "9.1.3 Machine Words"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-1-reducing-sort-key-lengths ;
+    rdfs:label "9.1.3 Machine Words"@en .
+uax10:Clause-9-1-4-run-length-compression a cov:Clause ;
+    cov:clauseNumber "9-1-4-run-length-compression" ;
+    cov:clauseTitle "9.1.4 Run-Length Compression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-1-reducing-sort-key-lengths ;
+    rdfs:label "9.1.4 Run-Length Compression"@en .
+uax10:Clause-9-2-large-weight-values a cov:Clause ;
+    cov:clauseNumber "9-2-large-weight-values" ;
+    cov:clauseTitle "9.2 Large Weight Values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.2 Large Weight Values"@en .
+uax10:Clause-9-3-reducing-table-sizes a cov:Clause ;
+    cov:clauseNumber "9-3-reducing-table-sizes" ;
+    cov:clauseTitle "9.3 Reducing Table Sizes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.3 Reducing Table Sizes"@en .
+uax10:Clause-9-3-1-contiguous-weight-ranges a cov:Clause ;
+    cov:clauseNumber "9-3-1-contiguous-weight-ranges" ;
+    cov:clauseTitle "9.3.1 Contiguous Weight Ranges"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-3-reducing-table-sizes ;
+    rdfs:label "9.3.1 Contiguous Weight Ranges"@en .
+uax10:Clause-9-3-2-leveraging-unicode-tables a cov:Clause ;
+    cov:clauseNumber "9-3-2-leveraging-unicode-tables" ;
+    cov:clauseTitle "9.3.2 Leveraging Unicode Tables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-3-reducing-table-sizes ;
+    rdfs:label "9.3.2 Leveraging Unicode Tables"@en .
+uax10:Clause-9-3-3-reducing-the-repertoire a cov:Clause ;
+    cov:clauseNumber "9-3-3-reducing-the-repertoire" ;
+    cov:clauseTitle "9.3.3 Reducing the Repertoire"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-3-reducing-table-sizes ;
+    rdfs:label "9.3.3 Reducing the Repertoire"@en .
+uax10:Clause-9-3-4-memory-table-size a cov:Clause ;
+    cov:clauseNumber "9-3-4-memory-table-size" ;
+    cov:clauseTitle "9.3.4 Memory Table Size"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-3-reducing-table-sizes ;
+    rdfs:label "9.3.4 Memory Table Size"@en .
+uax10:Clause-9-4-avoiding-zero-bytes a cov:Clause ;
+    cov:clauseNumber "9-4-avoiding-zero-bytes" ;
+    cov:clauseTitle "9.4 Avoiding Zero Bytes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.4 Avoiding Zero Bytes"@en .
+uax10:Clause-9-5-avoiding-normalization a cov:Clause ;
+    cov:clauseNumber "9-5-avoiding-normalization" ;
+    cov:clauseTitle "9.5 Avoiding Normalization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.5 Avoiding Normalization"@en .
+uax10:Clause-9-6-case-comparisons a cov:Clause ;
+    cov:clauseNumber "9-6-case-comparisons" ;
+    cov:clauseTitle "9.6 Case Comparisons"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.6 Case Comparisons"@en .
+uax10:Clause-9-7-incremental-comparison a cov:Clause ;
+    cov:clauseNumber "9-7-incremental-comparison" ;
+    cov:clauseTitle "9.7 Incremental Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.7 Incremental Comparison"@en .
+uax10:Clause-9-8-catching-mismatches a cov:Clause ;
+    cov:clauseNumber "9-8-catching-mismatches" ;
+    cov:clauseTitle "9.8 Catching Mismatches"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.8 Catching Mismatches"@en .
+uax10:Clause-9-9-handling-collation-graphemes a cov:Clause ;
+    cov:clauseNumber "9-9-handling-collation-graphemes" ;
+    cov:clauseTitle "9.9 Handling Collation Graphemes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.9 Handling Collation Graphemes"@en .
+uax10:Clause-9-10-sorting-plain-text-data-files a cov:Clause ;
+    cov:clauseNumber "9-10-sorting-plain-text-data-files" ;
+    cov:clauseTitle "9.10 Sorting Plain Text Data Files"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-9-implementation-notes ;
+    rdfs:label "9.10 Sorting Plain Text Data Files"@en .
+uax10:Clause-10-weight-derivation a cov:Clause ;
+    cov:clauseNumber "10-weight-derivation" ;
+    cov:clauseTitle "10 Weight Derivation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "10 Weight Derivation"@en .
+uax10:Clause-10-1-derived-collation-elements a cov:Clause ;
+    cov:clauseNumber "10-1-derived-collation-elements" ;
+    cov:clauseTitle "10.1 Derived Collation Elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-10-weight-derivation ;
+    rdfs:label "10.1 Derived Collation Elements"@en .
+uax10:Clause-10-1-1-handling-ill-formed-code-unit-sequences a cov:Clause ;
+    cov:clauseNumber "10-1-1-handling-ill-formed-code-unit-sequences" ;
+    cov:clauseTitle "10.1.1 Handling Ill-Formed Code Unit Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-10-1-derived-collation-elements ;
+    rdfs:label "10.1.1 Handling Ill-Formed Code Unit Sequences"@en .
+uax10:Clause-10-1-2-unassigned-and-other-code-points a cov:Clause ;
+    cov:clauseNumber "10-1-2-unassigned-and-other-code-points" ;
+    cov:clauseTitle "10.1.2 Unassigned and Other Code Points"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-10-1-derived-collation-elements ;
+    rdfs:label "10.1.2 Unassigned and Other Code Points"@en .
+uax10:Clause-10-1-3-implicit-weights a cov:Clause ;
+    cov:clauseNumber "10-1-3-implicit-weights" ;
+    cov:clauseTitle "10.1.3 Implicit Weights"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-10-1-derived-collation-elements ;
+    rdfs:label "10.1.3 Implicit Weights"@en .
+uax10:Clause-10-1-4-trailing-weights a cov:Clause ;
+    cov:clauseNumber "10-1-4-trailing-weights" ;
+    cov:clauseTitle "10.1.4 Trailing Weights"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-10-1-derived-collation-elements ;
+    rdfs:label "10.1.4 Trailing Weights"@en .
+uax10:Clause-10-1-5-reserved-weights a cov:Clause ;
+    cov:clauseNumber "10-1-5-reserved-weights" ;
+    cov:clauseTitle "10.1.5 Reserved Weights"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-10-1-derived-collation-elements ;
+    rdfs:label "10.1.5 Reserved Weights"@en .
+uax10:Clause-10-1-6-hangul-collation a cov:Clause ;
+    cov:clauseNumber "10-1-6-hangul-collation" ;
+    cov:clauseTitle "10.1.6 Hangul Collation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-10-1-derived-collation-elements ;
+    rdfs:label "10.1.6 Hangul Collation"@en .
+uax10:Clause-10-2-tertiary-weight-table a cov:Clause ;
+    cov:clauseNumber "10-2-tertiary-weight-table" ;
+    cov:clauseTitle "10.2 Tertiary Weight Table"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-10-weight-derivation ;
+    rdfs:label "10.2 Tertiary Weight Table"@en .
+uax10:Clause-11-searching-and-matching a cov:Clause ;
+    cov:clauseNumber "11-searching-and-matching" ;
+    cov:clauseTitle "11 Searching and Matching"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "11 Searching and Matching"@en .
+uax10:Clause-11-1-collation-folding a cov:Clause ;
+    cov:clauseNumber "11-1-collation-folding" ;
+    cov:clauseTitle "11.1 Collation Folding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-11-searching-and-matching ;
+    rdfs:label "11.1 Collation Folding"@en .
+uax10:Clause-11-2-asymmetric-search a cov:Clause ;
+    cov:clauseNumber "11-2-asymmetric-search" ;
+    cov:clauseTitle "11.2 Asymmetric Search"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-11-searching-and-matching ;
+    rdfs:label "11.2 Asymmetric Search"@en .
+uax10:Clause-11-2-1-returning-results a cov:Clause ;
+    cov:clauseNumber "11-2-1-returning-results" ;
+    cov:clauseTitle "11.2.1 Returning Results"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-11-2-asymmetric-search ;
+    rdfs:label "11.2.1 Returning Results"@en .
+uax10:Clause-12-data-files a cov:Clause ;
+    cov:clauseNumber "12-data-files" ;
+    cov:clauseTitle "12 Data Files"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "12 Data Files"@en .
+uax10:Clause-12-1-allkeys-file-format a cov:Clause ;
+    cov:clauseNumber "12-1-allkeys-file-format" ;
+    cov:clauseTitle "12.1 Allkeys File Format"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-12-data-files ;
+    rdfs:label "12.1 Allkeys File Format"@en .
+uax10:Clause-12-2-conformance-tests a cov:Clause ;
+    cov:clauseNumber "12-2-conformance-tests" ;
+    cov:clauseTitle "12.2 Conformance Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-12-data-files ;
+    rdfs:label "12.2 Conformance Tests"@en .
+uax10:Clause-format a cov:Clause ;
+    cov:clauseNumber "format" ;
+    cov:clauseTitle "Format"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-12-2-conformance-tests ;
+    rdfs:label "Format"@en .
+uax10:Clause-testing a cov:Clause ;
+    cov:clauseNumber "testing" ;
+    cov:clauseTitle "Testing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-12-2-conformance-tests ;
+    rdfs:label "Testing"@en .
+uax10:Clause-appendix-a-deterministic-sorting a cov:Clause ;
+    cov:clauseNumber "appendix-a-deterministic-sorting" ;
+    cov:clauseTitle "Appendix A: Deterministic Sorting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Appendix A: Deterministic Sorting"@en .
+uax10:Clause-a-1-stable-sort a cov:Clause ;
+    cov:clauseNumber "a-1-stable-sort" ;
+    cov:clauseTitle "A.1 Stable Sort"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-appendix-a-deterministic-sorting ;
+    rdfs:label "A.1 Stable Sort"@en .
+uax10:Clause-a-1-1-forcing-a-stable-sort a cov:Clause ;
+    cov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    cov:clauseTitle "A.1.1 Forcing a Stable Sort"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-a-1-stable-sort ;
+    rdfs:label "A.1.1 Forcing a Stable Sort"@en .
+uax10:Clause-a-2-deterministic-sort a cov:Clause ;
+    cov:clauseNumber "a-2-deterministic-sort" ;
+    cov:clauseTitle "A.2 Deterministic Sort"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-appendix-a-deterministic-sorting ;
+    rdfs:label "A.2 Deterministic Sort"@en .
+uax10:Clause-a-3-deterministic-comparison a cov:Clause ;
+    cov:clauseNumber "a-3-deterministic-comparison" ;
+    cov:clauseTitle "A.3 Deterministic Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-appendix-a-deterministic-sorting ;
+    rdfs:label "A.3 Deterministic Comparison"@en .
+uax10:Clause-a-3-1-avoid-deterministic-comparisons a cov:Clause ;
+    cov:clauseNumber "a-3-1-avoid-deterministic-comparisons" ;
+    cov:clauseTitle "A.3.1 Avoid Deterministic Comparisons"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-a-3-deterministic-comparison ;
+    rdfs:label "A.3.1 Avoid Deterministic Comparisons"@en .
+uax10:Clause-a-3-2-forcing-deterministic-comparisons a cov:Clause ;
+    cov:clauseNumber "a-3-2-forcing-deterministic-comparisons" ;
+    cov:clauseTitle "A.3.2 Forcing Deterministic Comparisons"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-a-3-deterministic-comparison ;
+    rdfs:label "A.3.2 Forcing Deterministic Comparisons"@en .
+uax10:Clause-a-4-stable-and-portable-comparison a cov:Clause ;
+    cov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    cov:clauseTitle "A.4 Stable and Portable Comparison"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-appendix-a-deterministic-sorting ;
+    rdfs:label "A.4 Stable and Portable Comparison"@en .
+uax10:Clause-appendix-b-synchronization-with-iso-iec-14651 a cov:Clause ;
+    cov:clauseNumber "appendix-b-synchronization-with-iso-iec-14651" ;
+    cov:clauseTitle "Appendix B: Synchronization with ISO/IEC 14651"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Appendix B: Synchronization with ISO/IEC 14651"@en .
+uax10:Clause-acknowledgements a cov:Clause ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:clauseTitle "Acknowledgements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Acknowledgements"@en .
+uax10:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "References"@en .
+uax10:Clause-migration-issues a cov:Clause ;
+    cov:clauseNumber "migration-issues" ;
+    cov:clauseTitle "Migration Issues"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Migration Issues"@en .
+uax10:Clause-uca-18-0-0-from-uca-17-0-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-18-0-0-from-uca-17-0-0-or-earlier" ;
+    cov:clauseTitle "UCA 18.0.0 from UCA 17.0.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 18.0.0 from UCA 17.0.0 (or earlier)"@en .
+uax10:Clause-uca-13-0-0-from-uca-12-1-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-13-0-0-from-uca-12-1-0-or-earlier" ;
+    cov:clauseTitle "UCA 13.0.0 from UCA 12.1.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 13.0.0 from UCA 12.1.0 (or earlier)"@en .
+uax10:Clause-uca-10-0-0-from-uca-9-0-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-10-0-0-from-uca-9-0-0-or-earlier" ;
+    cov:clauseTitle "UCA 10.0.0 from UCA 9.0.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 10.0.0 from UCA 9.0.0 (or earlier)"@en .
+uax10:Clause-uca-9-0-0-from-uca-8-0-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-9-0-0-from-uca-8-0-0-or-earlier" ;
+    cov:clauseTitle "UCA 9.0.0 from UCA 8.0.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 9.0.0 from UCA 8.0.0 (or earlier)"@en .
+uax10:Clause-uca-8-0-0-from-uca-7-0-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-8-0-0-from-uca-7-0-0-or-earlier" ;
+    cov:clauseTitle "UCA 8.0.0 from UCA 7.0.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 8.0.0 from UCA 7.0.0 (or earlier)"@en .
+uax10:Clause-uca-7-0-0-from-uca-6-3-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-7-0-0-from-uca-6-3-0-or-earlier" ;
+    cov:clauseTitle "UCA 7.0.0 from UCA 6.3.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 7.0.0 from UCA 6.3.0 (or earlier)"@en .
+uax10:Clause-uca-6-3-0-from-uca-6-2-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-6-3-0-from-uca-6-2-0-or-earlier" ;
+    cov:clauseTitle "UCA 6.3.0 from UCA 6.2.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 6.3.0 from UCA 6.2.0 (or earlier)"@en .
+uax10:Clause-uca-6-2-0-from-uca-6-1-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-6-2-0-from-uca-6-1-0-or-earlier" ;
+    cov:clauseTitle "UCA 6.2.0 from UCA 6.1.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 6.2.0 from UCA 6.1.0 (or earlier)"@en .
+uax10:Clause-uca-6-1-0-from-uca-6-0-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-6-1-0-from-uca-6-0-0-or-earlier" ;
+    cov:clauseTitle "UCA 6.1.0 from UCA 6.0.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 6.1.0 from UCA 6.0.0 (or earlier)"@en .
+uax10:Clause-uca-6-0-0-from-uca-5-2-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-6-0-0-from-uca-5-2-0-or-earlier" ;
+    cov:clauseTitle "UCA 6.0.0 from UCA 5.2.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 6.0.0 from UCA 5.2.0 (or earlier)"@en .
+uax10:Clause-uca-5-2-0-from-uca-5-1-0-or-earlier a cov:Clause ;
+    cov:clauseNumber "uca-5-2-0-from-uca-5-1-0-or-earlier" ;
+    cov:clauseTitle "UCA 5.2.0 from UCA 5.1.0 (or earlier)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-migration-issues ;
+    rdfs:label "UCA 5.2.0 from UCA 5.1.0 (or earlier)"@en .
+uax10:Clause-modifications a cov:Clause ;
+    cov:clauseNumber "modifications" ;
+    cov:clauseTitle "Modifications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause uax10:Clause-unicode-collation-algorithm ;
+    rdfs:label "Modifications"@en .
+uax10:Clause-revision-55 a cov:Clause ;
+    cov:clauseNumber "revision-55" ;
+    cov:clauseTitle "Revision 55"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause uax10:Clause-modifications ;
+    rdfs:label "Revision 55"@en .

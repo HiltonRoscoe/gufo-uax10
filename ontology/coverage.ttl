@@ -1,0 +1,564 @@
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#coverage> a owl:Ontology ;
+    dc:title "UTS #10 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+uax10:Coverage-unicode-technical-standard-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "unicode-technical-standard-10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Front matter naming the technical standard. The publication individual is uts10." ;
+    rdfs:label "Unicode® Technical Standard #10 coverage"@en .
+uax10:Coverage-summary a cov:ClauseCoverage ;
+    cov:clauseNumber "summary" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The document summary. The algorithm class is the construct." ;
+    rdfs:label "Summary coverage"@en .
+uax10:Coverage-status a cov:ClauseCoverage ;
+    cov:clauseNumber "status" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Publication status of Revision 55. The edition string is in the citation record." ;
+    rdfs:label "Status coverage"@en .
+uax10:Coverage-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table of contents. It names no construct." ;
+    rdfs:label "Contents coverage"@en .
+uax10:Coverage-1-1-1-collation-order-and-code-chart-order a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-1-collation-order-and-code-chart-order" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CodePointOrder ;
+    rdfs:label "1.1.1 Collation Order and Code Chart Order coverage"@en .
+uax10:Coverage-1-2-canonical-equivalence a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-canonical-equivalence" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CanonicalEquivalence ;
+    rdfs:label "1.2 Canonical Equivalence coverage"@en .
+uax10:Coverage-1-3-contextual-sensitivity a cov:ClauseCoverage ;
+    cov:clauseNumber "1-3-contextual-sensitivity" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:Contraction ;
+    rdfs:label "1.3 Contextual Sensitivity coverage"@en .
+uax10:Coverage-1-4-customization a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-customization" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:Tailoring ;
+    rdfs:label "1.4 Customization coverage"@en .
+uax10:Coverage-1-5-other-applications-of-collation a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-other-applications-of-collation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Exposition of other uses of collation. It adds no conformance class." ;
+    rdfs:label "1.5 Other Applications of Collation coverage"@en .
+uax10:Coverage-1-6-merging-sort-keys a cov:ClauseCoverage ;
+    cov:clauseNumber "1-6-merging-sort-keys" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:SortKeyMerge ;
+    rdfs:label "1.6 Merging Sort Keys coverage"@en .
+uax10:Coverage-1-7-performance a cov:ClauseCoverage ;
+    cov:clauseNumber "1-7-performance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A discussion of implementation cost. It adds no comparison rule." ;
+    rdfs:label "1.7 Performance coverage"@en .
+uax10:Coverage-stable-sort a cov:ClauseCoverage ;
+    cov:clauseNumber "stable-sort" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:StableSort ;
+    rdfs:label "Stable Sort coverage"@en .
+uax10:Coverage-deterministic-comparison a cov:ClauseCoverage ;
+    cov:clauseNumber "deterministic-comparison" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DeterministicComparison ;
+    rdfs:label "Deterministic Comparison coverage"@en .
+uax10:Coverage-1-9-the-unicode-collation-algorithm a cov:ClauseCoverage ;
+    cov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:UnicodeCollationAlgorithm ;
+    rdfs:label "1.9 The Unicode Collation Algorithm coverage"@en .
+uax10:Coverage-1-9-1-goals a cov:ClauseCoverage ;
+    cov:clauseNumber "1-9-1-goals" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Design goals of the algorithm. The algorithm class is clause 1.9." ;
+    rdfs:label "1.9.1 Goals coverage"@en .
+uax10:Coverage-1-9-2-non-goals a cov:ClauseCoverage ;
+    cov:clauseNumber "1-9-2-non-goals" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Design limits of the algorithm. The algorithm class is clause 1.9." ;
+    rdfs:label "1.9.2 Non-Goals coverage"@en .
+uax10:Coverage-2-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "2-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ConformantImplementation ;
+    rdfs:label "2 Conformance coverage"@en .
+uax10:Coverage-2-1-basic-conformance-requirements a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-basic-conformance-requirements" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ConformanceRequirement ;
+    rdfs:label "2.1 Basic Conformance Requirements coverage"@en .
+uax10:Coverage-2-2-additional-conformance-requirements a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-additional-conformance-requirements" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:LegacyCharacterSetComparison ;
+    rdfs:label "2.2 Additional Conformance Requirements coverage"@en .
+uax10:Coverage-3-1-collation-weights-elements-and-levels a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-collation-weights-elements-and-levels" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CollationElement , uax10:CollationWeight , uax10:CollationLevel ;
+    rdfs:label "3.1 Collation Weights, Elements, and Levels coverage"@en .
+uax10:Coverage-3-2-ignorables a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-ignorables" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:IgnorableCollationElement ;
+    rdfs:label "3.2 Ignorables coverage"@en .
+uax10:Coverage-3-3-mappings a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-mappings" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CollationElementMapping ;
+    rdfs:label "3.3 Mappings coverage"@en .
+uax10:Coverage-3-3-1-simple-mappings a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-1-simple-mappings" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:SimpleMapping ;
+    rdfs:label "3.3.1 Simple Mappings coverage"@en .
+uax10:Coverage-3-3-2-expansions a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-2-expansions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:Expansion ;
+    rdfs:label "3.3.2 Expansions coverage"@en .
+uax10:Coverage-3-3-3-contractions a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-3-contractions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:Contraction ;
+    rdfs:label "3.3.3 Contractions coverage"@en .
+uax10:Coverage-3-3-4-many-to-many-mappings a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-4-many-to-many-mappings" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ManyToManyMapping ;
+    rdfs:label "3.3.4 Many-to-Many Mappings coverage"@en .
+uax10:Coverage-3-4-collation-element-tables a cov:ClauseCoverage ;
+    cov:clauseNumber "3-4-collation-element-tables" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CollationElementTable ;
+    rdfs:label "3.4 Collation Element Tables coverage"@en .
+uax10:Coverage-3-5-input-matching a cov:ClauseCoverage ;
+    cov:clauseNumber "3-5-input-matching" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:InputMatch ;
+    rdfs:label "3.5 Input Matching coverage"@en .
+uax10:Coverage-3-6-sort-keys a cov:ClauseCoverage ;
+    cov:clauseNumber "3-6-sort-keys" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:SortKey ;
+    rdfs:label "3.6 Sort Keys coverage"@en .
+uax10:Coverage-3-7-1-equality a cov:ClauseCoverage ;
+    cov:clauseNumber "3-7-1-equality" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:LevelEquality ;
+    rdfs:label "3.7.1 Equality coverage"@en .
+uax10:Coverage-3-7-2-inequality a cov:ClauseCoverage ;
+    cov:clauseNumber "3-7-2-inequality" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:LevelLessThan ;
+    rdfs:label "3.7.2 Inequality coverage"@en .
+uax10:Coverage-3-7-3-notation-for-collation-element-comparison a cov:ClauseCoverage ;
+    cov:clauseNumber "3-7-3-notation-for-collation-element-comparison" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:LevelEquality , uax10:LevelLessThan ;
+    rdfs:label "3.7.3 Notation for Collation Element Comparison coverage"@en .
+uax10:Coverage-3-7-4-notation-for-string-comparison a cov:ClauseCoverage ;
+    cov:clauseNumber "3-7-4-notation-for-string-comparison" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:StringOrdering ;
+    rdfs:label "3.7.4 Notation for String Comparison coverage"@en .
+uax10:Coverage-3-8-parametric-settings a cov:ClauseCoverage ;
+    cov:clauseNumber "3-8-parametric-settings" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ParametricSetting ;
+    rdfs:label "3.8 Parametric Settings coverage"@en .
+uax10:Coverage-3-8-1-backward-accents a cov:ClauseCoverage ;
+    cov:clauseNumber "3-8-1-backward-accents" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:BackwardAtLevel ;
+    rdfs:label "3.8.1 Backward Accents coverage"@en .
+uax10:Coverage-4-variable-weighting a cov:ClauseCoverage ;
+    cov:clauseNumber "4-variable-weighting" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:VariableWeighting ;
+    rdfs:label "4 Variable Weighting coverage"@en .
+uax10:Coverage-4-1-examples-of-variable-weighting a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-examples-of-variable-weighting" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Worked examples of the three options. The options are the class VariableWeighting." ;
+    rdfs:label "4.1 Examples of Variable Weighting coverage"@en .
+uax10:Coverage-4-2-interleaving a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-interleaving" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:VariableWeightInterleaving ;
+    rdfs:label "4.2 Interleaving coverage"@en .
+uax10:Coverage-5-well-formedness-of-collation-element-tables a cov:ClauseCoverage ;
+    cov:clauseNumber "5-well-formedness-of-collation-element-tables" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:WellFormednessCondition ;
+    rdfs:label "5 Well-Formedness of Collation Element Tables coverage"@en .
+uax10:Coverage-6-default-unicode-collation-element-table a cov:ClauseCoverage ;
+    cov:clauseNumber "6-default-unicode-collation-element-table" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DefaultUnicodeCollationElementTable ;
+    rdfs:label "6 Default Unicode Collation Element Table coverage"@en .
+uax10:Coverage-6-1-contractions-in-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-contractions-in-ducet" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DucatContraction ;
+    rdfs:label "6.1 Contractions in DUCET coverage"@en .
+uax10:Coverage-6-1-1-rearrangement-and-contractions a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-1-rearrangement-and-contractions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:LogicalOrderExceptionContraction ;
+    rdfs:label "6.1.1 Rearrangement and Contractions coverage"@en .
+uax10:Coverage-6-1-2-omission-of-generic-contractions a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-2-omission-of-generic-contractions" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:GenericContractionOmission ;
+    rdfs:label "6.1.2 Omission of Generic Contractions coverage"@en .
+uax10:Coverage-6-2-weighting-considerations-in-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-weighting-considerations-in-ducet" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DefaultUnicodeCollationElementTable ;
+    rdfs:label "6.2 Weighting Considerations in DUCET coverage"@en .
+uax10:Coverage-6-3-overall-order-of-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-overall-order-of-ducet" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DucatWeightBand ;
+    rdfs:label "6.3 Overall Order of DUCET coverage"@en .
+uax10:Coverage-6-4-exceptional-grouping-in-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-4-exceptional-grouping-in-ducet" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Code-point groups in one version of the default table. The rows are data and are not copied." ;
+    rdfs:label "6.4 Exceptional Grouping in DUCET coverage"@en .
+uax10:Coverage-6-5-tailoring-of-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-5-tailoring-of-ducet" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The CLDR root collation is a tailoring of the default table. Copying its rows is an expressivity limit. The individual cldrRoot records the table." ;
+    rdfs:label "6.5 Tailoring of DUCET coverage"@en .
+uax10:Coverage-6-6-default-values-in-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-default-values-in-ducet" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:MinimumWeightAtLevel ;
+    rdfs:label "6.6 Default Values in DUCET coverage"@en .
+uax10:Coverage-6-7-tibetan-and-well-formedness-of-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-7-tibetan-and-well-formedness-of-ducet" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A note on Tibetan contractions in one version of the default table. The contraction class is clause 6.1." ;
+    rdfs:label "6.7 Tibetan and Well-Formedness of DUCET coverage"@en .
+uax10:Coverage-6-8-stability-of-ducet a cov:ClauseCoverage ;
+    cov:clauseNumber "6-8-stability-of-ducet" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DucatVersionStability ;
+    rdfs:label "6.8 Stability of DUCET coverage"@en .
+uax10:Coverage-7-main-algorithm a cov:ClauseCoverage ;
+    cov:clauseNumber "7-main-algorithm" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CollationRun ;
+    rdfs:label "7 Main Algorithm coverage"@en .
+uax10:Coverage-7-1-normalize-each-string a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-normalize-each-string" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:StringNormalization ;
+    rdfs:label "7.1 Normalize Each String coverage"@en .
+uax10:Coverage-7-2-produce-collation-element-arrays a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CollationElementArrayFormation ;
+    rdfs:label "7.2 Produce Collation Element Arrays coverage"@en .
+uax10:Coverage-7-3-form-sort-keys a cov:ClauseCoverage ;
+    cov:clauseNumber "7-3-form-sort-keys" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:SortKeyFormation ;
+    rdfs:label "7.3 Form Sort Keys coverage"@en .
+uax10:Coverage-7-4-compare-sort-keys a cov:ClauseCoverage ;
+    cov:clauseNumber "7-4-compare-sort-keys" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:SortKeyComparison ;
+    rdfs:label "7.4 Compare Sort Keys coverage"@en .
+uax10:Coverage-7-5-rationale-for-well-formed-collation-element-tables a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-rationale-for-well-formed-collation-element-tables" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:WellFormednessCondition ;
+    rdfs:label "7.5 Rationale for Well-Formed Collation Element Tables coverage"@en .
+uax10:Coverage-8-tailoring a cov:ClauseCoverage ;
+    cov:clauseNumber "8-tailoring" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:Tailoring ;
+    rdfs:label "8 Tailoring coverage"@en .
+uax10:Coverage-8-1-parametric-tailoring a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-parametric-tailoring" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ParametricTailoring ;
+    rdfs:label "8.1 Parametric Tailoring coverage"@en .
+uax10:Coverage-8-2-tailoring-example a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-tailoring-example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A worked tailoring example. The tailoring event is clause 8." ;
+    rdfs:label "8.2 Tailoring Example coverage"@en .
+uax10:Coverage-8-3-use-of-combining-grapheme-joiner a cov:ClauseCoverage ;
+    cov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ContractionBreaker ;
+    rdfs:label "8.3 Use of Combining Grapheme Joiner coverage"@en .
+uax10:Coverage-8-4-preprocessing a cov:ClauseCoverage ;
+    cov:clauseNumber "8-4-preprocessing" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:Preprocessing ;
+    rdfs:label "8.4 Preprocessing coverage"@en .
+uax10:Coverage-9-1-1-eliminating-level-separators a cov:ClauseCoverage ;
+    cov:clauseNumber "9-1-1-eliminating-level-separators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for shorter keys. It adds no conformance class." ;
+    rdfs:label "9.1.1 Eliminating Level Separators coverage"@en .
+uax10:Coverage-9-1-2-l2-l3-in-8-bits a cov:ClauseCoverage ;
+    cov:clauseNumber "9-1-2-l2-l3-in-8-bits" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for packing level weights. It adds no conformance class." ;
+    rdfs:label "9.1.2 L2/L3 in 8 Bits coverage"@en .
+uax10:Coverage-9-1-3-machine-words a cov:ClauseCoverage ;
+    cov:clauseNumber "9-1-3-machine-words" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for machine-word keys. It adds no conformance class." ;
+    rdfs:label "9.1.3 Machine Words coverage"@en .
+uax10:Coverage-9-1-4-run-length-compression a cov:ClauseCoverage ;
+    cov:clauseNumber "9-1-4-run-length-compression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for compressing runs of weights. It adds no conformance class." ;
+    rdfs:label "9.1.4 Run-Length Compression coverage"@en .
+uax10:Coverage-9-2-large-weight-values a cov:ClauseCoverage ;
+    cov:clauseNumber "9-2-large-weight-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for large weight values. It adds no conformance class." ;
+    rdfs:label "9.2 Large Weight Values coverage"@en .
+uax10:Coverage-9-3-1-contiguous-weight-ranges a cov:ClauseCoverage ;
+    cov:clauseNumber "9-3-1-contiguous-weight-ranges" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for table size. It adds no conformance class." ;
+    rdfs:label "9.3.1 Contiguous Weight Ranges coverage"@en .
+uax10:Coverage-9-3-2-leveraging-unicode-tables a cov:ClauseCoverage ;
+    cov:clauseNumber "9-3-2-leveraging-unicode-tables" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique that reuses character-database tables. Those tables stay in the cited annex." ;
+    rdfs:label "9.3.2 Leveraging Unicode Tables coverage"@en .
+uax10:Coverage-9-3-3-reducing-the-repertoire a cov:ClauseCoverage ;
+    cov:clauseNumber "9-3-3-reducing-the-repertoire" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique that drops repertoire. It adds no conformance class." ;
+    rdfs:label "9.3.3 Reducing the Repertoire coverage"@en .
+uax10:Coverage-9-3-4-memory-table-size a cov:ClauseCoverage ;
+    cov:clauseNumber "9-3-4-memory-table-size" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation note on memory size. It adds no conformance class." ;
+    rdfs:label "9.3.4 Memory Table Size coverage"@en .
+uax10:Coverage-9-4-avoiding-zero-bytes a cov:ClauseCoverage ;
+    cov:clauseNumber "9-4-avoiding-zero-bytes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for avoiding zero bytes in keys. It adds no conformance class." ;
+    rdfs:label "9.4 Avoiding Zero Bytes coverage"@en .
+uax10:Coverage-9-5-avoiding-normalization a cov:ClauseCoverage ;
+    cov:clauseNumber "9-5-avoiding-normalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for skipping normalization when results stay the same. The normalization step is clause 7.1." ;
+    rdfs:label "9.5 Avoiding Normalization coverage"@en .
+uax10:Coverage-9-6-case-comparisons a cov:ClauseCoverage ;
+    cov:clauseNumber "9-6-case-comparisons" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation note on case comparison. Tertiary weight is clause 10.2." ;
+    rdfs:label "9.6 Case Comparisons coverage"@en .
+uax10:Coverage-9-7-incremental-comparison a cov:ClauseCoverage ;
+    cov:clauseNumber "9-7-incremental-comparison" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation technique for comparing without building full keys. The comparison step is clause 7.4." ;
+    rdfs:label "9.7 Incremental Comparison coverage"@en .
+uax10:Coverage-9-8-catching-mismatches a cov:ClauseCoverage ;
+    cov:clauseNumber "9-8-catching-mismatches" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation note on detecting mismatches. It adds no conformance class." ;
+    rdfs:label "9.8 Catching Mismatches coverage"@en .
+uax10:Coverage-9-9-handling-collation-graphemes a cov:ClauseCoverage ;
+    cov:clauseNumber "9-9-handling-collation-graphemes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation note on collation graphemes. Input matching is clause 3.5." ;
+    rdfs:label "9.9 Handling Collation Graphemes coverage"@en .
+uax10:Coverage-9-10-sorting-plain-text-data-files a cov:ClauseCoverage ;
+    cov:clauseNumber "9-10-sorting-plain-text-data-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation note on sorting data files. It adds no conformance class." ;
+    rdfs:label "9.10 Sorting Plain Text Data Files coverage"@en .
+uax10:Coverage-10-1-1-handling-ill-formed-code-unit-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-1-handling-ill-formed-code-unit-sequences" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:IllFormedCodeUnitSequence ;
+    rdfs:label "10.1.1 Handling Ill-Formed Code Unit Sequences coverage"@en .
+uax10:Coverage-10-1-2-unassigned-and-other-code-points a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-2-unassigned-and-other-code-points" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:UnassignedCodePointWeight ;
+    rdfs:label "10.1.2 Unassigned and Other Code Points coverage"@en .
+uax10:Coverage-10-1-3-implicit-weights a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-3-implicit-weights" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ImplicitWeight ;
+    rdfs:label "10.1.3 Implicit Weights coverage"@en .
+uax10:Coverage-10-1-4-trailing-weights a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-4-trailing-weights" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:TrailingWeight ;
+    rdfs:label "10.1.4 Trailing Weights coverage"@en .
+uax10:Coverage-10-1-5-reserved-weights a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-5-reserved-weights" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:ReservedWeight ;
+    rdfs:label "10.1.5 Reserved Weights coverage"@en .
+uax10:Coverage-10-1-6-hangul-collation a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-6-hangul-collation" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:HangulSyllableCollation ;
+    rdfs:label "10.1.6 Hangul Collation coverage"@en .
+uax10:Coverage-10-2-tertiary-weight-table a cov:ClauseCoverage ;
+    cov:clauseNumber "10-2-tertiary-weight-table" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:TertiaryWeight ;
+    rdfs:label "10.2 Tertiary Weight Table coverage"@en .
+uax10:Coverage-11-searching-and-matching a cov:ClauseCoverage ;
+    cov:clauseNumber "11-searching-and-matching" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:SearchingAndMatching ;
+    rdfs:label "11 Searching and Matching coverage"@en .
+uax10:Coverage-11-1-collation-folding a cov:ClauseCoverage ;
+    cov:clauseNumber "11-1-collation-folding" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:CollationFolding ;
+    rdfs:label "11.1 Collation Folding coverage"@en .
+uax10:Coverage-11-2-asymmetric-search a cov:ClauseCoverage ;
+    cov:clauseNumber "11-2-asymmetric-search" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:AsymmetricSearch ;
+    rdfs:label "11.2 Asymmetric Search coverage"@en .
+uax10:Coverage-11-2-1-returning-results a cov:ClauseCoverage ;
+    cov:clauseNumber "11-2-1-returning-results" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:SearchResult ;
+    rdfs:label "11.2.1 Returning Results coverage"@en .
+uax10:Coverage-12-1-allkeys-file-format a cov:ClauseCoverage ;
+    cov:clauseNumber "12-1-allkeys-file-format" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The allkeys line grammar is a file format. The file is the individual allkeys. The grammar is not an OWL restriction." ;
+    rdfs:label "12.1 Allkeys File Format coverage"@en .
+uax10:Coverage-format a cov:ClauseCoverage ;
+    cov:clauseNumber "format" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The layout of the conformance-test file. The file format is not an OWL restriction." ;
+    rdfs:label "Format coverage"@en .
+uax10:Coverage-testing a cov:ClauseCoverage ;
+    cov:clauseNumber "testing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "How the conformance tests are applied. The test-file layout is not an OWL restriction." ;
+    rdfs:label "Testing coverage"@en .
+uax10:Coverage-a-1-1-forcing-a-stable-sort a cov:ClauseCoverage ;
+    cov:clauseNumber "a-1-1-forcing-a-stable-sort" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:StableSort ;
+    rdfs:label "A.1.1 Forcing a Stable Sort coverage"@en .
+uax10:Coverage-a-2-deterministic-sort a cov:ClauseCoverage ;
+    cov:clauseNumber "a-2-deterministic-sort" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DeterministicSort ;
+    rdfs:label "A.2 Deterministic Sort coverage"@en .
+uax10:Coverage-a-3-1-avoid-deterministic-comparisons a cov:ClauseCoverage ;
+    cov:clauseNumber "a-3-1-avoid-deterministic-comparisons" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DeterministicComparison ;
+    rdfs:label "A.3.1 Avoid Deterministic Comparisons coverage"@en .
+uax10:Coverage-a-3-2-forcing-deterministic-comparisons a cov:ClauseCoverage ;
+    cov:clauseNumber "a-3-2-forcing-deterministic-comparisons" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:DeterministicComparison ;
+    rdfs:label "A.3.2 Forcing Deterministic Comparisons coverage"@en .
+uax10:Coverage-a-4-stable-and-portable-comparison a cov:ClauseCoverage ;
+    cov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax10:PortableComparison ;
+    rdfs:label "A.4 Stable and Portable Comparison coverage"@en .
+uax10:Coverage-appendix-b-synchronization-with-iso-iec-14651 a cov:ClauseCoverage ;
+    cov:clauseNumber "appendix-b-synchronization-with-iso-iec-14651" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Synchronization with ISO/IEC 14651:2025 is a citation. The Common Template Table is not a class in this namespace." ;
+    rdfs:label "Appendix B: Synchronization with ISO/IEC 14651 coverage"@en .
+uax10:Coverage-acknowledgements a cov:ClauseCoverage ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Credits. They name no construct." ;
+    rdfs:label "Acknowledgements coverage"@en .
+uax10:Coverage-references a cov:ClauseCoverage ;
+    cov:clauseNumber "references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliography. Each cited document is a row in ontology/references.ttl." ;
+    rdfs:label "References coverage"@en .
+uax10:Coverage-uca-18-0-0-from-uca-17-0-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-18-0-0-from-uca-17-0-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration from Version 17.0.0. This ontology models Version 18.0.0. Shift-Trimmed is a retired option." ;
+    rdfs:label "UCA 18.0.0 from UCA 17.0.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-13-0-0-from-uca-12-1-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-13-0-0-from-uca-12-1-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 13.0.0 from UCA 12.1.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-10-0-0-from-uca-9-0-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-10-0-0-from-uca-9-0-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 10.0.0 from UCA 9.0.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-9-0-0-from-uca-8-0-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-9-0-0-from-uca-8-0-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 9.0.0 from UCA 8.0.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-8-0-0-from-uca-7-0-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-8-0-0-from-uca-7-0-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 8.0.0 from UCA 7.0.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-7-0-0-from-uca-6-3-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-7-0-0-from-uca-6-3-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 7.0.0 from UCA 6.3.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-6-3-0-from-uca-6-2-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-6-3-0-from-uca-6-2-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. IgnoreSP is a retired option. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 6.3.0 from UCA 6.2.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-6-2-0-from-uca-6-1-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-6-2-0-from-uca-6-1-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 6.2.0 from UCA 6.1.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-6-1-0-from-uca-6-0-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-6-1-0-from-uca-6-0-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 6.1.0 from UCA 6.0.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-6-0-0-from-uca-5-2-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-6-0-0-from-uca-5-2-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 6.0.0 from UCA 5.2.0 (or earlier) coverage"@en .
+uax10:Coverage-uca-5-2-0-from-uca-5-1-0-or-earlier a cov:ClauseCoverage ;
+    cov:clauseNumber "uca-5-2-0-from-uca-5-1-0-or-earlier" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Migration history of an earlier version. This ontology models Version 18.0.0." ;
+    rdfs:label "UCA 5.2.0 from UCA 5.1.0 (or earlier) coverage"@en .
+uax10:Coverage-revision-55 a cov:ClauseCoverage ;
+    cov:clauseNumber "revision-55" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The change log of Revision 55. The edition string names that revision." ;
+    rdfs:label "Revision 55 coverage"@en .

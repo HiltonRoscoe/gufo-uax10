@@ -1,0 +1,205 @@
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/uax10#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Collation Algorithm competency questions"@en ;
+    rdfs:comment "Imports, the publication, the five numbered requirements, the three current variable-weighting options, and the disjoint collation patterns. An expected count of 0 on an entailment is not used."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax10#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uax10#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-publication> a cq:Question ;
+    cq:id "publication-defines-the-algorithm" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uax10:uts10 a markup:NormativePublication ;
+                markup:defines uax10:uca .
+            uax10:uca a markup:FormalLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-criteria> a cq:Question ;
+    cq:id "five-conformance-requirements" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        SELECT ?c WHERE { ?c a uax10:ConformanceRequirement }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-primary> a cq:Question ;
+    cq:id "sample-primary-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        ASK { uax10:samplePrimary a uax10:PrimaryCollationElement }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-secondary-ignorable> a cq:Question ;
+    cq:id "secondary-element-is-ignorable" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        ASK { uax10:sampleSecondary a uax10:IgnorableCollationElement }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-variable> a cq:Question ;
+    cq:id "three-variable-weightings" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        SELECT ?w WHERE { ?w a uax10:VariableWeighting }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-wf> a cq:Question ;
+    cq:id "five-well-formedness-conditions" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        SELECT ?w WHERE { ?w a uax10:WellFormednessCondition }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-levels> a cq:Question ;
+    cq:id "sample-implementation-three-levels" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        SELECT ?level WHERE { uax10:sampleImpl uax10:supportsCollationLevel ?level }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-ducet> a cq:Question ;
+    cq:id "ducet-is-the-default-table" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        ASK { uax10:ducet a uax10:DefaultUnicodeCollationElementTable }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-cldr> a cq:Question ;
+    cq:id "cldr-root-is-a-tailoring" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax10: <https://hiltonroscoe.com/ns/gufo/uax10#>
+        ASK { uax10:cldrRoot a uax10:TailoredCollationElementTable }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-disjoint-primary> a cq:Question ;
+    cq:id "primary-disjoint-ignorable" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax10:PrimaryCollationElement ;
+    cq:right uax10:IgnorableCollationElement .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-disjoint-key> a cq:Question ;
+    cq:id "sort-key-disjoint-collation-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax10:SortKey ;
+    cq:right uax10:CollationElement .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-disjoint-table> a cq:Question ;
+    cq:id "default-table-disjoint-tailored-table" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax10:DefaultUnicodeCollationElementTable ;
+    cq:right uax10:TailoredCollationElementTable .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-disjoint-codepoint> a cq:Question ;
+    cq:id "code-point-order-disjoint-string-ordering" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax10:CodePointOrder ;
+    cq:right uax10:StringOrdering .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-disjoint-canonical> a cq:Question ;
+    cq:id "canonical-equivalence-disjoint-deterministic-comparison" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax10:CanonicalEquivalence ;
+    cq:right uax10:DeterministicComparison .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-disjoint-variable> a cq:Question ;
+    cq:id "variable-weighting-disjoint-retired" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax10:VariableWeighting ;
+    cq:right uax10:RetiredVariableWeighting .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-probe-primary-zero> a cq:Question ;
+    cq:id "primary-element-cannot-have-only-a-zero-primary" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        uax10:hasPrimaryWeight a owl:ObjectProperty .
+        uax10:probePrimaryZero a uax10:PrimaryCollationElement ;
+            uax10:hasPrimaryWeight uax10:weightZero .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-probe-shift-trimmed> a cq:Question ;
+    cq:id "shift-trimmed-is-not-a-current-option" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+        uax10:shiftTrimmed a uax10:VariableWeighting .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#cq-probe-one-level> a cq:Question ;
+    cq:id "one-level-implementation-is-not-conformant" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        uax10:supportsCollationLevel a owl:ObjectProperty .
+        uax10:probeOneLevel a uax10:ConformantImplementation ;
+            uax10:supportsCollationLevel uax10:primaryLevel ;
+            a [ a owl:Restriction ;
+                owl:onProperty uax10:supportsCollationLevel ;
+                owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+        """ .
