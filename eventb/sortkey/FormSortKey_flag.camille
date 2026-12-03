@@ -1,0 +1,88 @@
+machine FormSortKey_flag /* formForward and formBackward both end at formed. appendIdentical is enabled only when a deterministic comparison is required, and it ends at identical. */
+
+refines FormSortKey
+
+sees Uax10SortKey
+
+variables
+  phase
+  formedFlag
+  identicalFlag
+  reversedFlag /* True when the key was formed backward. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_formed formedFlag∈BOOL
+  @typing_identical identicalFlag∈BOOL
+  @typing_reversed reversedFlag∈BOOL
+  @glue_formed (formedFlag=TRUE)⇔(phase=formed)
+  @glue_identical (identicalFlag=TRUE)⇔(phase=identical)
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_formed formedFlag ≔ FALSE
+  @init_identical identicalFlag ≔ FALSE
+  @init_reversed reversedFlag ≔ FALSE
+  end
+
+  event formForward /* Weights are appended level by level in forward order, with the level separator between levels. */
+  refines form
+  any array key level direction separator
+  where
+  @grd_phase phase=pending
+  @grd_array array∈Array
+  @grd_key key∈Key
+  @grd_level level∈Level
+  @grd_direction direction∈Direction
+  @grd_forward direction=forward
+  @grd_separator separator∈Separator
+  @grd_sep separator=levelSep
+  then
+  @act_phase phase ≔ formed
+  @act_formed formedFlag ≔ TRUE
+  @act_identical identicalFlag ≔ FALSE
+  @act_reversed reversedFlag ≔ FALSE
+  end
+
+  event formBackward /* Inside each segment the level is reversed. Segments split by the reserved lowest primary stay in forward order. */
+  refines form
+  any array key level direction separator setting segment boundary
+  where
+  @grd_phase phase=pending
+  @grd_array array∈Array
+  @grd_key key∈Key
+  @grd_level level∈Level
+  @grd_direction direction∈Direction
+  @grd_backward direction=backward
+  @grd_separator separator∈Separator
+  @grd_sep separator=levelSep
+  @grd_setting setting∈Backward
+  @grd_segment segment∈Segment
+  @grd_boundary boundary∈Reserved
+  then
+  @act_phase phase ≔ formed
+  @act_formed formedFlag ≔ TRUE
+  @act_identical identicalFlag ≔ FALSE
+  @act_reversed reversedFlag ≔ TRUE
+  end
+
+  event appendIdentical /* Enabled only when a deterministic comparison is required. The normalized original is appended. That form is machine state. */
+  refines form
+  any key norm normForm required
+  where
+  @grd_phase phase=formed
+  @grd_key key∈Key
+  @grd_norm norm∈Input
+  @grd_form normForm∈Form
+  @grd_nfd normForm=nfd
+  @grd_required required∈BOOL
+  @grd_yes required=TRUE
+  then
+  @act_phase phase ≔ identical
+  @act_formed formedFlag ≔ FALSE
+  @act_identical identicalFlag ≔ TRUE
+  end
+
+end

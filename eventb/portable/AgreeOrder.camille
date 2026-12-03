@@ -1,0 +1,28 @@
+machine AgreeOrder /* Portable comparison. Same settings and the same version, then one portable ordering holds. */
+
+sees Uax10Portable
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event agree /* Enabled when a setting and a version are given. Afterwards the ordering is a portable comparison, not an arbitrary string ordering. */
+  any settings version ordering
+  where
+  @grd_phase phase=pending
+  @grd_settings settings∈Setting
+  @grd_version version∈Version
+  @grd_ordering ordering∈Portable
+  then
+  @act_phase phase ≔ agreed
+  end
+
+end

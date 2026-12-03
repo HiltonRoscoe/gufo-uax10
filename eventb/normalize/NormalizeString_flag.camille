@@ -1,0 +1,36 @@
+machine NormalizeString_flag /* The concrete event sets normalizedFlag as the phase becomes normalized. */
+
+refines NormalizeString
+
+sees Uax10Normalize
+
+variables
+  phase /* Retained from NormalizeString. */
+  normalizedFlag /* True exactly when the phase is normalized. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag normalizedFlag∈BOOL
+  @glue (normalizedFlag=TRUE)⇔(phase=normalized) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  @init_flag normalizedFlag ≔ FALSE
+  end
+
+  event normalize /* The input is replaced by its normalized form. The two individuals stay distinct. */
+  refines normalize
+  any rawInput normalizedInput
+  where
+  @grd_phase phase=raw
+  @grd_raw rawInput∈Input
+  @grd_normalized normalizedInput∈Input
+  @grd_distinct rawInput≠normalizedInput
+  then
+  @act_phase phase ≔ normalized
+  @act_flag normalizedFlag ≔ TRUE
+  end
+
+end

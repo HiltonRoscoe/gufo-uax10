@@ -1,0 +1,68 @@
+machine CompareKeys_flag /* The three concrete events are the three results of binary comparison. A difference at an earlier level decides before a later level because the key was built that way. This event is not a stable sort. */
+
+refines CompareKeys
+
+sees Uax10Compare
+
+variables
+  phase
+  outcome
+  comparedFlag
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_outcome outcome∈Order
+  @typing_flag comparedFlag∈BOOL
+  @glue (comparedFlag=TRUE)⇔(phase=compared)
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_outcome outcome ≔ unset
+  @init_flag comparedFlag ≔ FALSE
+  end
+
+  event compareLess /* The keys compare less. An earlier level difference decides before a later one. */
+  refines compare
+  any left right ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ compared
+  @act_outcome outcome ≔ less
+  @act_flag comparedFlag ≔ TRUE
+  end
+
+  event compareEqual /* The keys compare equal at every level the key carries. */
+  refines compare
+  any left right ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ compared
+  @act_outcome outcome ≔ equal
+  @act_flag comparedFlag ≔ TRUE
+  end
+
+  event compareGreater /* The keys compare greater. An earlier level difference decides before a later one. */
+  refines compare
+  any left right ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ compared
+  @act_outcome outcome ≔ greater
+  @act_flag comparedFlag ≔ TRUE
+  end
+
+end

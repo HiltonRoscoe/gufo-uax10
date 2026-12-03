@@ -1,0 +1,255 @@
+machine FormArray_flag /* Each concrete event refines form and strengthens the phase guard. choice stores the option a variable-weight event applied. appliedFlag is true only after that application, and only in weighted or arrayed. */
+
+refines FormArray
+
+sees Uax10Array
+
+variables
+  phase
+  contiguousFlag /* True exactly in phase contiguous. */
+  matchedFlag /* True exactly in phase matched. */
+  fetchedFlag /* True exactly in phase fetched. */
+  weightedFlag /* True exactly in phase weighted. */
+  arrayedFlag /* True exactly in phase arrayed. */
+  appliedFlag /* A variable-weight option has been applied. */
+  choice /* The option applied to a variable element. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_contiguous contiguousFlag∈BOOL
+  @typing_matched matchedFlag∈BOOL
+  @typing_fetched fetchedFlag∈BOOL
+  @typing_weighted weightedFlag∈BOOL
+  @typing_arrayed arrayedFlag∈BOOL
+  @typing_applied appliedFlag∈BOOL
+  @typing_choice choice∈Weighting
+  @glue_contiguous (contiguousFlag=TRUE)⇔(phase=contiguous)
+  @glue_matched (matchedFlag=TRUE)⇔(phase=matched)
+  @glue_fetched (fetchedFlag=TRUE)⇔(phase=fetched)
+  @glue_weighted (weightedFlag=TRUE)⇔(phase=weighted)
+  @glue_arrayed (arrayedFlag=TRUE)⇔(phase=arrayed)
+  @glue_applied (appliedFlag=TRUE)⇒((phase=weighted)∨(phase=arrayed))
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ awaiting
+  @init_contiguous contiguousFlag ≔ FALSE
+  @init_matched matchedFlag ≔ FALSE
+  @init_fetched fetchedFlag ≔ FALSE
+  @init_weighted weightedFlag ≔ FALSE
+  @init_arrayed arrayedFlag ≔ FALSE
+  @init_applied appliedFlag ≔ FALSE
+  @init_choice choice ≔ nonIgnorable
+  end
+
+  event matchContiguous /* Longest contiguous match on a normalized input. */
+  refines form
+  any input normForm span
+  where
+  @grd_phase phase=awaiting
+  @grd_form normForm∈Form
+  @grd_nfd normForm=nfd
+  @grd_input input∈Input
+  @grd_span span∈Contiguous
+  then
+  @act_phase phase ≔ contiguous
+  @act_contiguous contiguousFlag ≔ TRUE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event extendDiscontiguous /* Unblocked non-starters extend the contiguous match. */
+  refines form
+  any unblocked discontiguous
+  where
+  @grd_phase phase=contiguous
+  @grd_unblocked unblocked∈Unblocked
+  @grd_discontiguous discontiguous∈Discontiguous
+  then
+  @act_phase phase ≔ matched
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ TRUE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event keepBlocked /* A blocked non-starter does not extend the match. */
+  refines form
+  any blocked
+  where
+  @grd_phase phase=contiguous
+  @grd_blocked blocked∈Blocking
+  then
+  @act_phase phase ≔ matched
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ TRUE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event fetchExplicit /* The table supplies an explicit mapping. */
+  refines form
+  any element mapping
+  where
+  @grd_phase phase=matched
+  @grd_element element∈Element
+  @grd_mapping mapping∈Explicit
+  then
+  @act_phase phase ≔ fetched
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ TRUE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event fetchImplicit /* An unassigned code point receives a primary element. The element is not an ignorable primary. */
+  refines form
+  any element implicit
+  where
+  @grd_phase phase=matched
+  @grd_element element∈Primary
+  @grd_implicit implicit∈Implicit
+  then
+  @act_phase phase ≔ fetched
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ TRUE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event fetchHangul /* A Hangul syllable receives a primary element. */
+  refines form
+  any element syllable
+  where
+  @grd_phase phase=matched
+  @grd_element element∈Primary
+  @grd_syllable syllable∈Hangul
+  then
+  @act_phase phase ≔ fetched
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ TRUE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event fetchIllFormed /* The permitted replacement path for an ill-formed sequence yields a primary element. */
+  refines form
+  any ill element
+  where
+  @grd_phase phase=matched
+  @grd_ill ill∈IllFormed
+  @grd_element element∈Primary
+  then
+  @act_phase phase ≔ fetched
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ TRUE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event applyNonIgnorable /* Variable weighting nonIgnorable resets a variable element. */
+  refines form
+  any variable option
+  where
+  @grd_phase phase=fetched
+  @grd_variable variable∈Variable
+  @grd_option option∈Weighting
+  @grd_which option=nonIgnorable
+  then
+  @act_phase phase ≔ weighted
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ TRUE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_choice choice ≔ option
+  @act_applied appliedFlag ≔ TRUE
+  end
+
+  event applyBlanked /* Variable weighting blanked resets a variable element. */
+  refines form
+  any variable option
+  where
+  @grd_phase phase=fetched
+  @grd_variable variable∈Variable
+  @grd_option option∈Weighting
+  @grd_which option=blanked
+  then
+  @act_phase phase ≔ weighted
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ TRUE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_choice choice ≔ option
+  @act_applied appliedFlag ≔ TRUE
+  end
+
+  event applyShifted /* Variable weighting shifted resets a variable element. */
+  refines form
+  any variable option
+  where
+  @grd_phase phase=fetched
+  @grd_variable variable∈Variable
+  @grd_option option∈Weighting
+  @grd_which option=shifted
+  then
+  @act_phase phase ≔ weighted
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ TRUE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_choice choice ≔ option
+  @act_applied appliedFlag ≔ TRUE
+  end
+
+  event passUnweighted /* An element that is not reset still leaves the weighting step. */
+  refines form
+  any element
+  where
+  @grd_phase phase=fetched
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ weighted
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ TRUE
+  @act_arrayed arrayedFlag ≔ FALSE
+  @act_applied appliedFlag ≔ FALSE
+  end
+
+  event append /* The fetched element is appended and the array exists. */
+  refines form
+  any array element
+  where
+  @grd_phase phase=weighted
+  @grd_array array∈Array
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ arrayed
+  @act_contiguous contiguousFlag ≔ FALSE
+  @act_matched matchedFlag ≔ FALSE
+  @act_fetched fetchedFlag ≔ FALSE
+  @act_weighted weightedFlag ≔ FALSE
+  @act_arrayed arrayedFlag ≔ TRUE
+  end
+
+end

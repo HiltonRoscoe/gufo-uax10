@@ -1,0 +1,24 @@
+machine FormArray /* One pass that builds a collation element array. The abstract step ends in a later phase of that pass. The concrete events order the pass. The repetition until the input is consumed is not a second abstract event. */
+
+sees Uax10Array
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ awaiting
+  end
+
+  event form /* Nondeterministic step of uax10:CollationElementArrayFormation. */
+  where
+  @grd_phase phase∈{awaiting,contiguous,matched,fetched,weighted}
+  then
+  @act_phase phase:∈{contiguous,matched,fetched,weighted,arrayed}
+  end
+
+end

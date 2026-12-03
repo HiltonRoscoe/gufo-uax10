@@ -1,0 +1,51 @@
+context Uax10SortKey /* Clause 7.3. Array is uax10:CollationElementArray. Key is uax10:SortKey. Level is uax10:CollationLevel and is not closed. Backward is uax10:BackwardAtLevel. Reserved is uax10:ReservedWeight. Input is uax10:CollationInput. Direction, Separator, Segment, Form, and Phase are machine state. */
+
+sets
+  Phase
+  Array /* uax10:CollationElementArray. */
+  Key /* uax10:SortKey. Not a collation element. */
+  Level /* uax10:CollationLevel. Not closed. */
+  Direction /* forward or backward. Machine state, not the backward-at-level class. */
+  Separator /* The level separator. Machine state. */
+  Segment /* A segment bounded by the reserved lowest primary. Machine state. */
+  Backward /* uax10:BackwardAtLevel. */
+  Reserved /* uax10:ReservedWeight. */
+  Input /* uax10:CollationInput. The original string whose normalized form may be appended. */
+  Form /* Machine state for that normalized form. Not a class from the normalization annex. */
+
+constants
+  pending
+  formed
+  identical
+  forward
+  backward
+  levelSep
+  nfd
+  other
+  primary
+  secondary
+  tertiary
+  quaternary
+
+axioms
+  @phases partition(Phase,{pending},{formed},{identical})
+  @pending_formed pending≠formed
+  @pending_identical pending≠identical
+  @formed_identical formed≠identical
+  @directions partition(Direction,{forward},{backward})
+  @forward_backward forward≠backward
+  @levelSep levelSep∈Separator /* The level separator the algorithm writes between levels. An implementation may use another value below the minimum. This constant does not restrict every sort key. */
+  @forms partition(Form,{nfd},{other}) /* nfd is machine state for the normalized form this step requires. other keeps that guard from being the only member of Form. Neither constant is a class from the normalization annex. */
+  @nfd_other nfd≠other
+  @primary primary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @secondary secondary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @tertiary tertiary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @quaternary quaternary∈Level /* A named level. The set is not closed: an implementation may support further levels. */
+  @primary_secondary primary≠secondary
+  @primary_tertiary primary≠tertiary
+  @primary_quaternary primary≠quaternary
+  @secondary_tertiary secondary≠tertiary
+  @secondary_quaternary secondary≠quaternary
+  @tertiary_quaternary tertiary≠quaternary
+
+end

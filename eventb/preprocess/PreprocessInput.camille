@@ -1,0 +1,28 @@
+machine PreprocessInput /* Preprocessing. Afterwards the algorithm sees the rewritten input. */
+
+sees Uax10Preprocess
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event rewrite /* Enabled for an original input. Afterwards a different input is the string the algorithm sees. */
+  any original rewritten
+  where
+  @grd_phase phase=pending
+  @grd_original original∈Input
+  @grd_rewritten rewritten∈Input
+  @grd_distinct original≠rewritten
+  then
+  @act_phase phase ≔ rewrittenForm
+  end
+
+end

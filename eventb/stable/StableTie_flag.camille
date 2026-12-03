@@ -1,0 +1,40 @@
+machine StableTie_flag /* The concrete event sets keptFlag as the phase becomes kept. */
+
+refines StableTie
+
+sees Uax10Stable
+
+variables
+  phase /* Retained from StableTie. */
+  keptFlag /* True exactly when the phase is kept. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag keptFlag∈BOOL
+  @glue (keptFlag=TRUE)⇔(phase=kept) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag keptFlag ≔ FALSE
+  end
+
+  event tieBreak /* The tie-break compares record numbers of otherwise equal keys. The two records stay distinct. This event is not uax10:SortKeyComparison. */
+  refines tieBreak
+  any left right earlier later comparison ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_earlier earlier∈Record
+  @grd_later later∈Record
+  @grd_records earlier≠later
+  @grd_comparison comparison∈Equality
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ kept
+  @act_flag keptFlag ≔ TRUE
+  end
+
+end

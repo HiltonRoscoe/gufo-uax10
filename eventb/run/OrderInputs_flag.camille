@@ -1,0 +1,37 @@
+machine OrderInputs_flag /* The concrete event sets orderedFlag as the phase becomes ordered. */
+
+refines OrderInputs
+
+sees Uax10Run
+
+variables
+  phase /* Retained from OrderInputs. */
+  orderedFlag /* True exactly when the phase is ordered. Not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag orderedFlag∈BOOL
+  @glue (orderedFlag=TRUE)⇔(phase=ordered) /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag orderedFlag ≔ FALSE
+  end
+
+  event order /* The run orders two inputs under a table. The ordering parameter stays a different individual from the inputs and the table. */
+  refines order
+  any left right table ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Input
+  @grd_right right∈Input
+  @grd_table table∈Table
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ ordered
+  @act_flag orderedFlag ≔ TRUE
+  end
+
+end

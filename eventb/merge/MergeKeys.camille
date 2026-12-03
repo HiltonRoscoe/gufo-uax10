@@ -1,0 +1,32 @@
+machine MergeKeys /* Sort-key merge. Two field keys become one combined key. The field keys stay distinct from the combined key. */
+
+sees Uax10Merge
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event merge /* The merge is enabled for two field keys and the separator, and afterwards one combined key exists. */
+  any left right merged separator
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_merged merged∈Key
+  @grd_separator separator∈Separator
+  @grd_fffe separator=fffe
+  @grd_left_merged left≠merged
+  @grd_right_merged right≠merged
+  then
+  @act_phase phase ≔ combined
+  end
+
+end

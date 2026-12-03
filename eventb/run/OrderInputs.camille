@@ -1,0 +1,29 @@
+machine OrderInputs /* A collation run. Two inputs and a table, then a string ordering holds. The run individual is the phase, not the ordering parameter. */
+
+sees Uax10Run
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event order /* The run orders two inputs under a table. The ordering parameter stays a different individual from the inputs and the table. */
+  any left right table ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Input
+  @grd_right right∈Input
+  @grd_table table∈Table
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ ordered
+  end
+
+end

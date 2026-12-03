@@ -1,0 +1,32 @@
+machine StableTie /* Forcing a stable sort. Enabled only when the collation comparison says equal. Afterwards the earlier record stays ahead of the later one. */
+
+sees Uax10Stable
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event tieBreak /* The tie-break compares record numbers of otherwise equal keys. The two records stay distinct. This event is not uax10:SortKeyComparison. */
+  any left right earlier later comparison ordering
+  where
+  @grd_phase phase=pending
+  @grd_left left∈Key
+  @grd_right right∈Key
+  @grd_earlier earlier∈Record
+  @grd_later later∈Record
+  @grd_records earlier≠later
+  @grd_comparison comparison∈Equality
+  @grd_ordering ordering∈Ordering
+  then
+  @act_phase phase ≔ kept
+  end
+
+end

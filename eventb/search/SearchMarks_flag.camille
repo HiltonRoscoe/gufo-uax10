@@ -1,0 +1,78 @@
+machine SearchMarks_flag /* unmarkedQuery matches either target mark. markedHit matches only the same mark. markedMiss is the marked query against a different mark. */
+
+refines SearchMarks
+
+sees Uax10Search
+
+variables
+  phase
+  outcome
+  decidedFlag
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_outcome outcome∈Order
+  @typing_flag decidedFlag∈BOOL
+  @glue (decidedFlag=TRUE)⇔(phase=decided)
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_outcome outcome ≔ unset
+  @init_flag decidedFlag ≔ FALSE
+  end
+
+  event unmarkedQuery /* A query with no mark matches a marked or an unmarked target. */
+  refines search
+  any query target qmark tmark result
+  where
+  @grd_phase phase=pending
+  @grd_query query∈Input
+  @grd_target target∈Input
+  @grd_qmark qmark∈Mark
+  @grd_tmark tmark∈Mark
+  @grd_unmarked qmark=unmarked
+  @grd_result result∈Result
+  then
+  @act_phase phase ≔ decided
+  @act_outcome outcome ≔ hit
+  @act_flag decidedFlag ≔ TRUE
+  end
+
+  event markedHit /* A marked query matches only the same mark. */
+  refines search
+  any query target qmark tmark result
+  where
+  @grd_phase phase=pending
+  @grd_query query∈Input
+  @grd_target target∈Input
+  @grd_qmark qmark∈Mark
+  @grd_tmark tmark∈Mark
+  @grd_marked qmark≠unmarked
+  @grd_same tmark=qmark
+  @grd_result result∈Result
+  then
+  @act_phase phase ≔ decided
+  @act_outcome outcome ≔ hit
+  @act_flag decidedFlag ≔ TRUE
+  end
+
+  event markedMiss /* A marked query does not match a different mark. */
+  refines search
+  any query target qmark tmark
+  where
+  @grd_phase phase=pending
+  @grd_query query∈Input
+  @grd_target target∈Input
+  @grd_qmark qmark∈Mark
+  @grd_tmark tmark∈Mark
+  @grd_marked qmark≠unmarked
+  @grd_other tmark≠qmark
+  then
+  @act_phase phase ≔ decided
+  @act_outcome outcome ≔ miss
+  @act_flag decidedFlag ≔ TRUE
+  end
+
+end

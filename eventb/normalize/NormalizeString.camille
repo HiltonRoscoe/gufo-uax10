@@ -1,0 +1,28 @@
+machine NormalizeString /* String normalization. Before, the input is raw. After, a distinct input is the normalized form. */
+
+sees Uax10Normalize
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  end
+
+  event normalize /* The input is replaced by its normalized form. The two individuals stay distinct. */
+  any rawInput normalizedInput
+  where
+  @grd_phase phase=raw
+  @grd_raw rawInput∈Input
+  @grd_normalized normalizedInput∈Input
+  @grd_distinct rawInput≠normalizedInput
+  then
+  @act_phase phase ≔ normalized
+  end
+
+end

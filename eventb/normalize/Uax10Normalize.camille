@@ -1,0 +1,14 @@
+context Uax10Normalize /* Clause 7.1. Input is uax10:CollationInput. Phase is machine state for the normalized form. It is not a class from the cited normalization annex. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Input /* Individuals of uax10:CollationInput. The string before the step and the string after it are both inputs, and they stay distinct. */
+
+constants
+  raw
+  normalized
+
+axioms
+  @phases partition(Phase,{raw},{normalized}) /* The two phases are distinct and exhaust Phase. */
+
+end

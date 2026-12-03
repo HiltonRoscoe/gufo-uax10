@@ -1,0 +1,17 @@
+context Uax10Stable /* Clause A.1.1. Key is uax10:SortKey. Equality is uax10:LevelEquality. Ordering is uax10:StringOrdering. Record is machine state for the monotonic record number. It is not a gUFO class. This event is not a sort-key comparison. */
+
+sets
+  Phase /* pending and done phases. Not a gUFO class. */
+  Key /* Individuals of uax10:SortKey. The keys that compared equal. */
+  Equality /* Individuals of uax10:LevelEquality. The enabling comparison. Level-less-than is not a member of this set. */
+  Ordering /* Individuals of uax10:StringOrdering. The order that keeps the original record order. */
+  Record /* Machine state for a monotonically increasing record number. Not a gUFO class. */
+
+constants
+  pending
+  kept
+
+axioms
+  @phases partition(Phase,{pending},{kept}) /* The two phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,33 @@
+machine SearchMarks /* Asymmetric search. An unmarked query matches either target. A marked query matches only the same mark. */
+
+sees Uax10Search
+
+variables
+  phase
+  outcome
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_outcome outcome∈Order
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_outcome outcome ≔ unset
+  end
+
+  event search
+  any query target qmark tmark
+  where
+  @grd_phase phase=pending
+  @grd_query query∈Input
+  @grd_target target∈Input
+  @grd_qmark qmark∈Mark
+  @grd_tmark tmark∈Mark
+  then
+  @act_phase phase ≔ decided
+  @act_outcome outcome:∈{hit,miss}
+  end
+
+end

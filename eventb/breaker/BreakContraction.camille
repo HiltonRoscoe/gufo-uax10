@@ -1,0 +1,27 @@
+machine BreakContraction /* Inserting a contraction breaker. Afterwards the sequence is not a contraction match. */
+
+sees Uax10Breaker
+
+variables
+  phase /* Current phase of this event. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event breakContraction /* The breaker is a contraction breaker and the sequence is an input. They are different carriers. Afterwards the phase is broken. */
+  any sequence breaker
+  where
+  @grd_phase phase=pending
+  @grd_sequence sequence∈Input
+  @grd_breaker breaker∈Breaker
+  then
+  @act_phase phase ≔ broken
+  end
+
+end
