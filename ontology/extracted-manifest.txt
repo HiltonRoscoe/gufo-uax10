@@ -1,0 +1,133 @@
+FILE references/tr10-55.html
+SECTIONS
+unicode-technical-standard-10		Unicode® Technical Standard #10
+unicode-collation-algorithm		Unicode Collation Algorithm
+summary	unicode-collation-algorithm	 Summary 
+status	unicode-collation-algorithm	 Status 
+contents	unicode-collation-algorithm	 Contents 
+1-introduction	unicode-collation-algorithm	1  Introduction 
+1-1-multi-level-comparison	1-introduction	1.1  Multi-Level Comparison 
+1-1-1-collation-order-and-code-chart-order	1-1-multi-level-comparison	1.1.1  Collation Order and Code Chart Order 
+1-2-canonical-equivalence	1-introduction	1.2  Canonical Equivalence 
+1-3-contextual-sensitivity	1-introduction	1.3  Contextual Sensitivity 
+1-4-customization	1-introduction	1.4  Customization 
+1-5-other-applications-of-collation	1-introduction	1.5  Other Applications of Collation 
+1-6-merging-sort-keys	1-introduction	  1.6  Merging Sort Keys 
+1-7-performance	1-introduction	1.7  Performance 
+1-8-what-collation-is-not	1-introduction	1.8  What Collation is Not 
+stable-sort	1-8-what-collation-is-not	 Stable Sort 
+deterministic-comparison	1-8-what-collation-is-not	 Deterministic Comparison 
+1-9-the-unicode-collation-algorithm	1-introduction	1.9  The Unicode Collation Algorithm 
+1-9-1-goals	1-9-the-unicode-collation-algorithm	1.9.1  Goals 
+1-9-2-non-goals	1-9-the-unicode-collation-algorithm	1.9.2  Non-Goals 
+2-conformance	unicode-collation-algorithm	2  Conformance 
+2-1-basic-conformance-requirements	2-conformance	2.1  Basic Conformance Requirements 
+2-2-additional-conformance-requirements	2-conformance	2.2  Additional Conformance Requirements 
+3-definitions-and-notation	unicode-collation-algorithm	3  Definitions and Notation 
+3-1-collation-weights-elements-and-levels	3-definitions-and-notation	3.1  Collation Weights, Elements, and Levels 
+3-2-ignorables	3-definitions-and-notation	3.2  Ignorables 
+3-3-mappings	3-definitions-and-notation	3.3  Mappings 
+3-3-1-simple-mappings	3-3-mappings	3.3.1  Simple Mappings 
+3-3-2-expansions	3-3-mappings	3.3.2  Expansions 
+3-3-3-contractions	3-3-mappings	3.3.3  Contractions 
+3-3-4-many-to-many-mappings	3-3-mappings	3.3.4  Many-to-Many Mappings 
+3-4-collation-element-tables	3-definitions-and-notation	3.4  Collation Element Tables 
+3-5-input-matching	3-definitions-and-notation	3.5  Input Matching 
+3-6-sort-keys	3-definitions-and-notation	3.6  Sort Keys 
+3-7-comparison	3-definitions-and-notation	3.7  Comparison 
+3-7-1-equality	3-7-comparison	3.7.1  Equality 
+3-7-2-inequality	3-7-comparison	3.7.2  Inequality 
+3-7-3-notation-for-collation-element-comparison	3-7-comparison	3.7.3  Notation for Collation Element Comparison 
+3-7-4-notation-for-string-comparison	3-7-comparison	3.7.4  Notation for String Comparison 
+3-8-parametric-settings	3-definitions-and-notation	3.8  Parametric Settings 
+3-8-1-backward-accents	3-definitions-and-notation	3.8.1  Backward Accents 
+4-variable-weighting	unicode-collation-algorithm	4  Variable Weighting 
+4-1-examples-of-variable-weighting	4-variable-weighting	4.1  Examples of Variable Weighting 
+4-2-interleaving	4-variable-weighting	4.2  Interleaving 
+5-well-formedness-of-collation-element-tables	unicode-collation-algorithm	5         Well-Formedness of Collation Element Tables 
+6-default-unicode-collation-element-table	unicode-collation-algorithm	6  Default Unicode Collation Element Table 
+6-1-contractions-in-ducet	6-default-unicode-collation-element-table	6.1  Contractions in DUCET 
+6-1-1-rearrangement-and-contractions	6-1-contractions-in-ducet	6.1.1  Rearrangement and Contractions 
+6-1-2-omission-of-generic-contractions	6-1-contractions-in-ducet	6.1.2  Omission of Generic Contractions 
+6-2-weighting-considerations-in-ducet	6-default-unicode-collation-element-table	6.2  Weighting Considerations in DUCET 
+6-3-overall-order-of-ducet	6-default-unicode-collation-element-table	6.3  Overall Order of DUCET 
+6-4-exceptional-grouping-in-ducet	6-default-unicode-collation-element-table	6.4  Exceptional Grouping in DUCET 
+6-5-tailoring-of-ducet	6-default-unicode-collation-element-table	6.5  Tailoring of DUCET 
+6-6-default-values-in-ducet	6-default-unicode-collation-element-table	6.6  Default Values in DUCET 
+6-7-tibetan-and-well-formedness-of-ducet	6-default-unicode-collation-element-table	6.7    Tibetan and Well-Formedness of DUCET 
+6-8-stability-of-ducet	6-default-unicode-collation-element-table	6.8  Stability of DUCET 
+7-main-algorithm	unicode-collation-algorithm	7  Main Algorithm 
+7-1-normalize-each-string	7-main-algorithm	7.1  Normalize Each String 
+7-2-produce-collation-element-arrays	7-main-algorithm	7.2  Produce Collation Element Arrays 
+7-3-form-sort-keys	7-main-algorithm	7.3  Form Sort Keys 
+7-4-compare-sort-keys	7-main-algorithm	7.4  Compare Sort Keys 
+7-5-rationale-for-well-formed-collation-element-tables	7-4-compare-sort-keys	7.5  Rationale for Well-Formed Collation Element Tables 
+8-tailoring	unicode-collation-algorithm	8  Tailoring 
+8-1-parametric-tailoring	8-tailoring	8.1  Parametric Tailoring 
+8-2-tailoring-example	8-tailoring	8.2  Tailoring Example 
+8-3-use-of-combining-grapheme-joiner	8-tailoring	8.3  Use of Combining Grapheme Joiner 
+8-4-preprocessing	8-tailoring	8.4  Preprocessing 
+9-implementation-notes	unicode-collation-algorithm	9  Implementation Notes 
+9-1-reducing-sort-key-lengths	9-implementation-notes	9.1  Reducing Sort Key Lengths 
+9-1-1-eliminating-level-separators	9-1-reducing-sort-key-lengths	9.1.1  Eliminating Level Separators 
+9-1-2-l2-l3-in-8-bits	9-1-reducing-sort-key-lengths	9.1.2  L2/L3 in 8 Bits 
+9-1-3-machine-words	9-1-reducing-sort-key-lengths	9.1.3  Machine Words 
+9-1-4-run-length-compression	9-1-reducing-sort-key-lengths	9.1.4  Run-Length Compression 
+9-2-large-weight-values	9-implementation-notes	9.2  Large Weight Values 
+9-3-reducing-table-sizes	9-implementation-notes	9.3  Reducing Table Sizes 
+9-3-1-contiguous-weight-ranges	9-3-reducing-table-sizes	9.3.1  Contiguous Weight Ranges 
+9-3-2-leveraging-unicode-tables	9-3-reducing-table-sizes	9.3.2  Leveraging Unicode Tables 
+9-3-3-reducing-the-repertoire	9-3-reducing-table-sizes	9.3.3  Reducing the Repertoire 
+9-3-4-memory-table-size	9-3-reducing-table-sizes	9.3.4  Memory Table Size 
+9-4-avoiding-zero-bytes	9-implementation-notes	9.4  Avoiding Zero Bytes 
+9-5-avoiding-normalization	9-implementation-notes	9.5  Avoiding Normalization 
+9-6-case-comparisons	9-implementation-notes	9.6  Case Comparisons 
+9-7-incremental-comparison	9-implementation-notes	9.7  Incremental Comparison 
+9-8-catching-mismatches	9-implementation-notes	9.8  Catching Mismatches 
+9-9-handling-collation-graphemes	9-implementation-notes	9.9  Handling Collation Graphemes 
+9-10-sorting-plain-text-data-files	9-implementation-notes	9.10  Sorting Plain Text Data Files 
+10-weight-derivation	unicode-collation-algorithm	10  Weight Derivation 
+10-1-derived-collation-elements	10-weight-derivation	10.1  Derived Collation Elements 
+10-1-1-handling-ill-formed-code-unit-sequences	10-1-derived-collation-elements	10.1.1  Handling Ill-Formed Code Unit Sequences 
+10-1-2-unassigned-and-other-code-points	10-1-derived-collation-elements	10.1.2  Unassigned and Other Code Points 
+10-1-3-implicit-weights	10-1-derived-collation-elements	10.1.3  Implicit Weights 
+10-1-4-trailing-weights	10-1-derived-collation-elements	10.1.4  Trailing Weights 
+10-1-5-reserved-weights	10-1-derived-collation-elements	10.1.5  Reserved Weights 
+10-1-6-hangul-collation	10-1-derived-collation-elements	10.1.6  Hangul Collation 
+10-2-tertiary-weight-table	10-weight-derivation	10.2  Tertiary Weight Table 
+11-searching-and-matching	unicode-collation-algorithm	11  Searching and Matching 
+11-1-collation-folding	11-searching-and-matching	11.1  Collation Folding 
+11-2-asymmetric-search	11-searching-and-matching	11.2  Asymmetric Search 
+11-2-1-returning-results	11-2-asymmetric-search	11.2.1  Returning Results 
+12-data-files	unicode-collation-algorithm	12  Data Files 
+12-1-allkeys-file-format	12-data-files	12.1  Allkeys File Format 
+12-2-conformance-tests	12-data-files	12.2  Conformance Tests 
+format	12-2-conformance-tests	Format
+testing	12-2-conformance-tests	Testing
+appendix-a-deterministic-sorting	unicode-collation-algorithm	Appendix A:  Deterministic Sorting 
+a-1-stable-sort	appendix-a-deterministic-sorting	A.1  Stable Sort 
+a-1-1-forcing-a-stable-sort	a-1-stable-sort	A.1.1  Forcing a Stable Sort 
+a-2-deterministic-sort	appendix-a-deterministic-sorting	A.2  Deterministic Sort 
+a-3-deterministic-comparison	appendix-a-deterministic-sorting	A.3  Deterministic Comparison 
+a-3-1-avoid-deterministic-comparisons	a-3-deterministic-comparison	A.3.1  Avoid Deterministic Comparisons 
+a-3-2-forcing-deterministic-comparisons	a-3-deterministic-comparison	A.3.2     Forcing Deterministic Comparisons 
+a-4-stable-and-portable-comparison	appendix-a-deterministic-sorting	A.4  Stable and Portable Comparison 
+appendix-b-synchronization-with-iso-iec-14651	unicode-collation-algorithm	Appendix B:  Synchronization with ISO/IEC 14651 
+acknowledgements	unicode-collation-algorithm	 Acknowledgements 
+references	unicode-collation-algorithm	 References 
+migration-issues	unicode-collation-algorithm	 Migration Issues 
+uca-18-0-0-from-uca-17-0-0-or-earlier	migration-issues	UCA 18.0.0 from UCA 17.0.0 (or earlier)
+uca-13-0-0-from-uca-12-1-0-or-earlier	migration-issues	UCA 13.0.0 from UCA 12.1.0 (or earlier)
+uca-10-0-0-from-uca-9-0-0-or-earlier	migration-issues	UCA 10.0.0 from UCA 9.0.0 (or earlier)
+uca-9-0-0-from-uca-8-0-0-or-earlier	migration-issues	UCA 9.0.0 from UCA 8.0.0 (or earlier)
+uca-8-0-0-from-uca-7-0-0-or-earlier	migration-issues	UCA 8.0.0 from UCA 7.0.0 (or earlier)
+uca-7-0-0-from-uca-6-3-0-or-earlier	migration-issues	UCA 7.0.0 from UCA 6.3.0 (or earlier)
+uca-6-3-0-from-uca-6-2-0-or-earlier	migration-issues	UCA 6.3.0 from UCA 6.2.0 (or earlier)
+uca-6-2-0-from-uca-6-1-0-or-earlier	migration-issues	UCA 6.2.0 from UCA 6.1.0 (or earlier)
+uca-6-1-0-from-uca-6-0-0-or-earlier	migration-issues	UCA 6.1.0 from UCA 6.0.0 (or earlier)
+uca-6-0-0-from-uca-5-2-0-or-earlier	migration-issues	UCA 6.0.0 from UCA 5.2.0 (or earlier)
+uca-5-2-0-from-uca-5-1-0-or-earlier	migration-issues	UCA 5.2.0 from UCA 5.1.0 (or earlier)
+modifications	unicode-collation-algorithm	 Modifications 
+revision-55	modifications	Revision 55
+PRODUCTIONS
+PROVISIONS

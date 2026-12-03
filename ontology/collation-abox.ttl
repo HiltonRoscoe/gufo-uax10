@@ -1,0 +1,174 @@
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Examples for the gate. The integers 0, 2, 4, 8, and 20 are chosen here.
+# They are not rows of the default table, and they are not code points.
+
+<https://hiltonroscoe.com/ns/gufo/uax10#collation-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax10#collation> ;
+    rdfs:label "Unicode Collation Algorithm examples"@en ;
+    rdfs:comment "Phase 2 examples. One publication, five numbered requirements, the three current variable-weighting options, and a sample implementation that supports three levels."@en .
+
+uax10:uts10 a markup:NormativePublication, markup:HostSpecification ;
+    rdfs:label "UTS #10 Version 18.0.0"@en ;
+    rdfs:comment "The publication individual for Version 18.0.0. It is a normative publication and a host specification. It is not typed as a W3C Recommendation or as an international standard."@en ;
+    markup:defines uax10:uca .
+
+uax10:uca a uax10:UnicodeCollationAlgorithm ;
+    rdfs:label "Unicode collation algorithm"@en .
+
+uax10:c1 a uax10:ConformanceRequirement ; uax10:criterionId "UTS10-C1" ; rdfs:label "C1"@en .
+uax10:c2 a uax10:ConformanceRequirement ; uax10:criterionId "UTS10-C2" ; rdfs:label "C2"@en .
+uax10:c3 a uax10:ConformanceRequirement ; uax10:criterionId "UTS10-C3" ; rdfs:label "C3"@en .
+uax10:c4 a uax10:ConformanceRequirement ; uax10:criterionId "UTS10-C4" ; rdfs:label "C4"@en .
+uax10:c5 a uax10:ConformanceRequirement ; uax10:criterionId "UTS10-C5" ; rdfs:label "C5"@en .
+
+uax10:legacyComparison a uax10:LegacyCharacterSetComparison ;
+    rdfs:label "legacy character-set comparison"@en ;
+    rdfs:comment "The additional legacy-set rule. It is not one of the five numbered requirements."@en .
+
+uax10:weightZero a uax10:IgnorableWeight ;
+    uax10:weightValue 0 ;
+    rdfs:label "weight zero"@en .
+uax10:weightTwo a uax10:NonIgnorableWeight ;
+    uax10:weightValue 2 ;
+    rdfs:label "weight two"@en .
+uax10:weightFour a uax10:NonIgnorableWeight ;
+    uax10:weightValue 4 ;
+    rdfs:label "weight four"@en .
+uax10:weightEight a uax10:NonIgnorableWeight ;
+    uax10:weightValue 8 ;
+    rdfs:label "weight eight"@en .
+uax10:weightTwenty a uax10:NonIgnorableWeight ;
+    uax10:weightValue 20 ;
+    rdfs:label "weight twenty"@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax10:weightZero uax10:weightTwo uax10:weightFour uax10:weightEight uax10:weightTwenty ) .
+
+uax10:primaryLevel a uax10:CollationLevel ; rdfs:label "primary level"@en .
+uax10:secondaryLevel a uax10:CollationLevel ; rdfs:label "secondary level"@en .
+uax10:tertiaryLevel a uax10:CollationLevel ; rdfs:label "tertiary level"@en .
+uax10:quaternaryLevel a uax10:CollationLevel ; rdfs:label "quaternary level"@en .
+
+uax10:samplePrimary a uax10:PrimaryCollationElement ;
+    uax10:hasPrimaryWeight uax10:weightTwo ;
+    uax10:hasSecondaryWeight uax10:weightTwo ;
+    uax10:hasTertiaryWeight uax10:weightTwo ;
+    rdfs:label "sample primary element"@en .
+
+uax10:sampleSecondary a uax10:SecondaryCollationElement ;
+    uax10:hasPrimaryWeight uax10:weightZero ;
+    uax10:hasSecondaryWeight uax10:weightFour ;
+    uax10:hasTertiaryWeight uax10:weightTwo ;
+    rdfs:label "sample secondary element"@en .
+
+uax10:sampleTertiary a uax10:TertiaryCollationElement ;
+    uax10:hasPrimaryWeight uax10:weightZero ;
+    uax10:hasSecondaryWeight uax10:weightZero ;
+    uax10:hasTertiaryWeight uax10:weightEight ;
+    rdfs:label "sample tertiary element"@en .
+
+uax10:sampleQuaternary a uax10:QuaternaryCollationElement ;
+    uax10:hasPrimaryWeight uax10:weightZero ;
+    uax10:hasSecondaryWeight uax10:weightZero ;
+    uax10:hasTertiaryWeight uax10:weightZero ;
+    uax10:hasQuaternaryWeight uax10:weightFour ;
+    rdfs:label "sample quaternary element"@en .
+
+uax10:sampleCompletelyIgnorable a uax10:CompletelyIgnorableCollationElement ;
+    uax10:hasPrimaryWeight uax10:weightZero ;
+    uax10:hasSecondaryWeight uax10:weightZero ;
+    uax10:hasTertiaryWeight uax10:weightZero ;
+    uax10:hasQuaternaryWeight uax10:weightZero ;
+    rdfs:label "sample completely ignorable element"@en .
+
+uax10:sampleVariable a uax10:VariableCollationElement ;
+    uax10:hasPrimaryWeight uax10:weightTwo ;
+    uax10:hasSecondaryWeight uax10:weightTwo ;
+    uax10:hasTertiaryWeight uax10:weightTwo ;
+    rdfs:label "sample variable element"@en .
+
+uax10:sourceOne a uax10:MappingSource ; rdfs:label "source one"@en .
+uax10:sourceTwo a uax10:MappingSource ; rdfs:label "source two"@en .
+uax10:sourceThree a uax10:NonStarter ; rdfs:label "source three"@en .
+
+uax10:sampleSimple a uax10:SimpleMapping ;
+    uax10:hasMappingSource uax10:sourceOne ;
+    uax10:hasOutputElement uax10:samplePrimary ;
+    rdfs:label "sample simple mapping"@en .
+
+uax10:sampleExpansion a uax10:Expansion ;
+    uax10:hasMappingSource uax10:sourceTwo ;
+    uax10:hasOutputElement uax10:samplePrimary , uax10:sampleSecondary ;
+    rdfs:label "sample expansion"@en .
+
+uax10:sampleManyToOne a uax10:ManyToOneMapping ;
+    uax10:hasMappingSource uax10:sourceOne , uax10:sourceTwo ;
+    uax10:hasOutputElement uax10:samplePrimary ;
+    rdfs:label "sample many-to-one mapping"@en .
+
+uax10:sampleManyToMany a uax10:ManyToManyMapping ;
+    uax10:hasMappingSource uax10:sourceOne , uax10:sourceThree ;
+    uax10:hasOutputElement uax10:samplePrimary , uax10:sampleTertiary ;
+    rdfs:label "sample many-to-many mapping"@en .
+
+uax10:allkeys a uax10:CollationDataFile ;
+    rdfs:label "allkeys data file"@en ;
+    rdfs:comment "The data file that publishes the default table for this version. The line grammar is not an axiom."@en .
+
+uax10:ducet a uax10:DefaultUnicodeCollationElementTable , uax10:WellFormedCollationElementTable ;
+    uax10:hasDataFile uax10:allkeys ;
+    rdfs:label "DUCET"@en ;
+    rdfs:comment "The default table for Version 18.0.0. Typed well-formed as an example of that version. The class WellFormedCollationElementTable does not force every version."@en .
+
+uax10:cldrRoot a uax10:TailoredCollationElementTable ;
+    uax10:baseTable uax10:ducet ;
+    owl:differentFrom uax10:ducet ;
+    rdfs:label "CLDR root collation"@en ;
+    rdfs:comment "A tailoring of the default table. Its rows are not copied."@en .
+
+uax10:wf1 a uax10:WellFormednessCondition ; uax10:conditionId "WF1" ; rdfs:label "WF1"@en .
+uax10:wf2 a uax10:WellFormednessCondition ; uax10:conditionId "WF2" ; rdfs:label "WF2"@en .
+uax10:wf3 a uax10:WellFormednessCondition ; uax10:conditionId "WF3" ; rdfs:label "WF3"@en .
+uax10:wf4 a uax10:WellFormednessCondition ; uax10:conditionId "WF4" ; rdfs:label "WF4"@en .
+uax10:wf5 a uax10:WellFormednessCondition ; uax10:conditionId "WF5" ; rdfs:label "WF5"@en .
+
+uax10:nonIgnorable a uax10:VariableWeighting ; rdfs:label "non-ignorable"@en .
+uax10:blanked a uax10:VariableWeighting ; rdfs:label "blanked"@en .
+uax10:shifted a uax10:VariableWeighting ; rdfs:label "shifted"@en .
+uax10:shiftTrimmed a uax10:RetiredVariableWeighting ; rdfs:label "shift-trimmed"@en .
+uax10:ignoreSp a uax10:RetiredVariableWeighting ; rdfs:label "ignore SP"@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax10:nonIgnorable uax10:blanked uax10:shifted uax10:shiftTrimmed uax10:ignoreSp ) .
+
+uax10:sampleSetting a uax10:ParametricSetting ;
+    uax10:selectsVariableWeighting uax10:shifted ;
+    rdfs:label "sample shifted setting"@en .
+
+uax10:sampleBackward a uax10:BackwardAtLevel ;
+    rdfs:label "sample backward accent setting"@en ;
+    rdfs:comment "A setting that scans one level backward. The default setting is not this individual."@en .
+
+uax10:sampleImpl a uax10:ConformantImplementation ;
+    uax10:supportsCollationLevel uax10:primaryLevel , uax10:secondaryLevel , uax10:tertiaryLevel ;
+    rdfs:label "sample implementation"@en .
+
+uax10:sampleInput a uax10:CollationInput ; rdfs:label "sample input"@en .
+
+uax10:sampleArray a uax10:CollationElementArray ;
+    uax10:arrayFor uax10:sampleInput ;
+    uax10:containsElement uax10:samplePrimary ;
+    rdfs:label "sample collation element array"@en .
+
+uax10:sampleKey a uax10:SortKey ;
+    uax10:assembledFrom uax10:sampleArray ;
+    uax10:usesLevelSeparator uax10:weightZero ;
+    rdfs:label "sample sort key"@en ;
+    rdfs:comment "The level separator in this example is the zero weight. The class does not require every sort key to use that separator."@en .
+
+uax10:sampleRun a uax10:CollationRun ; rdfs:label "sample collation run"@en .

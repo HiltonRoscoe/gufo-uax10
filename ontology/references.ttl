@@ -1,0 +1,65 @@
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. Not loaded by the reasoner.
+# T4 rows have no modeledBy. The T2 row points at this ontology and names both editions.
+# This module does not owl:imports the spine, and the spine does not import this module.
+
+<https://hiltonroscoe.com/ns/gufo/uax10#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "UTS #10 citation record"@en ;
+    rdfs:comment "Edition strings for the documents named by UTS #10 Version 18.0.0. No specification prose."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#> cit:modeledEdition "UTS #10, Unicode Collation Algorithm, Version 18.0.0, Revision 55, 2026-08-31" .
+
+uax10:citeUts10v17 a owl:NamedIndividual ;
+    rdfs:label "UTS #10 Version 17.0.0"@en ;
+    cit:citedEdition "UTS #10, Unicode Collation Algorithm, Version 17.0.0, 2025-08-13" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax10#> .
+
+uax10:citeUnicode180 a owl:NamedIndividual ;
+    rdfs:label "Unicode Standard Version 18.0.0"@en ;
+    cit:citedEdition "The Unicode Standard, Version 18.0.0" .
+
+uax10:citeUax15 a owl:NamedIndividual ;
+    rdfs:label "UAX #15"@en ;
+    cit:citedEdition "Unicode Standard Annex #15, Unicode Normalization Forms" .
+
+uax10:citeUax29 a owl:NamedIndividual ;
+    rdfs:label "UAX #29"@en ;
+    cit:citedEdition "Unicode Standard Annex #29, Unicode Text Segmentation" .
+
+uax10:citeUax44 a owl:NamedIndividual ;
+    rdfs:label "UAX #44"@en ;
+    cit:citedEdition "Unicode Standard Annex #44, Unicode Character Database" .
+
+uax10:citeUts35 a owl:NamedIndividual ;
+    rdfs:label "UTS #35"@en ;
+    cit:citedEdition "Unicode Technical Standard #35, Unicode Locale Data Markup Language" .
+
+uax10:citeLdmlCollation a owl:NamedIndividual ;
+    rdfs:label "LDML Part 5 Collation"@en ;
+    cit:citedEdition "UTS #35 Part 5, Collation" .
+
+uax10:citeCldr a owl:NamedIndividual ;
+    rdfs:label "CLDR"@en ;
+    cit:citedEdition "Unicode Common Locale Data Repository" .
+
+uax10:citeIso14651 a owl:NamedIndividual ;
+    rdfs:label "ISO/IEC 14651:2025"@en ;
+    cit:citedEdition "ISO/IEC 14651:2025, International string ordering and comparison" .
+
+uax10:citeCsa a owl:NamedIndividual ;
+    rdfs:label "CAN/CSA Z243.4.1"@en ;
+    cit:citedEdition "CAN/CSA Z243.4.1" .
+
+uax10:citeUts18 a owl:NamedIndividual ;
+    rdfs:label "UTS #18"@en ;
+    cit:citedEdition "Unicode Technical Standard #18, Unicode Regular Expressions" .
+
+uax10:citeUtn5 a owl:NamedIndividual ;
+    rdfs:label "UTN #5"@en ;
+    cit:citedEdition "Unicode Technical Note #5" .

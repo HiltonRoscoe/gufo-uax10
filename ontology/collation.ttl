@@ -1,0 +1,776 @@
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Reference rows, before any axiom. Same decisions as the spine comment.
+# gUFO and markup: import, already on the spine. This module imports the spine only.
+# Unicode 18.0.0, UAX #15, UAX #29, UAX #44, UTS #35, CLDR, ISO/IEC 14651:2025,
+# and CAN/CSA Z243.4.1: T4 citations in ontology/references.ttl.
+# No normalization-form class, no character-property class, no LDML class,
+# and no Common Template Table class is declared here.
+# UTS #10 Version 17.0.0 is T2. Citation only. This module does not import it.
+# A collation element is not a character-model collation unit. No alignsWith.
+# markup:FormalLanguage, markup:NormativePublication, and markup:Constraint:
+# no owner axiom is false of the subclasses below.
+# The four steps of the main algorithm are events. The longest-match walk and
+# the implicit-weight arithmetic are not OWL restrictions; the classes name the steps.
+# CLDR root rows and the allkeys line grammar are not copied.
+
+<https://hiltonroscoe.com/ns/gufo/uax10#collation> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax10#> ;
+    rdfs:label "Unicode Collation Algorithm"@en ;
+    rdfs:comment "Phase 2. Multi-level collation weights, the default table, the four algorithm steps, and the conformance clauses of UTS #10 Version 18.0.0."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language, implementation, conformance
+# ---------------------------------------------------------------------------
+
+uax10:UnicodeCollationAlgorithm a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "Unicode collation algorithm"@en ;
+    cov:clauseNumber "1-9-the-unicode-collation-algorithm" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule-set that maps input strings, through a collation element table, to sort keys whose binary order is the string order. No owner axiom of markup:FormalLanguage is false of this class."@en .
+
+uax10:ConformantImplementation a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:supportsCollationLevel ;
+        owl:minCardinality 3 ] ;
+    rdfs:label "conformant implementation"@en ;
+    cov:clauseNumber "2-conformance" ;
+    rdfs:comment "Particular: object. Stereotype: Kind. A program that compares strings for one collation element table. It supports at least three collation levels. The run of that program is an event, separate from this program."@en .
+
+uax10:supportsCollationLevel a owl:ObjectProperty ;
+    rdfs:label "supports collation level"@en ;
+    rdfs:domain uax10:ConformantImplementation ;
+    rdfs:range uax10:CollationLevel ;
+    rdfs:comment "A level the implementation can use when it builds sort keys."@en .
+
+uax10:ConformanceRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "conformance requirement"@en ;
+    cov:clauseNumber "2-1-basic-conformance-requirements" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One numbered requirement of the algorithm, the same rule for every implementation that claims it. No owner axiom of markup:Constraint is false of this class."@en .
+
+uax10:criterionId a owl:DatatypeProperty ;
+    rdfs:label "criterion id"@en ;
+    rdfs:domain uax10:ConformanceRequirement ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The requirement token, such as UTS10-C1. A name of the rule, not a quality value."@en .
+
+uax10:LegacyCharacterSetComparison a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "legacy character-set comparison"@en ;
+    cov:clauseNumber "2-2-additional-conformance-requirements" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The additional rule that a comparison of legacy strings matches the comparison of those strings after they are transcoded to Unicode. It is not one of the five numbered requirements."@en .
+
+uax10:ConformanceViolation a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "conformance violation"@en ;
+    rdfs:comment "Particular: situation. Stereotype: SituationType. A situation in which an implementation fails a conformance requirement."@en .
+
+# ---------------------------------------------------------------------------
+# Weights, elements, levels
+# ---------------------------------------------------------------------------
+
+uax10:CollationWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation weight"@en ;
+    cov:clauseNumber "3-1-collation-weights-elements-and-levels" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A non-negative integer used to order sort keys. The integer is named by weightValue. This class is not a quality of a concrete object."@en .
+
+uax10:weightValue a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "weight value"@en ;
+    rdfs:domain uax10:CollationWeight ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "The integer a collation weight stands for. Not a subproperty of gufo:hasQualityValue."@en .
+
+uax10:IgnorableWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( uax10:weightZero ) ] ;
+    rdfs:label "ignorable weight"@en ;
+    cov:clauseNumber "3-2-ignorables" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The zero weight. Sort-key construction passes over it."@en .
+
+uax10:NonIgnorableWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    owl:disjointWith uax10:IgnorableWeight ;
+    rdfs:label "non-ignorable weight"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A collation weight other than the zero weight."@en .
+
+uax10:CollationLevel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation level"@en ;
+    cov:clauseNumber "3-1-collation-weights-elements-and-levels" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A position of a weight in a collation element. The algorithm names four positions and allows further positions. The set is not closed."@en .
+
+uax10:CollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation element"@en ;
+    cov:clauseNumber "3-1-collation-weights-elements-and-levels" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. An ordered list of collation weights, one position per level the table uses. It is a weight tuple, not a unit of text and not a sort key."@en .
+
+uax10:hasPrimaryWeight a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has primary weight"@en ;
+    rdfs:domain uax10:CollationElement ;
+    rdfs:range uax10:CollationWeight ;
+    rdfs:comment "The level-1 weight of a collation element."@en .
+
+uax10:hasSecondaryWeight a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has secondary weight"@en ;
+    rdfs:domain uax10:CollationElement ;
+    rdfs:range uax10:CollationWeight ;
+    rdfs:comment "The level-2 weight of a collation element."@en .
+
+uax10:hasTertiaryWeight a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has tertiary weight"@en ;
+    rdfs:domain uax10:CollationElement ;
+    rdfs:range uax10:CollationWeight ;
+    rdfs:comment "The level-3 weight of a collation element."@en .
+
+uax10:hasQuaternaryWeight a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has quaternary weight"@en ;
+    rdfs:domain uax10:CollationElement ;
+    rdfs:range uax10:CollationWeight ;
+    rdfs:comment "The level-4 weight of a collation element, when the table uses a fourth level."@en .
+
+uax10:PrimaryCollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElement ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasPrimaryWeight ;
+        owl:someValuesFrom uax10:NonIgnorableWeight ] ;
+    rdfs:label "primary collation element"@en ;
+    cov:clauseNumber "3-2-ignorables" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A collation element whose level-1 weight is not zero."@en .
+
+uax10:SecondaryCollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElement ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasPrimaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasSecondaryWeight ;
+        owl:someValuesFrom uax10:NonIgnorableWeight ] ;
+    rdfs:label "secondary collation element"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A collation element whose level-1 weight is zero and whose level-2 weight is not."@en .
+
+uax10:TertiaryCollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElement ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasPrimaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasSecondaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasTertiaryWeight ;
+        owl:someValuesFrom uax10:NonIgnorableWeight ] ;
+    rdfs:label "tertiary collation element"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A collation element whose level-1 and level-2 weights are zero and whose level-3 weight is not."@en .
+
+uax10:QuaternaryCollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElement ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasPrimaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasSecondaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasTertiaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasQuaternaryWeight ;
+        owl:someValuesFrom uax10:NonIgnorableWeight ] ;
+    rdfs:label "quaternary collation element"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A collation element whose first three weights are zero and whose level-4 weight is not."@en .
+
+uax10:CompletelyIgnorableCollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElement ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasPrimaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasSecondaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasTertiaryWeight ;
+        owl:hasValue uax10:weightZero ] ;
+    rdfs:label "completely ignorable collation element"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A collation element whose weights are zero at every level the table uses. The three levels an implementation must support are zero."@en .
+
+uax10:IgnorableCollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElement ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf (
+        uax10:SecondaryCollationElement
+        uax10:TertiaryCollationElement
+        uax10:QuaternaryCollationElement
+        uax10:CompletelyIgnorableCollationElement ) ] ;
+    owl:disjointWith uax10:PrimaryCollationElement ;
+    rdfs:label "ignorable collation element"@en ;
+    cov:clauseNumber "3-2-ignorables" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A collation element that is not a primary collation element. The zero level-1 weight is the cover."@en .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( uax10:PrimaryCollationElement
+                uax10:SecondaryCollationElement
+                uax10:TertiaryCollationElement
+                uax10:QuaternaryCollationElement
+                uax10:CompletelyIgnorableCollationElement ) ] .
+
+uax10:VariableCollationElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:PrimaryCollationElement ;
+    rdfs:label "variable collation element"@en ;
+    cov:clauseNumber "4-variable-weighting" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A primary collation element whose level-1 weight is low but not zero, in the band the table reserves for variable weighting. Not every primary element is variable. The lowest primary weight reserved for U+FFFE is not variable."@en .
+
+# ---------------------------------------------------------------------------
+# Mappings and tables
+# ---------------------------------------------------------------------------
+
+uax10:MappingSource a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "mapping source"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The input side of one collation element mapping: one matched character or one character in a matched sequence. It is not a class of the Unicode character repertoire."@en .
+
+uax10:CollationElementMapping a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation element mapping"@en ;
+    cov:clauseNumber "3-3-mappings" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping from one or more mapping sources to one or more collation elements. A table is a set of these mappings."@en .
+
+uax10:hasMappingSource a owl:ObjectProperty ;
+    rdfs:label "has mapping source"@en ;
+    rdfs:domain uax10:CollationElementMapping ;
+    rdfs:range uax10:MappingSource ;
+    rdfs:comment "A source the mapping consumes."@en .
+
+uax10:hasOutputElement a owl:ObjectProperty ;
+    rdfs:label "has output element"@en ;
+    rdfs:domain uax10:CollationElementMapping ;
+    rdfs:range uax10:CollationElement ;
+    rdfs:comment "A collation element the mapping produces."@en .
+
+uax10:SimpleMapping a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasMappingSource ;
+        owl:qualifiedCardinality 1 ;
+        owl:onClass uax10:MappingSource ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasOutputElement ;
+        owl:qualifiedCardinality 1 ;
+        owl:onClass uax10:CollationElement ] ;
+    rdfs:label "simple mapping"@en ;
+    cov:clauseNumber "3-3-1-simple-mappings" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping from one source to one collation element."@en .
+
+uax10:Expansion a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasMappingSource ;
+        owl:qualifiedCardinality 1 ;
+        owl:onClass uax10:MappingSource ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasOutputElement ;
+        owl:minQualifiedCardinality 2 ;
+        owl:onClass uax10:CollationElement ] ;
+    rdfs:label "expansion"@en ;
+    cov:clauseNumber "3-3-2-expansions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping from one source to more than one collation element."@en .
+
+uax10:ManyToOneMapping a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasMappingSource ;
+        owl:minQualifiedCardinality 2 ;
+        owl:onClass uax10:MappingSource ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasOutputElement ;
+        owl:qualifiedCardinality 1 ;
+        owl:onClass uax10:CollationElement ] ;
+    rdfs:label "many-to-one mapping"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping from more than one source to one collation element."@en .
+
+uax10:ManyToManyMapping a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasMappingSource ;
+        owl:minQualifiedCardinality 2 ;
+        owl:onClass uax10:MappingSource ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty uax10:hasOutputElement ;
+        owl:minQualifiedCardinality 2 ;
+        owl:onClass uax10:CollationElement ] ;
+    rdfs:label "many-to-many mapping"@en ;
+    cov:clauseNumber "3-3-4-many-to-many-mappings" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping from more than one source to more than one collation element."@en .
+
+uax10:Contraction a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf (
+        uax10:ManyToOneMapping uax10:ManyToManyMapping ) ] ;
+    rdfs:label "contraction"@en ;
+    cov:clauseNumber "3-3-3-contractions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A many-to-one mapping or a many-to-many mapping. The input sequence is weighed as one lookup."@en .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( uax10:SimpleMapping uax10:Expansion
+                uax10:ManyToOneMapping uax10:ManyToManyMapping ) ] .
+
+uax10:CollationElementTable a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation element table"@en ;
+    cov:clauseNumber "3-4-collation-element-tables" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The set of mappings that assigns weights to the strings an implementation compares. Explicit rows and derived rows together cover the repertoire the implementation supports."@en .
+
+uax10:containsMapping a owl:ObjectProperty ;
+    rdfs:label "contains mapping"@en ;
+    rdfs:domain uax10:CollationElementTable ;
+    rdfs:range uax10:CollationElementMapping ;
+    rdfs:comment "A mapping listed in the table or derived for it."@en .
+
+uax10:ExplicitWeightMapping a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    rdfs:label "explicit weight mapping"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping written as a row of the table."@en .
+
+uax10:ImplicitWeightMapping a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    owl:disjointWith uax10:ExplicitWeightMapping ;
+    rdfs:label "implicit weight mapping"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A mapping derived by rule for a code point the table does not list."@en .
+
+uax10:WellFormedCollationElementTable a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementTable ;
+    rdfs:label "well-formed collation element table"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A table whose elements share one level count, whose rows do not assign two elements to the same source, and which meets the five well-formedness conditions. The cross-row numeric inequalities are the condition individuals, not arithmetic axioms."@en .
+
+uax10:WellFormednessCondition a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "well-formedness condition"@en ;
+    cov:clauseNumber "5-well-formedness-of-collation-element-tables" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One of the five conditions a well-formed table meets. No owner axiom of markup:Constraint is false of this class."@en .
+
+uax10:conditionId a owl:DatatypeProperty ;
+    rdfs:label "condition id"@en ;
+    rdfs:domain uax10:WellFormednessCondition ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The condition token, such as WF1."@en .
+
+uax10:MinimumWeightAtLevel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    rdfs:label "minimum weight at a level"@en ;
+    cov:clauseNumber "6-6-default-values-in-ducet" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The least weight used at one level in one table."@en .
+
+uax10:MaximumWeightAtLevel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    rdfs:label "maximum weight at a level"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The greatest weight used at one level in one table."@en .
+
+# ---------------------------------------------------------------------------
+# Input matching, sort keys, comparison
+# ---------------------------------------------------------------------------
+
+uax10:CollationInput a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation input"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A string submitted to one comparison. The character repertoire stays with the cited Unicode Standard."@en .
+
+uax10:InputMatch a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "input match"@en ;
+    cov:clauseNumber "3-5-input-matching" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. An association between a stretch of an input and one mapping whose source is that stretch."@en .
+
+uax10:SingleCharacterMatch a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:InputMatch ;
+    rdfs:label "single-character match"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. An input match whose stretch is one mapping source."@en .
+
+uax10:ContractionMatch a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:InputMatch ;
+    owl:disjointWith uax10:SingleCharacterMatch ;
+    rdfs:label "contraction match"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. An input match whose stretch is a sequence."@en .
+
+uax10:ContiguousMatch a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:ContractionMatch ;
+    rdfs:label "contiguous match"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A contraction match over adjacent sources."@en .
+
+uax10:DiscontiguousMatch a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:ContractionMatch ;
+    owl:disjointWith uax10:ContiguousMatch ;
+    rdfs:label "discontiguous match"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A contraction match that skips unblocked non-starters so canonically equivalent inputs still match."@en .
+
+uax10:NonStarter a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:MappingSource ;
+    rdfs:label "non-starter"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A matched source whose canonical combining class, in the cited character database, is not zero."@en .
+
+uax10:BlockingContext a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "blocking context"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A source standing between two others and stopping a discontiguous match, because its combining class is zero or is at least the class of the later source."@en .
+
+uax10:UnblockedNonStarter a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:NonStarter ;
+    rdfs:label "unblocked non-starter"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A non-starter that is not in a blocking context with a chosen earlier source."@en .
+
+uax10:CollationElementArray a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation element array"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The sequence of collation elements produced for one input."@en .
+
+uax10:arrayFor a owl:ObjectProperty ;
+    rdfs:label "array for"@en ;
+    rdfs:domain uax10:CollationElementArray ;
+    rdfs:range uax10:CollationInput ;
+    rdfs:comment "The input the array was built from."@en .
+
+uax10:containsElement a owl:ObjectProperty ;
+    rdfs:label "contains element"@en ;
+    rdfs:domain uax10:CollationElementArray ;
+    rdfs:range uax10:CollationElement ;
+    rdfs:comment "A collation element in the array."@en .
+
+uax10:SortKey a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uax10:CollationElement ;
+    rdfs:label "sort key"@en ;
+    cov:clauseNumber "3-6-sort-keys" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. An array of non-negative integers built by taking weights out of a collation element array, with a level separator between levels. Binary comparison of sort keys is the string comparison. A sort key is not a collation element."@en .
+
+uax10:assembledFrom a owl:ObjectProperty ;
+    rdfs:label "assembled from"@en ;
+    rdfs:domain uax10:SortKey ;
+    rdfs:range uax10:CollationElementArray ;
+    rdfs:comment "The collation element array a sort key was built from."@en .
+
+uax10:usesLevelSeparator a owl:ObjectProperty ;
+    rdfs:label "uses level separator"@en ;
+    rdfs:domain uax10:SortKey ;
+    rdfs:range uax10:CollationWeight ;
+    rdfs:comment "The low weight placed between levels. The algorithm's own construction uses the zero weight. An implementation may use another value that stays below the minimum weight at that level."@en .
+
+uax10:LevelEquality a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "level equality"@en ;
+    cov:clauseNumber "3-7-1-equality" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. Equality of two collation elements at one level, which includes equality at every earlier level."@en .
+
+uax10:LevelLessThan a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uax10:LevelEquality ;
+    rdfs:label "level less-than"@en ;
+    cov:clauseNumber "3-7-2-inequality" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The less-than relation of two collation elements at one level: either less at an earlier level, or equal at earlier levels and less at this level."@en .
+
+uax10:StringOrdering a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "string ordering"@en ;
+    cov:clauseNumber "3-7-4-notation-for-string-comparison" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The order of two inputs according to one table, including the case where they are equal at every level. Equality at every level is not bit identity."@en .
+
+uax10:BitIdentity a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uax10:StringOrdering ;
+    rdfs:label "bit identity"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. Two inputs that are the same code unit for code unit. That relation is not the algorithm's equality."@en .
+
+uax10:CanonicalEquivalence a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:StringOrdering ;
+    rdfs:label "canonical equivalence"@en ;
+    cov:clauseNumber "1-2-canonical-equivalence" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A string ordering in which canonically equivalent inputs compare equal. The normalization form itself stays with the cited normalization annex. No owner axiom of string ordering is false of this class: equality at every level still is not bit identity."@en .
+
+uax10:CodePointOrder a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uax10:StringOrdering ;
+    rdfs:label "code point order"@en ;
+    cov:clauseNumber "1-1-1-collation-order-and-code-chart-order" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. Order by code point or code chart position. It is not the collation order."@en .
+
+# ---------------------------------------------------------------------------
+# Parametric settings and variable weighting
+# ---------------------------------------------------------------------------
+
+uax10:ParametricSetting a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "parametric setting"@en ;
+    cov:clauseNumber "3-8-parametric-settings" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A choice an implementation applies while it builds sort keys, including variable weighting and backward accents. The default is forward at every level."@en .
+
+uax10:selectsVariableWeighting a owl:ObjectProperty ;
+    rdfs:label "selects variable weighting"@en ;
+    rdfs:domain uax10:ParametricSetting ;
+    rdfs:range uax10:VariableWeighting ;
+    rdfs:comment "The variable-weighting option a setting selects."@en .
+
+uax10:VariableWeighting a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        uax10:nonIgnorable uax10:blanked uax10:shifted ) ] ;
+    rdfs:label "variable weighting"@en ;
+    cov:clauseNumber "4-variable-weighting" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One of the three current options for variable collation elements: non-ignorable, blanked, or shifted. Shift-Trimmed is not a current option."@en .
+
+uax10:RetiredVariableWeighting a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( uax10:shiftTrimmed uax10:ignoreSp ) ] ;
+    owl:disjointWith uax10:VariableWeighting ;
+    rdfs:label "retired variable weighting"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A variable-weighting option this version does not define. Shift-Trimmed was removed in 18.0.0. IgnoreSP was removed in an earlier version."@en .
+
+uax10:VariableWeightInterleaving a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "variable-weight interleaving constraint"@en ;
+    cov:clauseNumber "4-2-interleaving" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. Primary weights of variable elements are not interleaved with other primary weights. A primary weight between two variable primaries is itself variable."@en .
+
+uax10:BackwardAtLevel a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:ParametricSetting ;
+    rdfs:label "backward at a level"@en ;
+    cov:clauseNumber "3-8-1-backward-accents" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A setting that scans one level of an element array in reverse inside each segment when the sort key is built. The practical case is level 2. Segments split by the reserved lowest primary weight stay in forward order. The default setting is not backward."@en .
+
+# ---------------------------------------------------------------------------
+# DUCET
+# ---------------------------------------------------------------------------
+
+uax10:DefaultUnicodeCollationElementTable a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementTable ;
+    rdfs:label "default Unicode collation element table"@en ;
+    cov:clauseNumber "6-default-unicode-collation-element-table" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The default table shipped with one version of the algorithm. Code points it does not list receive derived weights. It is not a language-specific tailoring."@en .
+
+uax10:TailoredCollationElementTable a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementTable ;
+    owl:disjointWith uax10:DefaultUnicodeCollationElementTable ;
+    rdfs:label "tailored collation element table"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A table derived from a base table for a language or a custom order. The CLDR root collation is one of these, not the default table. Its rows are not copied."@en .
+
+uax10:baseTable a owl:ObjectProperty ;
+    rdfs:label "base table"@en ;
+    rdfs:domain uax10:TailoredCollationElementTable ;
+    rdfs:range uax10:CollationElementTable ;
+    rdfs:comment "The table a tailoring starts from."@en .
+
+uax10:DucatContraction a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:Contraction ;
+    rdfs:label "DUCET contraction"@en ;
+    cov:clauseNumber "6-1-contractions-in-ducet" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A contraction the default table keeps so a canonically decomposable character and its decomposition share primary weights. Generic digraph contractions are left to tailorings."@en .
+
+uax10:LogicalOrderExceptionContraction a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:DucatContraction ;
+    rdfs:label "logical-order-exception contraction"@en ;
+    cov:clauseNumber "6-1-1-rearrangement-and-contractions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A default-table contraction for a vowel with the logical-order-exception property followed by a consonant. The property itself stays with the cited character database."@en .
+
+uax10:GenericContractionOmission a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "generic contraction omission"@en ;
+    cov:clauseNumber "6-1-2-omission-of-generic-contractions" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The default table omits language-specific digraph contractions. Those contractions belong in tailorings."@en .
+
+uax10:DucatWeightBand a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "DUCET weight band"@en ;
+    cov:clauseNumber "6-3-overall-order-of-ducet" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One band of the default table's primary order, from ignorable and variable weights up through regular, implicit, trailing, and reserved weights. Trailing and reserved primaries are not reordered."@en .
+
+uax10:DucatVersionStability a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "DUCET version stability"@en ;
+    cov:clauseNumber "6-8-stability-of-ducet" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The default table is fixed inside one version of the algorithm and may change in a later version. A conformance claim names the version."@en .
+
+uax10:CollationDataFile a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation data file"@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A data file that carries the default table or the conformance tests for one version. The line grammar is not an OWL axiom."@en .
+
+uax10:hasDataFile a owl:ObjectProperty ;
+    rdfs:label "has data file"@en ;
+    rdfs:domain uax10:DefaultUnicodeCollationElementTable ;
+    rdfs:range uax10:CollationDataFile ;
+    rdfs:comment "A file that publishes the default table for that version."@en .
+
+# ---------------------------------------------------------------------------
+# Algorithm steps
+# ---------------------------------------------------------------------------
+
+uax10:CollationRun a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "collation run"@en ;
+    cov:clauseNumber "7-main-algorithm" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which two inputs are ordered by normalizing them, building collation element arrays, forming sort keys, and comparing those keys."@en .
+
+uax10:StringNormalization a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "string normalization"@en ;
+    cov:clauseNumber "7-1-normalize-each-string" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which an input is replaced by the canonical decomposition form named in the cited normalization annex, before weights are looked up. An implementation may skip the step when the comparisons stay the same."@en .
+
+uax10:CollationElementArrayFormation a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "collation element array formation"@en ;
+    cov:clauseNumber "7-2-produce-collation-element-arrays" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which an input is walked to produce a collation element array, contractions before simple mappings, including discontiguous matches. The walk order is not an OWL control structure."@en .
+
+uax10:SortKeyFormation a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "sort key formation"@en ;
+    cov:clauseNumber "7-3-form-sort-keys" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which weights are taken level by level from a collation element array into a sort key, with a level separator between levels."@en .
+
+uax10:SortKeyComparison a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith uax10:StableSort ;
+    rdfs:label "sort key comparison"@en ;
+    cov:clauseNumber "7-4-compare-sort-keys" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which two sort keys are compared by binary order, and that order is the order of the original inputs."@en .
+
+uax10:SortKeyMerge a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "sort key merge"@en ;
+    cov:clauseNumber "1-6-merging-sort-keys" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which separately computed sort keys are merged. It is not one of the four steps a conformance claim must reproduce."@en .
+
+uax10:Tailoring a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "tailoring"@en ;
+    cov:clauseNumber "8-tailoring" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which a base collation element table is changed into a tailored table. Parametric choices and added contractions are both tailorings."@en .
+
+uax10:ParametricTailoring a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:ParametricSetting ;
+    rdfs:label "parametric tailoring"@en ;
+    cov:clauseNumber "8-1-parametric-tailoring" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A tailoring expressed as settings rather than as rewritten rows. A claim that used to be called C6 is a claim about the locale-data settings, which stay in the cited locale-data standard."@en .
+
+uax10:ContractionBreaker a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:MappingSource ;
+    rdfs:label "contraction breaker"@en ;
+    cov:clauseNumber "8-3-use-of-combining-grapheme-joiner" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A starter that maps to a completely ignorable element and is placed inside a sequence so the sequence is not a contraction match."@en .
+
+uax10:Preprocessing a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "preprocessing"@en ;
+    cov:clauseNumber "8-4-preprocessing" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which an input is rewritten before the four steps, so that a later comparison sees the rewritten string."@en .
+
+# ---------------------------------------------------------------------------
+# Weight derivation
+# ---------------------------------------------------------------------------
+
+uax10:IllFormedCodeUnitSequence a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationInput ;
+    rdfs:label "ill-formed code unit sequence"@en ;
+    cov:clauseNumber "10-1-1-handling-ill-formed-code-unit-sequences" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. An input that is not a well-formed code unit sequence. The algorithm allows an implementation to treat it as the replacement character's mapping rather than as an error. That mapping is not given an ignorable primary weight."@en .
+
+uax10:UnassignedCodePointWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:ImplicitWeightMapping ;
+    rdfs:label "unassigned code point weight"@en ;
+    cov:clauseNumber "10-1-2-unassigned-and-other-code-points" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The derived mapping for a code point the table does not list, including unassigned code points."@en .
+
+uax10:ImplicitWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    rdfs:label "implicit weight"@en ;
+    cov:clauseNumber "10-1-3-implicit-weights" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A primary weight derived from a code point's scalar value and a script base, for ideographs and other ranges the table does not list one by one. The arithmetic is not an OWL restriction. The base values live in the default table's data file."@en .
+
+uax10:TrailingWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    rdfs:label "trailing weight"@en ;
+    cov:clauseNumber "10-1-4-trailing-weights" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A primary weight above the implicit weights, available to tailorings. The default table does not assign characters there."@en .
+
+uax10:ReservedWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    rdfs:label "reserved weight"@en ;
+    cov:clauseNumber "10-1-5-reserved-weights" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A primary weight the algorithm keeps for special elements, including the lowest primary weight, which is not variable, and the high weights used for the replacement and noncharacter sentinels."@en .
+
+uax10:HangulSyllableCollation a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationElementMapping ;
+    rdfs:label "Hangul syllable collation"@en ;
+    cov:clauseNumber "10-1-6-hangul-collation" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The derived mapping of a Hangul syllable from its choseong, jungseong, and jongseong weights. The syllable arithmetic is not an OWL restriction."@en .
+
+uax10:TertiaryWeight a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:CollationWeight ;
+    rdfs:label "tertiary weight"@en ;
+    cov:clauseNumber "10-2-tertiary-weight-table" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A level-3 weight. Case and compatibility distinctions that share primary and secondary weights are carried here."@en .
+
+# ---------------------------------------------------------------------------
+# Searching
+# ---------------------------------------------------------------------------
+
+uax10:SearchingAndMatching a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "searching and matching"@en ;
+    cov:clauseNumber "11-searching-and-matching" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The extra requirements an implementation meets when it claims matching and searching as well as comparison."@en .
+
+uax10:CollationFolding a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "collation folding"@en ;
+    cov:clauseNumber "11-1-collation-folding" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which a string is reduced to the weight information a search uses, so that strings equal at the chosen strength fold together."@en .
+
+uax10:AsymmetricSearch a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:SearchingAndMatching ;
+    rdfs:label "asymmetric search"@en ;
+    cov:clauseNumber "11-2-asymmetric-search" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A search in which the pattern and the target are not folded by the same rule, so a mark in the target can be ignored when the pattern has no mark."@en .
+
+uax10:SearchResult a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "search result"@en ;
+    cov:clauseNumber "11-2-1-returning-results" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The span a search returns. The span is a stretch of the target, not a sort key."@en .
+
+# ---------------------------------------------------------------------------
+# What the algorithm is not
+# ---------------------------------------------------------------------------
+
+uax10:StableSort a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "stable sort"@en ;
+    cov:clauseNumber "stable-sort" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which a sort preserves the original order of items whose keys compare equal. The algorithm's comparison does not by itself provide that preservation."@en .
+
+uax10:DeterministicComparison a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uax10:CanonicalEquivalence ;
+    rdfs:label "deterministic comparison"@en ;
+    cov:clauseNumber "deterministic-comparison" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A comparison that distinguishes inputs the algorithm treats as equal, including canonically equivalent inputs. It is not the default string ordering."@en .
+
+uax10:DeterministicSort a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "deterministic sort"@en ;
+    cov:clauseNumber "a-2-deterministic-sort" ;
+    rdfs:comment "Particular: event. Stereotype: EventType. An event in which a sort uses a tie-break beyond the algorithm's equality so that the output order is unique."@en .
+
+uax10:PortableComparison a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax10:StringOrdering ;
+    rdfs:label "portable comparison"@en ;
+    cov:clauseNumber "a-4-stable-and-portable-comparison" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A string ordering that two implementations reproduce for the same version, the same table, and the same settings. A tailored table does not become portable by being a string ordering."@en .

@@ -1,0 +1,61 @@
+@prefix uax10: <https://hiltonroscoe.com/ns/gufo/uax10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax10#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Collation Algorithm spine"@en ;
+    rdfs:comment """
+        Spine of Unicode Technical Standard #10, Unicode Collation Algorithm,
+        Version 18.0.0, Revision 55, 2026-08-31. gUFO and markup are imported.
+        No other ontology is imported. This file declares no domain class.
+        Domain classes are in ontology/collation.ttl.
+
+        Reference rows, before any axiom of a construct. The same rows are
+        repeated in the collation module comment.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that namespace.
+
+        The publication individual is a markup:NormativePublication.
+        It is not a markup:Recommendation: that class is a W3C Recommendation.
+        It is not a markup:InternationalStandard: ISO/IEC 14651:2025 is the
+        international standard this UTS is synchronized with, and it is a
+        different document. No second publication kind is declared.
+        The language is a subclass of markup:FormalLanguage.
+        No owner axiom of markup:FormalLanguage is false of that class.
+
+        Unicode Standard, Version 18.0.0. T4. Citation. No Unicode ontology.
+        UAX #15, UAX #29, UAX #44, UTS #35, and UTS #35 Part 5. T4.
+        gufo-uax15-norm and gufo-uax35 have no modeled edition to import.
+        Normalization forms, character properties, and LDML tables are not
+        classes in this namespace. XDM, the grove, the function library, and
+        serialization are not incorporated. They are not imported.
+        ISO/IEC 14651:2025 and the Common Template Table. T4. Citation.
+        The CTT is not re-axiomatized here. DUCET is not a subclass of a CTT class.
+        CLDR root collation. T4. The root table is a tailoring of DUCET.
+        The rows are recorded, not copied. CAN/CSA Z243.4.1. T4.
+        UTS #10 Version 17.0.0, 2025-08-13. T2. This ontology models 18.0.0.
+        Citation, both edition strings, no import.
+        Character Model collation unit. Not a cited document. A collation element
+        is a weight tuple, not a unit of text, so there is no alignsWith triple.
+
+        The citation-record module is ontology/references.ttl. It imports
+        https://hiltonroscoe.com/ns/gufo/citation# . This spine does not.
+
+        Follow gufo-harness/docs/gufo-use-rules.md. Do not paste specification text.
+        uax10:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uax10:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

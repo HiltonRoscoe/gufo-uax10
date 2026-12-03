@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Collation Algorithm",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "collation": "collation.ttl"
+  }
+}
