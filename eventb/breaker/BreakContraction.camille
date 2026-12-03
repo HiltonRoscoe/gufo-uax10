@@ -14,13 +14,12 @@ events
   @init_phase phase ≔ pending
   end
 
-  event breakContraction /* The breaker and the sequence stay distinct. Afterwards the phase is broken. */
+  event breakContraction /* The breaker is a contraction breaker and the sequence is an input. They are different carriers. Afterwards the phase is broken. */
   any sequence breaker
   where
   @grd_phase phase=pending
   @grd_sequence sequence∈Input
   @grd_breaker breaker∈Breaker
-  @grd_distinct sequence≠breaker
   then
   @act_phase phase ≔ broken
   end

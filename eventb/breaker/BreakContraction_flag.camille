@@ -27,7 +27,6 @@ events
   @grd_phase phase=pending
   @grd_sequence sequence∈Input
   @grd_breaker breaker∈Breaker
-  @grd_distinct sequence≠breaker
   then
   @act_phase phase ≔ broken
   @act_flag brokenFlag ≔ TRUE

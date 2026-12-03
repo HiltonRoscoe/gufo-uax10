@@ -684,9 +684,8 @@ uax10:EventB-breaker-breakContraction a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "sequence∈Input" ;
     ebcov:guard "breaker∈Breaker" ;
-    ebcov:guard "sequence≠breaker" ;
     ebcov:action "phase ≔ broken" ;
-    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ContractionBreaker; class: Transition; claim: pending, after broken. Clause 8.3 places a contraction breaker in a sequence so the sequence is not a contraction match. There is no event class for that insertion. The breaker and the sequence stay distinct individuals. The after-state is the phase broken, which is machine state."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax10#ContractionBreaker; class: Transition; claim: pending, after broken. Clause 8.3 places a contraction breaker in a sequence so the sequence is not a contraction match. There is no event class for that insertion. The breaker and the sequence are different carriers, so they stay distinct without an inequality across those sets. The after-state is the phase broken, which is machine state."@en ;
     rdfs:label "breaker breakContraction"@en .
 
 uax10:EventB-breaker-breakContraction-flag a ebcov:EventBCoverage ;
@@ -698,7 +697,6 @@ uax10:EventB-breaker-breakContraction-flag a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "sequence∈Input" ;
     ebcov:guard "breaker∈Breaker" ;
-    ebcov:guard "sequence≠breaker" ;
     ebcov:action "phase ≔ broken" ;
     ebcov:action "brokenFlag ≔ TRUE" ;
     ebcov:refines "breakContraction" ;
